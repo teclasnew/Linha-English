@@ -83,3 +83,46 @@ body.dark .lesson-outcome{background:#334638;border-color:#4e6654;border-left-co
 /* Refinamento dos cartões de unidades: sem faixa decorativa no topo. */
 .unit-band{height:0}.unit-card{border-left:4px solid var(--unit-color,var(--accent))}.unit-body{padding:21px}
 .welcome-mark{left:clamp(22px,7vw,100px);top:24px}.welcome-logo{width:205px;height:auto;display:block}
+
+
+/* V8 · direção artística editorial: imagem, respiro e trilha contínua */
+.home-showcase{display:grid;grid-template-columns:1.02fr .98fr;min-height:340px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--paper);margin:24px 0 26px;box-shadow:0 18px 48px rgba(38,48,38,.07)}
+.showcase-copy{padding:clamp(25px,4vw,48px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.showcase-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--accent-dark)}
+.showcase-copy h2,.learning-intro h2{font:800 clamp(28px,3.3vw,43px)/1.13 Manrope,sans-serif;letter-spacing:-.045em;color:var(--ink);max-width:520px;margin:16px 0}
+.showcase-copy h2 em,.learning-intro h2 em{font-family:Georgia,serif;font-weight:500;color:var(--accent-dark)}
+.showcase-copy p{max-width:440px;color:var(--muted);font-size:15px;line-height:1.75}
+.showcase-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.showcase-actions>span{font-size:11px;color:var(--muted)}
+.showcase-art{position:relative;min-height:340px;background:#d9d5c9}
+.showcase-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(16,24,20,.65))}
+.showcase-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.image-caption{position:absolute;z-index:1;bottom:24px;left:25px;right:25px;color:white;display:grid;gap:7px}
+.image-caption span{font-size:9px;letter-spacing:.18em;font-weight:800;opacity:.85}
+.image-caption b{font:700 20px Manrope,sans-serif}
+.home-next{display:grid;grid-template-columns:1fr 220px;gap:24px;padding:25px 28px;border:1px solid var(--line);border-radius:22px;background:var(--paper)}
+.next-copy h3{font:750 21px Manrope,sans-serif;margin:10px 0 4px}.next-copy p{color:var(--muted);margin:0 0 16px}
+.next-progress{align-self:center;border-left:1px solid var(--line);padding-left:24px;display:grid;gap:5px;color:var(--muted);font-size:11px}
+.next-progress strong{font:800 38px Manrope;color:var(--ink)}.next-progress strong small{font-size:16px}
+.learning-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 32px;margin:22px 0 30px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.learning-intro h2{font-size:clamp(25px,3vw,36px);margin:10px 0}.learning-intro p{color:var(--muted);max-width:570px;line-height:1.6;margin:0}
+.learning-total{min-width:150px;display:grid;gap:5px;color:var(--muted);font-size:11px}.learning-total b{font:800 34px Manrope;color:var(--ink)}.learning-total b small{font-size:15px;color:var(--muted)}
+.learning-road{position:relative;max-width:850px;margin:0 auto;padding:8px 0 30px}
+.learning-road:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--accent),var(--line) 85%);opacity:.55}
+.road-unit{position:relative;display:grid;grid-template-columns:1fr 68px 1fr;align-items:center;min-height:190px}
+.road-marker{grid-column:2;grid-row:1;justify-self:center;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--unit-color);box-shadow:0 0 0 8px var(--bg);z-index:1}
+.road-marker span{font:800 13px Manrope;color:var(--unit-color)}
+.road-card{grid-column:1;grid-row:1;padding:22px 24px;border:1px solid var(--line);border-radius:22px 22px 22px 8px;background:var(--paper);box-shadow:0 10px 28px rgba(35,42,35,.045);transition:transform .25s,border-color .25s}
+.road-unit:nth-child(even) .road-card{grid-column:3;border-radius:22px 22px 8px 22px}
+.road-card:hover{transform:translateY(-3px);border-color:var(--unit-color)}
+.road-card-top,.road-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.road-card-top{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--unit-color)}
+.road-status{letter-spacing:0;font-weight:650;color:var(--muted);font-size:10px}
+.road-card h3{font:750 21px Manrope;margin:12px 0 5px;color:var(--ink)}
+.road-card p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 16px}
+.road-progress{display:flex;align-items:center;gap:12px}.road-progress>span{height:5px;flex:1;background:var(--line);border-radius:10px;overflow:hidden}.road-progress i{height:100%;display:block;background:var(--unit-color);border-radius:10px}.road-progress small{font-size:10px;color:var(--muted);white-space:nowrap}
+.road-footer{margin-top:16px}.road-footer>span{font-size:10px;color:var(--muted)}.road-footer .btn{font-size:11px;padding:9px 13px}
+.road-footer .btn:disabled{opacity:.55;cursor:not-allowed}
+body.dark .home-showcase,body.dark .home-next,body.dark .learning-intro,body.dark .road-card{box-shadow:none}
+body.dark .showcase-art:after{background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:760px){.home-showcase{grid-template-columns:1fr}.showcase-art{min-height:220px;grid-row:1}.showcase-copy{padding:25px}.home-next{grid-template-columns:1fr}.next-progress{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.learning-intro{align-items:flex-start;flex-direction:column}.learning-road:before{left:28px}.road-unit,.road-unit:nth-child(even){grid-template-columns:58px minmax(0,1fr);min-height:170px;gap:12px}.road-marker{grid-column:1;width:52px;height:52px}.road-card,.road-unit:nth-child(even) .road-card{grid-column:2;border-radius:20px 20px 20px 7px;padding:18px}.road-footer{align-items:flex-start;flex-direction:column}.road-footer .btn{width:100%}}
