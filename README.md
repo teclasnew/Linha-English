@@ -1,4 +1,4 @@
-# FORME — English, in motion.
+# Trilha ao Inglês — English, in motion.
 
 Primeira versão da interface de uma plataforma de aprendizado de inglês.
 
@@ -18,3 +18,14 @@ Primeira versão da interface de uma plataforma de aprendizado de inglês.
 
 ## Próxima etapa
 Conectar os dados a armazenamento persistente e desenvolver o conteúdo pedagógico e as atividades reais. Os dados de progresso desta versão são demonstrativos.
+
+
+## Fase 2 — identidade e interação
+- Primeira entrada exige escolha de nível e meta diária.
+- As escolhas ficam salvas localmente no navegador.
+- Indicadores e histórico começam zerados, sem progresso fictício.
+- Vocabulário começa vazio e conta apenas palavras adicionadas pelo aluno.
+- Gráfico de prática real fica em estado vazio até existirem sessões registradas.
+- Gráfico de erros é explicitamente demonstrativo e seus pontos são interativos, com explicação ao toque/foco/hover.
+- Botões, navegação, cartões, barras e transições receberam microanimações.
+- O projeto continua sendo um protótipo front-end; não há autenticação, banco de dados ou registro real de sessões/aulas.
