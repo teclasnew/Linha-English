@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111a18" />
+  <title>FORME — English, in motion.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="FORME início">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>FORME<span class="brand-dot">.</span><small>ENGLISH, IN MOTION</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">◫</span><span>Visão geral</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="learn"><span class="nav-icon">↗</span><span>Aprendizado</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="missions"><span class="nav-icon">◎</span><span>Missões</span><kbd>03</kbd><b class="nav-count">3</b></button>
+        <button class="nav-item" data-page="vocabulary"><span class="nav-icon">▤</span><span>Meu vocabulário</span><kbd>04</kbd></button>
+      </nav>
+      <div class="side-label side-label-lower">PERSONAL</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◌</span><span>Meu progresso</span><kbd>05</kbd></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⌘</span><span>Preferências</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card">
+          <div class="streak-top"><span>SEU RITMO</span><span class="flame">✳</span></div>
+          <div class="streak-number">04 <small>dias seguidos</small></div>
+          <div class="streak-week"><span class="done">S</span><span class="done">T</span><span class="done">Q</span><span class="today">Q</span><span> S</span><span> S</span><span> D</span></div>
+        </div>
+        <button class="user-mini" data-page="profile">
+          <span class="avatar">R</span><span><strong>Ryu</strong><small>Explorador · A1</small></span><span class="more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>ESPAÇO DE APRENDIZADO</span><b>/</b><strong id="crumb">VISÃO GERAL</strong></div>
+        <div class="top-actions"><span class="today-date" id="todayDate"></span><button class="icon-button" title="Notificações">♧<i></i></button><button class="top-avatar" data-page="profile">R</button></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> QUINTA-FEIRA, 26 DE DEZEMBRO</div><h1>Seu inglês está<br><em>em movimento.</em></h1><p class="intro">Pequenos avanços, prática real. Continue de onde parou.</p></div>
+          <div class="level-stamp"><span class="stamp-ring">YOUR<br>JOURNEY</span><strong>A1</strong><small>INICIANTE</small></div>
+        </div>
+
+        <div class="hero-grid">
+          <article class="continue-card">
+            <div class="card-topline"><span class="tag tag-light">CONTINUE SUA TRILHA</span><span class="unit-number">UNIDADE 01 <b>—</b> 04</span></div>
+            <div class="continue-content"><div><div class="lesson-kicker">LESSON 04 · EVERYDAY ENGLISH</div><h2>Make it<br><i>meaningful.</i></h2><p>Aprenda a se apresentar e falar sobre o que faz parte da sua rotina.</p><button class="button button-dark" data-page="learn">Continuar aprendendo <span>↗</span></button></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-shape">A<span>↗</span></div><div class="art-caption">SPEAK<br>WITH INTENTION</div></div></div>
+            <div class="lesson-progress"><div><span>PROGRESSO DA UNIDADE</span><strong>3 de 5 aulas</strong></div><div class="progress-track"><i style="width:60%"></i></div></div>
+          </article>
+          <article class="daily-card">
+            <div class="daily-head"><span class="tag">HOJE</span><span class="tiny-arrow">↗</span></div>
+            <div class="daily-symbol">✳</div><h3>Seu próximo<br>pequeno passo.</h3><p>15 minutos podem mudar o ritmo da sua semana.</p>
+            <div class="daily-bottom"><div><strong>08<span> / 15</span></strong><small>MINUTOS DE HOJE</small></div><button class="circle-button" data-page="learn">↗</button></div>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">SEU ESPAÇO</div><h2>Uma visão do caminho.</h2></div><button class="text-link" data-page="profile">Ver evolução completa <span>↗</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-head"><span>VOCABULÁRIO</span><span class="stat-icon">▤</span></div><strong>128</strong><small>palavras registradas</small><div class="mini-bars"><i style="height:25%"></i><i style="height:43%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:100%"></i></div></article>
+          <article class="stat-card"><div class="stat-head"><span>TEMPO DE ESTUDO</span><span class="stat-icon">◷</span></div><strong>4h 35<span class="unit">min</span></strong><small>nesta semana</small><div class="stat-note"><span class="up">↗ 12%</span> em relação à semana passada</div></article>
+          <article class="stat-card"><div class="stat-head"><span>CONSISTÊNCIA</span><span class="stat-icon">✳</span></div><strong>04 <span class="unit">dias</span></strong><small>seu ritmo atual</small><div class="week-dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="current"></i><i></i><i></i><i></i></div></article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="missions-preview">
+            <div class="section-heading compact"><div><div class="eyebrow">DESAFIOS ATIVOS</div><h2>Missões da semana.</h2></div><button class="text-link" data-page="missions">Todas <span>↗</span></button></div>
+            <div class="mission-row"><div class="mission-icon mint">Aa</div><div class="mission-info"><strong>Word collector</strong><small>Salve 5 palavras novas</small><div class="thin-progress"><i style="width:60%"></i></div></div><b>3/5</b></div>
+            <div class="mission-row"><div class="mission-icon peach">◉</div><div class="mission-info"><strong>Listen closely</strong><small>Complete 2 práticas de escuta</small><div class="thin-progress"><i style="width:50%"></i></div></div><b>1/2</b></div>
+          </article>
+          <article class="quote-card"><div class="quote-mark">“</div><p>Language is not a subject to finish. It's a world to enter.</p><div class="quote-foot"><span>THE FORME APPROACH</span><span>001 / 365</span></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> SUA JORNADA</div><h1>Aprender é<br><em>construir repertório.</em></h1><p class="intro">Uma trilha organizada para transformar conhecimento em uso.</p></div>
+        <div class="learning-toolbar"><div><span class="tag">NÍVEL ATUAL</span><strong class="current-level">A1 <small>· INICIANTE</small></strong></div><button class="button button-outline" id="changeLevel">Alterar nível <span>⌄</span></button></div>
+        <div class="level-path">
+          <div class="path-line"></div>
+          <article class="path-unit completed"><div class="path-node">✓</div><div class="unit-card"><div class="unit-meta">UNIDADE 01 <span>CONCLUÍDA</span></div><h3>First connections</h3><p>Apresentações, informações pessoais e primeiras conversas.</p><div class="unit-footer"><span>5 aulas · 42 min</span><button class="small-link" data-toast="Unidade concluída!">Revisar ↗</button></div></div></article>
+          <article class="path-unit current"><div class="path-node">02</div><div class="unit-card"><div class="unit-meta">UNIDADE 02 <span>EM ANDAMENTO</span></div><h3>Everyday English</h3><p>Rotina, preferências e situações comuns do dia a dia.</p><div class="unit-chips"><span>Present simple</span><span>Daily routines</span><span>Speaking</span></div><div class="unit-footer"><span>3 de 5 aulas</span><button class="small-link" data-toast="Abrindo a unidade Everyday English">Continuar ↗</button></div><div class="unit-progress"><i style="width:60%"></i></div></div></article>
+          <article class="path-unit locked"><div class="path-node">03</div><div class="unit-card"><div class="unit-meta">UNIDADE 03 <span>PRÓXIMA</span></div><h3>Places & directions</h3><p>Descreva lugares, peça informações e encontre caminhos.</p><div class="unit-footer"><span>5 aulas · 50 min</span><span class="locked-label">◌ Bloqueada</span></div></div></article>
+          <article class="path-unit locked"><div class="path-node">04</div><div class="unit-card"><div class="unit-meta">UNIDADE 04 <span>FUTURO</span></div><h3>Stories in the past</h3><p>Conte experiências e conecte acontecimentos.</p><div class="unit-footer"><span>6 aulas · 55 min</span><span class="locked-label">◌ Bloqueada</span></div></div></article>
+        </div>
+        <div class="level-switcher"><div><div class="eyebrow">SEU PRÓXIMO HORIZONTE</div><h3>Você pode explorar outros níveis.</h3><p>Avance, revise ou escolha um desafio diferente.</p></div><button class="button button-dark" id="exploreLevels">Explorar níveis <span>↗</span></button></div>
+      </section>
+
+      <section class="page" id="page-missions">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> APRENDIZADO EM AÇÃO</div><h1>Missões que<br><em>movem você.</em></h1><p class="intro">Objetivos pequenos, prática consistente e progresso que faz sentido.</p></div>
+        <div class="mission-summary"><div><span>MISSÕES CONCLUÍDAS</span><strong>07 <small>/ 12</small></strong></div><div class="summary-track"><i style="width:58%"></i></div><span class="summary-caption">58% DA JORNADA SEMANAL</span></div>
+        <div class="mission-list">
+          <article class="mission-large"><div class="mission-large-top"><span class="tag">VOCABULÁRIO</span><span class="mission-points">+ 80 XP</span></div><div class="mission-large-body"><div class="mission-big-icon mint">Aa</div><div><h3>Word collector</h3><p>Encontre cinco palavras novas em conteúdos que você consome e registre seus significados.</p><div class="mission-progress-line"><i style="width:60%"></i></div><small>3 de 5 palavras registradas</small></div></div><button class="button button-outline" data-page="vocabulary">Adicionar palavras <span>↗</span></button></article>
+          <article class="mission-large"><div class="mission-large-top"><span class="tag">ESCUTA</span><span class="mission-points">+ 120 XP</span></div><div class="mission-large-body"><div class="mission-big-icon peach">◖</div><div><h3>Listen closely</h3><p>Pratique a compreensão auditiva com dois exercícios curtos e identifique a ideia principal.</p><div class="mission-progress-line"><i style="width:50%"></i></div><small>1 de 2 práticas concluídas</small></div></div><button class="button button-outline" data-toast="Atividade de escuta será adicionada na próxima etapa.">Ver atividade <span>↗</span></button></article>
+          <article class="mission-large"><div class="mission-large-top"><span class="tag">CONSISTÊNCIA</span><span class="mission-points">+ 100 XP</span></div><div class="mission-large-body"><div class="mission-big-icon lavender">◷</div><div><h3>Show up</h3><p>Reserve quinze minutos para estudar em três dias diferentes nesta semana.</p><div class="mission-progress-line"><i style="width:33%"></i></div><small>1 de 3 dias concluídos</small></div></div><button class="button button-outline" data-page="learn">Estudar agora <span>↗</span></button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-vocabulary">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> SEU REPERTÓRIO PESSOAL</div><h1>Palavras que<br><em>ficam com você.</em></h1><p class="intro">Guarde descobertas, registre significados e construa seu próprio dicionário.</p></div>
+        <div class="vocab-add"><div><span class="tag">NOVA DESCOBERTA</span><h3>Uma palavra de cada vez.</h3><p>Adicione palavras que encontrou durante seus estudos.</p></div><form id="wordForm" class="word-form"><input id="wordInput" type="text" placeholder="Palavra em inglês" required maxlength="40"><input id="meaningInput" type="text" placeholder="Significado em português" required maxlength="80"><button class="button button-dark" type="submit">Salvar palavra <span>＋</span></button></form></div>
+        <div class="vocab-heading"><div><div class="eyebrow">COLEÇÃO PESSOAL</div><h2>Seu vocabulário.</h2></div><div class="vocab-tools"><span id="wordCount">04 PALAVRAS</span><input id="wordSearch" type="search" placeholder="Buscar palavra..."></div></div>
+        <div class="word-grid" id="wordGrid">
+          <article class="word-card"><div class="word-card-top"><span class="word-letter">A</span><button class="word-delete" aria-label="Remover palavra">×</button></div><h3>Although</h3><p>Embora / apesar de</p><small>CONJUNCTION</small></article>
+          <article class="word-card"><div class="word-card-top"><span class="word-letter">B</span><button class="word-delete" aria-label="Remover palavra">×</button></div><h3>Belong</h3><p>Pertencer</p><small>VERB</small></article>
+          <article class="word-card"><div class="word-card-top"><span class="word-letter">C</span><button class="word-delete" aria-label="Remover palavra">×</button></div><h3>Curious</h3><p>Curioso</p><small>ADJECTIVE</small></article>
+          <article class="word-card"><div class="word-card-top"><span class="word-letter">D</span><button class="word-delete" aria-label="Remover palavra">×</button></div><h3>Through</h3><p>Através de / por</p><small>PREPOSITION</small></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> SEU DESENVOLVIMENTO</div><h1>O progresso<br><em>tem sua história.</em></h1><p class="intro">Uma leitura clara da sua consistência e do que você já construiu.</p></div>
+        <div class="profile-overview"><div class="profile-id"><div class="profile-avatar">R</div><div><h2>Ryu</h2><p>Aprendiz independente · Desde dezembro de 2026</p><span class="tag">NÍVEL A1 · INICIANTE</span></div></div><button class="button button-outline" data-page="settings">Editar perfil ↗</button></div>
+        <div class="profile-stats"><div><small>XP ACUMULADO</small><strong>840</strong></div><div><small>UNIDADES</small><strong>01<span>/08</span></strong></div><div><small>PALAVRAS</small><strong id="profileWordCount">128</strong></div><div><small>SEQUÊNCIA</small><strong>04<span> dias</span></strong></div></div>
+        <div class="chart-panel"><div class="chart-head"><div><div class="eyebrow">ATIVIDADE RECENTE</div><h2>Seu ritmo ao longo da semana.</h2></div><span class="chart-period">ÚLTIMOS 7 DIAS⌄</span></div><div class="chart" aria-label="Gráfico de minutos estudados"><div class="chart-y"><span>30m</span><span>20m</span><span>10m</span><span>0</span></div><div class="chart-bars"><div><i style="height:38%"></i><small>SEG</small></div><div><i style="height:68%"></i><small>TER</small></div><div><i style="height:48%"></i><small>QUA</small></div><div><i class="bar-today" style="height:82%"></i><small>QUI</small></div><div><i style="height:0%"></i><small>SEX</small></div><div><i style="height:0%"></i><small>SÁB</small></div><div><i style="height:0%"></i><small>DOM</small></div></div></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PERSONALIZAÇÃO</div><h1>Seu ritmo.<br><em>Suas regras.</em></h1><p class="intro">Ajuste a experiência de aprendizagem ao seu dia a dia.</p></div>
+        <div class="settings-panel"><div class="settings-row"><div><h3>Tempo diário</h3><p>Quanto tempo você quer reservar para o inglês?</p></div><div class="choice-group" id="timeChoices"><button data-time="5">5 min</button><button class="selected" data-time="15">15 min</button><button data-time="30">30 min</button><button data-time="45">45 min</button></div></div><div class="settings-row"><div><h3>Nível de inglês</h3><p>Você pode alterar seu ponto de partida quando quiser.</p></div><div class="choice-group" id="levelChoices"><button class="selected" data-level="A1">A1</button><button data-level="A2">A2</button><button data-level="B1">B1</button><button data-level="B2">B2</button><button data-level="C1">C1</button><button data-level="C2">C2</button></div></div><div class="settings-row"><div><h3>Lembretes</h3><p>Uma lembrança gentil para manter sua consistência.</p></div><label class="toggle"><input type="checkbox" checked><span></span></label></div></div>
+      </section>
+
+      <footer class="footer"><span>FORME® 2026</span><span>LEARN WITH INTENTION.</span><span>BUILT FOR PROGRESS ↗</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="levelModal"><div class="level-modal"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">ESCOLHA SEU PONTO DE PARTIDA</div><h2>Qual é o seu<br><em>próximo nível?</em></h2><p>Você pode explorar qualquer nível. A plataforma ajustará sua trilha visualmente.</p><div class="level-options"><button data-pick-level="A1"><b>A1</b><small>Iniciante</small></button><button data-pick-level="A2"><b>A2</b><small>Elementar</small></button><button data-pick-level="B1"><b>B1</b><small>Intermediário</small></button><button data-pick-level="B2"><b>B2</b><small>Independente</small></button><button data-pick-level="C1"><b>C1</b><small>Avançado</small></button><button data-pick-level="C2"><b>C2</b><small>Proficiente</small></button></div><button class="button button-dark modal-confirm" id="confirmLevel">Confirmar nível <span>↗</span></button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
