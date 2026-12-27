@@ -1,4 +1,4 @@
-# Trilha ao Inglês · versão 6
+# Trilha ao Inglês · versão 7
 
 Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 horas em 10 unidades.
 
@@ -7,26 +7,29 @@ Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 h
 - Abra `index.html` em um navegador moderno.
 - Não precisa instalar dependências nem executar servidor.
 
-## Novidades desta versão
-- Leitura em voz alta de palavras e frases com a síntese de voz do navegador (variante en-US/en-GB e velocidade configurável; a voz depende do dispositivo/navegador).
-- Exemplos contextualizados com diálogos e botão de áudio.
-- Botão “Ver mais exemplos” nas aulas.
-- Primeira aula da unidade Rotina desenvolvida como módulo-piloto: verbos de rotina com I, conversa num café antes do trabalho, exemplos, áudio e checagem de aprendizagem.
-- Missões com caminho de círculos, animação de progresso, atividade de ordenar palavras e campo para produzir uma frase própria.
-- Menu do avatar com resumo rápido, acesso ao progresso, vocabulário e configurações.
-- Configurações ampliadas: quatro temas, modo claro/escuro, tamanho de texto, animações, dicas, variante de pronúncia e velocidade de áudio.
-- Histórico de aulas concluídas no progresso, sem inventar dados anteriores.
-- Ajustes de contraste para tooltips do gráfico nos temas claro e escuro.
+## Esta atualização
+- Nova identidade visual com logotipo vetorial próprio (`logo-trilha.svg`).
+- Navegação lateral com ícones vetoriais, sem emojis.
+- Cinco primeiras aulas da Unidade 1 desenvolvidas com conteúdo completo:
+  1. Saudações e despedidas.
+  2. Pronomes pessoais.
+  3. Verbo *to be*: afirmativa.
+  4. Verbo *to be*: negativa.
+  5. Perguntas com *to be*.
+- Cada aula tem explicação gradual, contexto de conversa, tradução, áudio por síntese de voz, exemplos extras, comparação de formas corretas e incorretas, construção de frase, quatro questões com feedback e prática oral.
+- As questões podem ser refeitas após erro; a aula só é concluída quando as quatro questões, a montagem de frase e a prática oral forem confirmadas.
+- Ao concluir, a próxima aula abre automaticamente e a página volta ao topo.
+- Efeitos sonoros discretos para respostas certas e incorretas.
+- Botões de áudio sem contorno azul persistente, com animação enquanto a fala é reproduzida.
+- Cartões das unidades sem faixa colorida superior; menus e caixas do perfil com ajustes de sobreposição.
+- Aulas ainda não desenvolvidas permanecem identificadas como “Em produção” e não geram progresso fictício.
 
-## Curso e estado do conteúdo
-- Dez unidades com dez aulas planejadas cada.
-- A Unidade 1 tem conteúdo específico e questões.
-- A primeira aula da Unidade 5 (Rotina) foi acrescentada como módulo-piloto detalhado.
-- As outras aulas continuam identificadas como conteúdo em produção e não podem ser concluídas nem gerar progresso fictício.
-- Revisões programadas após aulas concluídas.
+## Imagens
+As cinco cenas usam fotografias servidas pelo CDN do Unsplash. É necessária conexão com a internet para carregá-las. O texto alternativo descreve cada imagem para acessibilidade.
 
-## Limitações atuais
+## Áudio e limitações
+- A leitura em voz alta usa a síntese de voz do navegador/dispositivo. A qualidade e as vozes disponíveis variam por aparelho.
+- Os sons de acerto/erro são gerados localmente pelo navegador.
+- O feedback é baseado em regras e respostas preparadas para o curso; não é uma IA generativa. Uma IA real exigiria integração segura com um serviço de modelo e backend, não apenas JavaScript local.
 - Não há backend, conta de usuário ou sincronização entre dispositivos; os dados ficam no navegador.
-- O áudio usa a síntese de voz do sistema, não gravações humanas. Qualidade e vozes disponíveis variam por aparelho.
 - A prática oral é autodeclarada, não há avaliação automática da pronúncia.
-- O histórico de datas começa a ser registrado nesta versão; conclusões antigas sem data não são inventadas.

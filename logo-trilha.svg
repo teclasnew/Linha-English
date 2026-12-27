@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 116" role="img" aria-labelledby="title desc">
+<title id="title">Trilha ao Inglês</title><desc id="desc">Livro aberto com uma trilha que leva a uma estrela.</desc>
+<g transform="translate(8 8)" fill="none" stroke="#365b43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 30c23-10 43-8 64 5v54C55 76 34 74 12 84z" fill="#f4f1e7"/>
+ <path d="M76 35c21-13 42-15 64-5v54c-22-10-43-8-64 5z" fill="#e4eadf"/>
+ <path d="M76 89c-19-13-42-17-64-5M76 89c19-13 42-17 64-5"/>
+ <path d="M76 76c-1-13 10-18 18-28 7-9 7-18-1-26" stroke="#91aa8d" stroke-width="9"/>
+ <path d="M93 14l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#c4a36e" stroke="#c4a36e"/>
+</g>
+<text x="188" y="53" fill="#263b2e" font-family="Manrope,Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="-1">Trilha ao</text>
+<text x="188" y="88" fill="#68876b" font-family="Manrope,Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="-1">Inglês</text>
+</svg>
