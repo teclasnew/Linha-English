@@ -1,82 +1,54 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f1e9">
-<title>Trilha ao Inglês</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3ed"><title>Trilha ao Inglês</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="layout">
- <aside class="sidebar" id="sidebar">
-  <a class="brand" href="#inicio" data-page="home"><span class="brand-symbol"><i></i><i></i><i></i></span><span><b>trilha</b><small>AO INGLÊS</small></span></a>
-  <div class="nav-caption">SEU ESPAÇO</div>
-  <nav>
-   <button class="nav-link active" data-page="home"><span class="nav-glyph">⌂</span><span><b>Início</b><small>Seu ponto de partida</small></span></button>
-   <button class="nav-link" data-page="learn"><span class="nav-glyph">↗</span><span><b>Aprender</b><small>Aulas e conteúdos</small></span></button>
-   <button class="nav-link" data-page="missions"><span class="nav-glyph">✳</span><span><b>Missões</b><small>Desafios práticos</small></span></button>
-   <button class="nav-link" data-page="vocabulary"><span class="nav-glyph">▤</span><span><b>Vocabulário</b><small>Seu dicionário pessoal</small></span></button>
+<div id="onboarding" class="onboarding hidden">
+ <div class="welcome-mark"><span class="brand-symbol">↗</span><span>TRILHA <b>AO INGLÊS</b></span></div>
+ <div class="onboard-card">
+  <div class="eyebrow">SUA JORNADA COMEÇA AQUI</div><h1>Inglês se constrói<br><em>um passo por vez.</em></h1>
+  <p class="lead">Vamos ajustar sua trilha ao seu momento. Você poderá mudar essas escolhas depois.</p>
+  <form id="setupForm">
+   <fieldset><legend>Como está seu inglês hoje?</legend><p class="field-hint">Escolha o nível que melhor representa o que você já sabe.</p>
+    <div class="level-options">
+     <label><input type="radio" name="level" value="A1" checked><span><b>A1</b><small>Iniciante</small></span></label>
+     <label><input type="radio" name="level" value="A2"><span><b>A2</b><small>Básico</small></span></label>
+     <label><input type="radio" name="level" value="B1"><span><b>B1</b><small>Intermediário</small></span></label>
+     <label><input type="radio" name="level" value="B2"><span><b>B2</b><small>Intermediário alto</small></span></label>
+     <label><input type="radio" name="level" value="C1"><span><b>C1</b><small>Avançado</small></span></label>
+     <label><input type="radio" name="level" value="C2"><span><b>C2</b><small>Proficiente</small></span></label>
+    </div>
+   </fieldset>
+   <fieldset><legend>Quanto tempo você quer praticar por dia?</legend><p class="field-hint">Uma meta realista vale mais do que uma meta impossível.</p>
+    <div class="time-options"><label><input type="radio" name="minutes" value="15"><span><b>15 min</b><small>Leve</small></span></label><label><input type="radio" name="minutes" value="30" checked><span><b>30 min</b><small>Constante</small></span></label><label><input type="radio" name="minutes" value="45"><span><b>45 min</b><small>Intensivo</small></span></label><label><input type="radio" name="minutes" value="60"><span><b>60 min</b><small>Completo</small></span></label></div>
+   </fieldset>
+   <button class="btn btn-primary btn-large" type="submit">Montar minha trilha <span>↗</span></button>
+  </form>
+  <p class="privacy-note">Seu progresso fica salvo neste navegador.</p>
+ </div>
+</div>
+<div id="app" class="app-shell hidden">
+ <aside class="sidebar">
+  <a class="brand" href="#inicio" data-page="inicio"><span class="brand-symbol">↗</span><span>TRILHA <b>AO INGLÊS</b><small>APRENDA NO SEU RITMO</small></span></a>
+  <div class="side-label">SUA JORNADA</div>
+  <nav class="main-nav">
+   <button data-page="inicio" class="nav-item active"><i>⌂</i>Visão geral</button>
+   <button data-page="aprender" class="nav-item"><i>▤</i>Aprender <span class="nav-count">10</span></button>
+   <button data-page="missoes" class="nav-item"><i>✳</i>Missões</button>
+   <button data-page="revisoes" class="nav-item"><i>↻</i>Revisões <span id="reviewCount" class="nav-count">0</span></button>
+   <button data-page="vocabulario" class="nav-item"><i>Aa</i>Vocabulário</button>
+   <button data-page="progresso" class="nav-item"><i>⌁</i>Meu progresso</button>
   </nav>
-  <div class="nav-caption nav-caption-lower">ACOMPANHAMENTO</div>
-  <nav><button class="nav-link" data-page="progress"><span class="nav-glyph">⌁</span><span><b>Meu progresso</b><small>Dados da sua evolução</small></span></button><button class="nav-link" data-page="settings"><span class="nav-glyph">⚙</span><span><b>Configurações</b><small>Seu plano e preferências</small></span></button></nav>
-  <div class="sidebar-bottom"><div class="side-note"><span class="note-spark">✳</span><b>Sem corrida.</b><p>Uma trilha boa respeita o seu ritmo.</p></div><div class="user-mini"><span class="user-avatar">V</span><span><b>Visitante</b><small id="sideLevel">Configure sua trilha</small></span><button data-page="settings" aria-label="Editar perfil">···</button></div></div>
+  <div class="sidebar-bottom"><div class="mini-goal"><div class="mini-goal-icon">◷</div><div><b id="sideMinutes">30 min por dia</b><small>Seu compromisso diário</small></div></div><button data-page="configuracoes" class="nav-item settings-link"><i>⚙</i>Configurações</button></div>
  </aside>
- <main class="main">
-  <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div class="crumb"><span>TRILHA AO INGLÊS</span><i>/</i><b id="crumb">INÍCIO</b></div><div class="top-right"><span id="todayDate"></span><button class="top-avatar" data-page="settings">V</button></div></header>
-  <section class="page active page-home" id="page-home">
-   <div class="home-greeting"><div><div class="eyebrow"><span class="eyebrow-dot"></span> UM COMEÇO SEM PRESSA</div><h1>Seu inglês tem<br>um <em>caminho.</em></h1><p>Organize seus estudos, descubra novas palavras e avance no seu próprio ritmo.</p></div><div class="home-illustration" aria-label="Ilustração de uma trilha"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="path-dash"></div><span>COMECE<br>POR AQUI</span></div></div>
-   <div class="home-start"><div class="start-copy"><span class="pill pill-light">PRÓXIMO PASSO</span><h2>Monte sua trilha de inglês.</h2><p>Conte ao site seu nível atual e quanto tempo você quer estudar. Assim, sua experiência começa com um plano que faz sentido.</p><button class="btn btn-ink" id="openSetup">Configurar minha trilha <span>↗</span></button></div><div class="start-side"><div class="start-icon">✳</div><b id="homeLevel">Nível ainda não definido</b><small id="homeTime">Escolha seu tempo diário</small><div class="start-line"><i></i></div><small>SEU PONTO DE PARTIDA</small></div></div>
-   <div class="home-section-head"><div><span class="eyebrow">VISÃO GERAL</span><h2>Seu espaço de aprendizagem</h2></div><span class="helper-text">Os números aparecem conforme você pratica.</span></div>
-   <div class="overview-grid"><button class="overview-card card-learn" data-page="learn"><span class="overview-icon">↗</span><span class="card-index">01 / CONTEÚDO</span><h3>Aprender</h3><p>Encontre aulas organizadas por nível e avance etapa por etapa.</p><span class="card-link">Explorar aulas <b>↗</b></span><div class="card-decoration deco-book">A</div></button><button class="overview-card card-missions" data-page="missions"><span class="overview-icon">✳</span><span class="card-index">02 / PRÁTICA</span><h3>Missões</h3><p>Transforme o que estudou em pequenos desafios do dia a dia.</p><span class="card-link">Ver desafios <b>↗</b></span><div class="card-decoration deco-star">✳</div></button><button class="overview-card card-vocab" data-page="vocabulary"><span class="overview-icon">▤</span><span class="card-index">03 / COLEÇÃO</span><h3>Vocabulário</h3><p>Guarde palavras, significados e exemplos que encontrar.</p><span class="card-link">Abrir dicionário <b>↗</b></span><div class="card-decoration deco-abc">Aa</div></button></div>
-   <div class="home-bottom"><div class="home-bottom-title"><div><span class="eyebrow">SEU REGISTRO</span><h2>Começa no primeiro estudo.</h2></div><button class="subtle-link" data-page="progress">Entender meu progresso ↗</button></div><div class="empty-record"><div class="empty-record-icon">⌁</div><div><b>Você ainda não tem atividades registradas.</b><p>Quando concluir uma aula ou atividade, seus dados aparecerão aqui. Sem estatísticas inventadas.</p></div><span class="zero-badge">0 atividades</span></div></div>
-  </section>
-  <section class="page page-learn" id="page-learn">
-   <div class="learn-heading"><div><span class="eyebrow">ÁREA DE ESTUDO <span class="eyebrow-dot"></span></span><h1>Aprender, <em>passo a passo.</em></h1><p>Aulas e conteúdos organizados para você saber exatamente por onde continuar.</p></div><div class="learn-level"><small>SEU NÍVEL</small><b id="learnLevel">A definir</b><button id="changeLevel">Alterar nível ↗</button></div></div>
-   <div class="learn-intro-strip"><div class="strip-symbol">01</div><div><b>Uma trilha clara, sem pular etapas.</b><p>Escolha uma unidade para conhecer os assuntos que ela aborda. As aulas serão liberadas conforme o percurso for construído.</p></div></div>
-   <div class="curriculum-head"><div><span class="eyebrow">PERCURSO DE APRENDIZAGEM</span><h2>Unidades de estudo</h2></div><span class="curriculum-count">0 unidades concluídas</span></div>
-   <div class="unit-list">
-    <article class="unit-row unit-first"><div class="unit-number">01</div><div class="unit-main"><div class="unit-meta"><span>FUNDAMENTOS</span><span class="unit-state">PONTO DE PARTIDA</span></div><h3>First connections</h3><p>Apresentações, informações pessoais e primeiras conversas.</p><div class="topic-list"><span>Greetings</span><span>Introducing yourself</span><span>Basic questions</span></div></div><div class="unit-aside"><span class="unit-time">5 aulas</span><button class="btn btn-outline" data-toast="O conteúdo desta unidade será desenvolvido na próxima etapa.">Ver unidade <b>↗</b></button></div></article>
-    <article class="unit-row"><div class="unit-number">02</div><div class="unit-main"><div class="unit-meta"><span>VIDA COTIDIANA</span><span class="unit-state muted-state">PRÓXIMA ETAPA</span></div><h3>Everyday English</h3><p>Rotina, preferências, horários e situações comuns do dia a dia.</p><div class="topic-list"><span>Daily routines</span><span>Present simple</span><span>Preferences</span></div></div><div class="unit-aside"><span class="unit-time">5 aulas</span><span class="locked-note">Após a unidade 01</span></div></article>
-    <article class="unit-row"><div class="unit-number">03</div><div class="unit-main"><div class="unit-meta"><span>O MUNDO AO REDOR</span><span class="unit-state muted-state">EM SEQUÊNCIA</span></div><h3>Places & directions</h3><p>Descrever lugares, pedir informações e explicar caminhos.</p><div class="topic-list"><span>Places</span><span>Directions</span><span>There is / are</span></div></div><div class="unit-aside"><span class="unit-time">5 aulas</span><span class="locked-note">Após a unidade 02</span></div></article>
-    <article class="unit-row"><div class="unit-number">04</div><div class="unit-main"><div class="unit-meta"><span>NARRATIVAS</span><span class="unit-state muted-state">EM SEQUÊNCIA</span></div><h3>Stories in the past</h3><p>Contar experiências, falar sobre acontecimentos e conectar ideias.</p><div class="topic-list"><span>Past simple</span><span>Storytelling</span><span>Time expressions</span></div></div><div class="unit-aside"><span class="unit-time">6 aulas</span><span class="locked-note">Após a unidade 03</span></div></article>
-   </div>
-  </section>
-  <section class="page page-missions" id="page-missions">
-   <div class="missions-banner"><div class="mission-banner-text"><span class="eyebrow">APRENDIZADO EM MOVIMENTO</span><h1>Menos teoria.<br><em>Mais mundo real.</em></h1><p>Missões são desafios curtos para usar o inglês fora da página. Cada uma tem um objetivo claro e uma forma de concluir.</p><span class="banner-foot">DESAFIOS PRÁTICOS · NO SEU RITMO</span></div><div class="mission-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="mission-stamp">GO<br><b>DO</b><br>IT.</div><span class="mission-scribble">ONE THING<br>AT A TIME</span></div></div>
-   <div class="mission-toolbar"><div><span class="eyebrow">SEU QUADRO DE DESAFIOS</span><h2>Escolha uma missão.</h2><p>Estas são propostas de atividades. Nenhuma está iniciada ou concluída.</p></div><div class="mission-count"><b>00</b><span>CONCLUÍDAS</span></div></div>
-   <div class="mission-grid">
-    <article class="mission-card mission-words"><div class="mission-card-top"><span class="mission-category">01 · VOCABULÁRIO</span><span class="mission-symbol">Aa</span></div><div class="mission-card-body"><span class="mission-level">OBSERVAR & REGISTRAR</span><h3>Caçador de palavras</h3><p>Encontre três palavras em inglês em uma música, vídeo ou texto. Descubra o significado e salve no seu dicionário.</p><div class="mission-goal"><span>OBJETIVO</span><b>3 palavras novas</b></div></div><button class="mission-action" data-page="vocabulary">Abrir meu vocabulário <span>↗</span></button></article>
-    <article class="mission-card mission-listen"><div class="mission-card-top"><span class="mission-category">02 · ESCUTA</span><span class="mission-symbol">♫</span></div><div class="mission-card-body"><span class="mission-level">OUVIR & IDENTIFICAR</span><h3>Escuta atenta</h3><p>Escolha um trecho curto em inglês. Tente identificar o assunto e anote duas palavras que conseguiu reconhecer.</p><div class="mission-goal"><span>OBJETIVO</span><b>1 trecho + 2 palavras</b></div></div><button class="mission-action" data-toast="A atividade guiada de escuta será adicionada em uma próxima versão.">Conhecer atividade <span>↗</span></button></article>
-    <article class="mission-card mission-speak"><div class="mission-card-top"><span class="mission-category">03 · EXPRESSÃO</span><span class="mission-symbol">“</span></div><div class="mission-card-body"><span class="mission-level">PENSAR & FALAR</span><h3>Um minuto em inglês</h3><p>Fale por um minuto sobre seu dia. Não precisa ser perfeito: o objetivo é experimentar construir suas próprias frases.</p><div class="mission-goal"><span>OBJETIVO</span><b>1 minuto de fala</b></div></div><button class="mission-action" data-toast="O gravador de prática será adicionado em uma próxima versão.">Conhecer atividade <span>↗</span></button></article>
-   </div>
-   <div class="mission-note"><span>✳</span><p><b>Importante:</b> as missões ainda não contam pontos nem alteram seu progresso. Elas são ideias de prática nesta versão do protótipo.</p></div>
-  </section>
-  <section class="page page-vocabulary" id="page-vocabulary">
-   <div class="vocab-header"><div><span class="eyebrow">SEU CADERNO DE DESCOBERTAS</span><h1>Palavras que<br><em>valem guardar.</em></h1><p>Um dicionário feito por você, com palavras que aparecem no seu caminho.</p></div><div class="vocab-big-mark">Aa<span>01</span></div></div>
-   <div class="vocab-workspace"><div class="vocab-add-panel"><div class="panel-heading"><span class="panel-number">01</span><div><h2>Guardar uma palavra</h2><p>Registre a palavra em inglês e o significado.</p></div></div><form id="wordForm"><label for="wordInput">PALAVRA EM INGLÊS</label><input id="wordInput" placeholder="Ex.: wonder" required maxlength="40"><label for="meaningInput">SIGNIFICADO EM PORTUGUÊS</label><input id="meaningInput" placeholder="Ex.: maravilha; perguntar-se" required maxlength="100"><button class="btn btn-ink" type="submit">Adicionar ao caderno <span>＋</span></button></form><div class="vocab-tip"><span>✎</span> Dica: salve também palavras que você ainda não sabe usar. Voltar a elas faz parte do aprendizado.</div></div>
-    <div class="vocab-collection"><div class="collection-top"><div><span class="eyebrow">SUA COLEÇÃO</span><h2>Meu dicionário</h2></div><span class="word-total" id="wordCount">0 PALAVRAS</span></div><div class="search-wrap"><span>⌕</span><input id="wordSearch" type="search" placeholder="Buscar no seu dicionário..."></div><div class="word-list" id="wordGrid"><div class="vocab-empty" id="vocabEmpty"><div class="empty-book">Aa</div><h3>Seu caderno está em branco.</h3><p>Quando encontrar uma palavra interessante, adicione pelo formulário ao lado. Ela vai aparecer aqui.</p></div></div></div>
-   </div>
-  </section>
-  <section class="page page-progress" id="page-progress">
-   <div class="progress-heading"><div><span class="eyebrow">SEUS DADOS, SEM FANTASIA</span><h1>Veja como você<br><em>está avançando.</em></h1><p>Esta área reúne apenas atividades realmente registradas. Por enquanto, seu histórico está começando do zero.</p></div><div class="progress-seal"><span>SEU</span><b>RITMO</b><span>SEU CAMINHO</span></div></div>
-   <div class="metric-row"><article><span>TEMPO ESTUDADO</span><b>0 <small>min</small></b><p>Nenhuma sessão registrada</p></article><article><span>ATIVIDADES</span><b>0</b><p>Nenhuma atividade concluída</p></article><article><span>PALAVRAS SALVAS</span><b id="progressWords">0</b><p>Itens no seu dicionário</p></article><article><span>DIAS DE PRÁTICA</span><b>0</b><p>Sua sequência começa aqui</p></article></div>
-   <div class="analytics-layout"><div class="activity-panel"><div class="panel-topline"><div><span class="eyebrow">REGISTRO DE ESTUDO</span><h2>Tempo ao longo da semana</h2></div><span class="data-status">SEM DADOS AINDA</span></div><div class="blank-chart"><div class="chart-grid-lines"><i></i><i></i><i></i><i></i></div><div class="chart-placeholder"><span>⌁</span><b>Seu primeiro registro vai aparecer aqui.</b><p>Depois de realizar uma atividade, você poderá acompanhar seus minutos de estudo por dia.</p></div><div class="chart-days"><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span></div></div></div>
-    <aside class="insight-panel"><span class="insight-icon">✳</span><span class="eyebrow">COMO LER ESTA ÁREA</span><h2>Dados que contam uma história.</h2><p>Os gráficos não serão preenchidos com números de exemplo. Quando houver registros, cada ponto poderá mostrar a atividade, o tempo e os detalhes daquele dia.</p><div class="insight-rule"></div><b>O que você verá aqui</b><ul><li>Tempo dedicado ao inglês</li><li>Atividades concluídas</li><li>Palavras aprendidas</li><li>Erros para revisar</li></ul></aside>
-   </div>
-   <div class="errors-preview"><div><span class="eyebrow">REVISÃO INTELIGENTE</span><h2>Seu mapa de dificuldades</h2><p>Quando você responder exercícios, os erros serão agrupados por assunto. Toque em um ponto para entender o que precisa revisar.</p></div><div class="error-empty"><span>⌖</span><b>Ainda não há erros registrados.</b><small>Isso não é uma nota. É um espaço para descobrir o que revisar quando você começar.</small></div></div>
-  </section>
-  <section class="page page-settings" id="page-settings">
-   <div class="settings-heading"><div><span class="eyebrow">AJUSTE SUA EXPERIÊNCIA</span><h1>Seu plano.<br><em>Do seu jeito.</em></h1><p>Escolha um ponto de partida realista. Você pode mudar essas preferências quando quiser.</p></div><div class="settings-art">✳<small>PERSONALIZE</small></div></div>
-   <div class="settings-layout"><div class="settings-main"><section class="setting-block"><div class="setting-heading"><span>01</span><div><h2>Nível de inglês</h2><p>Qual opção descreve melhor seu momento atual?</p></div></div><div class="level-choice-grid" id="levelChoices"><button data-level="A1"><b>A1</b><span>Iniciante</span><small>Estou começando.</small></button><button data-level="A2"><b>A2</b><span>Elementar</span><small>Entendo frases simples.</small></button><button data-level="B1"><b>B1</b><span>Intermediário</span><small>Consigo me comunicar.</small></button><button data-level="B2"><b>B2</b><span>Independente</span><small>Converso com autonomia.</small></button><button data-level="C1"><b>C1</b><span>Avançado</span><small>Uso o idioma com facilidade.</small></button><button data-level="C2"><b>C2</b><span>Proficiente</span><small>Domínio muito avançado.</small></button></div></section>
-    <section class="setting-block time-block"><div class="setting-heading"><span>02</span><div><h2>Tempo por dia</h2><p>Quanto tempo cabe na sua rotina?</p></div></div><div class="time-choice-grid" id="timeChoices"><button data-time="5"><b>5</b><span>minutos</span></button><button data-time="10"><b>10</b><span>minutos</span></button><button data-time="15"><b>15</b><span>minutos</span></button><button data-time="20"><b>20</b><span>minutos</span></button><button data-time="30"><b>30</b><span>minutos</span></button><button data-time="45"><b>45</b><span>minutos</span></button></div></section>
-    <div class="settings-save"><span id="settingsSummary">Você ainda não configurou sua trilha.</span><button class="btn btn-ink" id="saveSettings">Salvar preferências <span>↗</span></button></div></div>
-    <aside class="settings-aside"><div class="aside-quote">“</div><h2>Consistência não é fazer muito de uma vez. É conseguir voltar.</h2><p>Seu plano deve ajudar, nunca virar mais uma cobrança.</p><div class="aside-sign">TRILHA AO INGLÊS <span>✳</span></div></aside></div>
-  </section>
-  <footer class="footer"><span>TRILHA AO INGLÊS</span><span>UM PASSO DE CADA VEZ.</span><span>© 2026</span></footer>
+ <main class="main-area">
+  <header class="topbar"><div class="breadcrumb"><span>TRILHA AO INGLÊS</span><b>/</b><strong id="crumb">Visão geral</strong></div><div class="top-actions"><span class="level-pill" id="levelPill">A1 · INICIANTE</span><button class="avatar" data-page="configuracoes" aria-label="Abrir configurações">EU</button></div></header>
+  <div id="pageContent" class="page-content"></div>
  </main>
 </div>
-<div class="toast" id="toast" role="status"></div>
-<div class="modal-backdrop" id="setupModal" aria-modal="true" role="dialog" aria-labelledby="setupTitle"><div class="setup-dialog"><button class="modal-close" id="closeSetup" aria-label="Fechar">×</button><span class="eyebrow">ANTES DE COMEÇAR · SUA TRILHA</span><h2 id="setupTitle">Vamos encontrar<br><em>seu ponto de partida.</em></h2><p>Essas duas escolhas ajudam a organizar sua experiência. Não existe resposta certa.</p><div class="setup-step"><div class="step-head"><span>01</span><div><b>Qual é seu nível de inglês?</b><small>Escolha o que mais combina com você hoje.</small></div></div><div class="setup-levels"><button data-pick-level="A1"><b>A1</b><span>Iniciante</span></button><button data-pick-level="A2"><b>A2</b><span>Elementar</span></button><button data-pick-level="B1"><b>B1</b><span>Intermediário</span></button><button data-pick-level="B2"><b>B2</b><span>Independente</span></button><button data-pick-level="C1"><b>C1</b><span>Avançado</span></button><button data-pick-level="C2"><b>C2</b><span>Proficiente</span></button></div></div><div class="setup-step"><div class="step-head"><span>02</span><div><b>Quanto tempo quer praticar por dia?</b><small>Uma meta possível vale mais que uma meta perfeita.</small></div></div><div class="setup-times"><button data-pick-time="5">5 min</button><button data-pick-time="10">10 min</button><button data-pick-time="15">15 min</button><button data-pick-time="20">20 min</button><button data-pick-time="30">30 min</button><button data-pick-time="45">45 min</button></div></div><button class="btn btn-ink setup-submit" id="confirmSetup">Criar minha trilha <span>↗</span></button></div></div>
+<div id="toast" class="toast" role="status"></div>
 <script src="script.js"></script>
 </body></html>
