@@ -1,4 +1,4 @@
-# Trilha ao Inglês · versão 5
+# Trilha ao Inglês · versão 6
 
 Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 horas em 10 unidades.
 
@@ -7,26 +7,26 @@ Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 h
 - Abra `index.html` em um navegador moderno.
 - Não precisa instalar dependências nem executar servidor.
 
-## O que funciona
-- Configuração inicial de nível (A1–C2) e meta diária (15, 30, 45 ou 60 minutos).
-- Navegação entre visão geral, curso, missões, revisões, vocabulário, progresso e configurações.
-- Dez unidades com dez aulas estruturadas cada.
-- Primeira unidade com explicações e exemplos específicos; unidades seguintes com estrutura de aula e temas preparados para expansão editorial.
-- Checagem de conhecimento na primeira unidade e validação de prática oral antes de registrar conclusão.
-- Registro de conclusão no navegador.
-- Revisões espaçadas programadas em 1, 3, 7 e 30 dias.
-- Vocabulário pessoal com busca, inclusão e remoção.
-- Gráfico interativo com dados reais das aulas concluídas por unidade.
-- Temas Sálvia, Azul névoa, Argila e Lavanda, modo escuro, animações e dicas visuais.
-- Preferências e progresso persistidos em localStorage.
+## Novidades desta versão
+- Leitura em voz alta de palavras e frases com a síntese de voz do navegador (variante en-US/en-GB e velocidade configurável; a voz depende do dispositivo/navegador).
+- Exemplos contextualizados com diálogos e botão de áudio.
+- Botão “Ver mais exemplos” nas aulas.
+- Primeira aula da unidade Rotina desenvolvida como módulo-piloto: verbos de rotina com I, conversa num café antes do trabalho, exemplos, áudio e checagem de aprendizagem.
+- Missões com caminho de círculos, animação de progresso, atividade de ordenar palavras e campo para produzir uma frase própria.
+- Menu do avatar com resumo rápido, acesso ao progresso, vocabulário e configurações.
+- Configurações ampliadas: quatro temas, modo claro/escuro, tamanho de texto, animações, dicas, variante de pronúncia e velocidade de áudio.
+- Histórico de aulas concluídas no progresso, sem inventar dados anteriores.
+- Ajustes de contraste para tooltips do gráfico nos temas claro e escuro.
+
+## Curso e estado do conteúdo
+- Dez unidades com dez aulas planejadas cada.
+- A Unidade 1 tem conteúdo específico e questões.
+- A primeira aula da Unidade 5 (Rotina) foi acrescentada como módulo-piloto detalhado.
+- As outras aulas continuam identificadas como conteúdo em produção e não podem ser concluídas nem gerar progresso fictício.
+- Revisões programadas após aulas concluídas.
 
 ## Limitações atuais
-- Não há backend, conta de usuário, sincronização entre dispositivos nem áudio gravado.
-- As unidades 2 a 10 têm seus roteiros de dez aulas, mas ainda precisam de conteúdo didático completo e questões específicas. Não são apresentadas como aulas finalizadas.
-- A atividade oral é autodeclarada, não avaliada automaticamente.
-- A meta diária é uma preferência de organização; não existe cronômetro de estudo nesta versão.
-
-## Estrutura
-- `index.html`: estrutura da aplicação.
-- `styles.css`: identidade visual, temas e responsividade.
-- `script.js`: conteúdo, navegação, atividades, estado e persistência local.
+- Não há backend, conta de usuário ou sincronização entre dispositivos; os dados ficam no navegador.
+- O áudio usa a síntese de voz do sistema, não gravações humanas. Qualidade e vozes disponíveis variam por aparelho.
+- A prática oral é autodeclarada, não há avaliação automática da pronúncia.
+- O histórico de datas começa a ser registrado nesta versão; conclusões antigas sem data não são inventadas.
