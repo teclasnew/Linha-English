@@ -138,3 +138,146 @@ body.dark .showcase-art:after{background:linear-gradient(transparent,rgba(0,0,0,
 .review-result:empty{display:none}
 .review-result strong{font:800 22px Manrope}
 .review-result span{color:var(--muted);line-height:1.5}
+
+/* Unidade 3 · vocabulário, leitura e produção (mesmo sistema visual) */
+.vocab-group-title{font:750 13px Manrope;letter-spacing:.04em;margin:18px 0 9px;color:var(--ink)}
+.lesson-vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:9px}
+.lesson-vocab-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--paper2)}
+.lesson-vocab-card b{font-size:14px;line-height:1.3}
+.lesson-vocab-card small{color:var(--muted);font-size:11.5px;line-height:1.4}
+.lesson-vocab-card em{font-size:11.5px;color:var(--accent-dark);font-style:normal;margin-top:3px;line-height:1.4}
+.vocab-icon{font-size:21px;line-height:1;margin-bottom:5px}
+.reading-card{padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--paper2);margin:13px 0}
+.reading-card>b{font:800 17px Manrope;display:block;margin-bottom:8px}
+.reading-card p{margin:0 0 10px;line-height:1.65}
+.reading-card small{color:var(--muted);line-height:1.6}
+.translation-details{margin-top:8px}
+.translation-details summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--accent-dark)}
+.translation-details small{display:block;margin-top:8px}
+.production-hint{color:var(--muted);font-size:12.5px}
+.production-box textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);padding:13px 14px;font:inherit;line-height:1.6;resize:vertical}
+.production-box textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.criteria-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.criteria-list li{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper2)}
+.criteria-list li.met{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-soft);font-weight:650}
+.voice-name{font-size:12.5px;color:var(--muted);background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;line-height:1.55}
+.unit-complete p{line-height:1.65}
+.unit-score{font-size:15px}
+@media(max-width:760px){.lesson-vocab-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.lesson-block{padding:17px}}
+
+/* Bardou · arara-azul de dúvidas */
+#bardouFab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 16px 6px 7px;font:750 14px Manrope;box-shadow:0 14px 34px rgba(20,60,100,.22);transition:transform .2s}
+#bardouFab:hover{transform:translateY(-2px)}
+#bardouPanel{position:fixed;right:20px;bottom:88px;z-index:61;width:min(392px,calc(100vw - 28px));height:min(600px,calc(100vh - 118px));display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(20,50,80,.28);overflow:hidden}
+#bardouPanel.hidden{display:none}
+.bardou-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:linear-gradient(120deg,#e7f3fd,var(--paper2));border-bottom:1px solid var(--line)}
+body.dark .bardou-head{background:linear-gradient(120deg,#17344d,var(--paper2))}
+.bardou-head b{font:800 17px Manrope;display:block;line-height:1.1}
+.bardou-head small{color:var(--muted);font-size:11px}
+#bardouClose{margin-left:auto;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
+#bardouMessages{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:11px}
+.bardou-msg{display:flex;gap:8px;align-items:flex-start;max-width:94%}
+.bardou-msg.user{align-self:flex-end;flex-direction:row-reverse}
+.bardou-bubble{background:var(--paper2);border:1px solid var(--line);border-radius:16px 16px 16px 6px;padding:11px 13px;font-size:13.5px;line-height:1.6}
+.bardou-msg.user .bardou-bubble{background:#1f7fd1;border-color:#1f7fd1;color:#fff;border-radius:16px 16px 6px 16px}
+.bardou-example{display:block;margin-top:9px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);border-radius:11px}
+.bardou-example b{display:block;font-size:13px}
+.bardou-example small{color:var(--muted);font-size:11.5px}
+.bardou-typing{color:var(--muted);font-style:italic}
+.bardou-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 11px}
+.bardou-chips button{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:650;cursor:pointer}
+.bardou-chips button:hover{border-color:#1f7fd1;color:#1f7fd1}
+#bardouForm{display:flex;gap:8px;padding:12px 13px;border-top:1px solid var(--line);background:var(--paper)}
+#bardouInput{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--paper2);color:var(--ink);padding:11px 15px;font:inherit;font-size:13.5px}
+#bardouInput:focus{outline:2px solid #bfe0f7;border-color:#1f7fd1}
+#bardouForm button{border:0;background:#1f7fd1;color:#fff;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
+@media(max-width:760px){#bardouFab{right:14px;bottom:14px}#bardouPanel{right:14px;bottom:78px}}
+
+/* Unidade 4 · relógio de treino e calendário */
+.clock-lab{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--paper2);margin:13px 0;text-align:center}
+.clock-display{font:800 44px Manrope;letter-spacing:.02em;margin:6px 0 10px}
+.clock-buttons{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.clock-buttons button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.clock-buttons button:hover{border-color:var(--accent);color:var(--accent-dark)}
+.clock-lab p{color:var(--muted);font-size:13px;margin:11px 0 0}
+.calendar-lab{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--paper2);margin:13px 0;overflow-x:auto}
+.calendar-lab table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px;min-width:520px}
+.calendar-lab th,.calendar-lab td{border:1px solid var(--line);padding:8px 6px;text-align:center;background:var(--paper)}
+.calendar-lab th{font:750 11px Manrope;letter-spacing:.06em;color:var(--muted)}
+.calendar-lab small{color:var(--muted)}
+
+/* ===== Redesenho v18 · experiência dinâmica e didática ===== */
+:root{--bg:#f6f1e7;--paper:#fffdf8;--paper2:#f3ecdd;--ink:#173042;--muted:#5d7183;--line:#e4dac6;--accent:#1282c9;--accent-dark:#0b5f94;--accent-soft:#e1f1fb;--warm:#f2b544;--shadow:0 18px 44px rgba(23,48,66,.10)}
+body{background:radial-gradient(900px 480px at 85% -80px,#ffe9b8 0,transparent 60%),radial-gradient(760px 460px at -120px 30%,#d8eefb 0,transparent 55%),var(--bg)}
+body.dark{--bg:#0e1b26;--paper:#16293a;--paper2:#1d3449;--ink:#eef6fb;--muted:#a9bfd0;--line:#2b465e;--accent-soft:#173d59}
+.sidebar{background:linear-gradient(180deg,#0d2f47,#0a2438);border-right:0;color:#dceefb}
+.sidebar .brand{filter:brightness(1.15)}
+.side-label{color:#7fb3d4}
+.nav-item{color:#c4ddef;border-radius:13px;padding:11px 13px}
+.nav-item:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px)}
+.nav-item.active{background:linear-gradient(120deg,#1593d8,#0f74b3);color:#fff;box-shadow:0 8px 20px rgba(21,147,216,.35)}
+.nav-item i{color:#ffd84d}
+.nav-count{background:rgba(255,255,255,.16);color:#fff}
+.sidebar-bottom .mini-goal{background:rgba(255,255,255,.09);color:#eaf5fc}
+.topbar{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.btn{border-radius:14px;font-weight:750;transition:transform .15s,box-shadow .15s,background .15s;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:11px 18px;box-shadow:0 3px 0 var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+.btn-primary{background:linear-gradient(180deg,#1a9be0,#0f74b3);border-color:#0b5f94;color:#fff;box-shadow:0 4px 0 #0b5f94,0 12px 24px rgba(18,130,201,.28)}
+.btn-primary:hover{background:linear-gradient(180deg,#25a8ec,#1282c9)}
+.btn-soft{background:var(--accent-soft);color:var(--accent-dark);box-shadow:0 3px 0 #bcdcf2}
+.btn:disabled{opacity:.5;transform:none;cursor:not-allowed}
+.page-heading h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}
+.eyebrow{color:#c07f13;letter-spacing:.16em}
+.home-showcase,.learning-intro{background:linear-gradient(125deg,#0d3a57,#1282c9 58%,#39a9dd);color:#fff;border:0;border-radius:26px;box-shadow:var(--shadow)}
+.home-showcase h2,.learning-intro h2{color:#fff}
+.home-showcase p,.learning-intro p{color:#d8eefb}
+.showcase-kicker{color:#ffd84d}
+.stat-card,.road-card,.panel{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.road-card{transition:transform .2s,box-shadow .2s}
+.road-card:hover{transform:translateY(-4px) rotate(-.2deg);box-shadow:0 24px 48px rgba(23,48,66,.16)}
+.road-marker{box-shadow:0 10px 24px rgba(18,130,201,.35)}
+.lesson-hero{background:linear-gradient(125deg,#0d3a57,#1282c9 60%,#f2b544 135%);color:#fff;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+.lesson-hero h2{color:#fff;font-size:clamp(26px,3.4vw,38px)}
+.lesson-hero p{color:#e3f2fb;max-width:640px}
+.lesson-hero .eyebrow{color:#ffd84d}
+.lesson-steps{position:sticky;top:82px;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:10px;margin:14px 0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;scrollbar-width:none}
+.lesson-steps::-webkit-scrollbar{display:none}
+.lesson-steps button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:750;cursor:pointer;transition:.18s}
+.lesson-steps button:hover,.lesson-steps button.active{background:#1282c9;border-color:#1282c9;color:#fff;transform:translateY(-1px)}
+.lesson-block{border-radius:22px;padding:26px;margin-bottom:16px;box-shadow:0 12px 32px rgba(23,48,66,.07);border:1px solid var(--line);scroll-margin-top:150px;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.block-title{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:7px 14px;font:800 12px Manrope;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.lesson-outcome{background:linear-gradient(120deg,#fff3d6,#ffe9b8);border:1px solid #f0d48a;color:#5c4305;border-radius:18px;padding:17px 19px}
+body.dark .lesson-outcome{background:#3a2f12;color:#ffe9b8;border-color:#6b5518}
+.lesson-vocab-card{background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:18px;padding:16px;transition:transform .18s,box-shadow .18s}
+.lesson-vocab-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(23,48,66,.13)}
+.vocab-icon{font-size:26px}
+.flip-btn{margin-top:9px;border:0;background:transparent;color:var(--accent-dark);font-size:11px;font-weight:800;cursor:pointer;padding:2px 0;text-decoration:underline}
+.flip-card.translation-hidden small{filter:blur(6px);user-select:none}
+.audio-btn{background:#1282c9;border-color:#1282c9;color:#fff;border-radius:999px;padding:7px 13px;font-weight:800;box-shadow:0 3px 0 #0b5f94;transition:.15s}
+.audio-btn:hover{transform:translateY(-1px);background:#1a9be0}
+.audio-btn.speaking{background:#f2b544;border-color:#d99a22;color:#4a3200;box-shadow:0 3px 0 #d99a22}
+.example,.reading-card,.clock-lab,.calendar-lab{border-radius:16px}
+.dialogue-line .speaker{background:#1282c9;color:#fff;border-radius:999px;padding:4px 11px;font-weight:800}
+.dialogue-line .speaker.alt{background:#f2b544;color:#4a3200}
+.quiz-question{border-radius:17px;padding:17px;background:var(--paper2);border:1px solid var(--line)}
+.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:650;cursor:pointer;transition:.16s;box-shadow:0 3px 0 var(--line)}
+.quiz-option:hover{border-color:#1282c9;transform:translateX(3px)}
+.quiz-option.selected{border-color:#1282c9;background:var(--accent-soft)}
+.quiz-option.correct{border-color:#2e9e5b;background:#e3f6ea;color:#14532d;box-shadow:0 3px 0 #2e9e5b}
+.quiz-option.wrong{border-color:#d9534f;background:#fdeceb;color:#7a1f1c;box-shadow:0 3px 0 #d9534f}
+body.dark .quiz-option.correct{background:#123524;color:#b9f0cd}
+body.dark .quiz-option.wrong{background:#3d1a18;color:#ffc9c5}
+.order-word{border-radius:12px;padding:10px 14px;font-weight:750;border:2px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer;transition:.15s}
+.order-word:hover:not(:disabled){border-color:#1282c9;transform:translateY(-2px)}
+.order-word:disabled{opacity:.35}
+.chosen-word{background:#1282c9;color:#fff;border-radius:10px;padding:6px 11px;font-weight:750}
+.lesson-progress-pill{position:sticky;bottom:16px;z-index:19;width:fit-content;margin:8px auto 0;background:#0d2f47;color:#fff;border-radius:999px;padding:10px 18px;font:750 12.5px Manrope;box-shadow:0 14px 32px rgba(13,47,71,.35)}
+.lesson-link{border-radius:13px;transition:.16s}
+.lesson-link:hover{transform:translateX(3px)}
+.lesson-link.active{background:var(--accent-soft);color:var(--accent-dark);font-weight:800}
+#bardouFab{animation:bob 2.6s ease-in-out infinite;border:2px solid #bfe0f7}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:760px){.lesson-block{padding:19px}.lesson-steps{top:74px}.lesson-hero{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
