@@ -1,4 +1,4 @@
-# Trilha ao Inglês · versão 18
+# Trilha ao Inglês · versão 19
 
 Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 horas em 10 unidades.
 
@@ -76,3 +76,9 @@ Dez aulas de aproximadamente 1 hora (10h), no mesmo padrão das anteriores: Numb
 
 ## Redesenho visual v18
 Nova identidade dinâmica (azul-arara, amarelo e papel quente), botões táteis com sombra e resposta ao toque, navegação por etapas fixa dentro da aula, pílula de progresso das tarefas (questões/frase/produção/oral), cartões de vocabulário com esconder/mostrar tradução para treinar memória, Bardou animado e correções para botões não quebrarem quando o navegador bloqueia o armazenamento local.
+
+
+## v19 · interface refeita + Unidade 5
+Engenharia reversa de princípios de apps famosos de idiomas (sem copiar design): uma ação principal óbvia, caminho visível, progresso sempre à mostra, erro sem punição e mascote como relação. Interface limpa e espaçosa, onboarding acolhedor com o Bardou, perfil corrigido, setinhas removidas dos botões.
+- Bardou agora é ilustração desenhada à mão (bardou.png, fundo transparente), sem caixa quadrada: arrastável para cima/baixo, escondível na borda da tela com botão Esconder e toque para voltar, painel com animação suave.
+- Unidade 5 Daily Routines (15h): 10 aulas no padrão, avaliação final de 20 questões (mínimo 16/20), produção final longa obrigatória, Bardou ensinando Simple Present, negativas, perguntas e frequência.

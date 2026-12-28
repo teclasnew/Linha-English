@@ -281,3 +281,67 @@ body.dark .quiz-option.wrong{background:#3d1a18;color:#ffc9c5}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(max-width:760px){.lesson-block{padding:19px}.lesson-steps{top:74px}.lesson-hero{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v19 · interface limpa (engenharia reversa de apps famosos, sem copiar) =====
+   Princípios: uma ação principal óbvia, caminho visível, progresso sempre à mostra,
+   erro sem punição, mascote como relação, zero poluição. */
+:root{--bg:#fbfaf6;--paper:#ffffff;--paper2:#f4f6f3;--ink:#1c2b33;--muted:#64747d;--line:#e3e8e2;--accent:#1282c9;--accent-dark:#0b5f94;--accent-soft:#e8f4fc;--shadow:0 10px 30px rgba(28,43,51,.07)}
+body{background:var(--bg)}
+body.dark{--bg:#101a21;--paper:#18262f;--paper2:#1f313d;--ink:#eef5f8;--muted:#a4b6c0;--line:#2a3f4c;--accent-soft:#17384f}
+.sidebar{background:var(--paper);border-right:1px solid var(--line);color:var(--ink)}
+.sidebar .brand{filter:none}
+.side-label{color:var(--muted)}
+.nav-item{color:var(--muted)}
+.nav-item:hover{background:var(--paper2);color:var(--ink);transform:none}
+.nav-item.active{background:var(--accent-soft);color:var(--accent-dark);box-shadow:none}
+.nav-item i{color:var(--accent)}
+.nav-count{background:var(--paper2);color:var(--muted)}
+.sidebar-bottom .mini-goal{background:var(--paper2);color:var(--ink)}
+.topbar{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.avatar{width:40px;height:40px;font-size:12px;background:#1282c9;cursor:pointer;transition:transform .15s}
+.avatar:hover{transform:scale(1.07)}
+#profilePopover{position:fixed;right:16px;top:66px;width:min(320px,calc(100vw - 32px));z-index:200;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 54px rgba(28,43,51,.20);padding:12px}
+#profilePopover button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);border-radius:12px;padding:11px 12px;font-weight:700;cursor:pointer}
+#profilePopover button:hover{background:var(--paper2)}
+#profilePopover button small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.profile-pop-head{padding:8px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.profile-pop-head small{display:block;color:var(--muted)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bfe0f7;outline-offset:2px}
+.home-showcase,.learning-intro{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.home-showcase h2,.learning-intro h2{color:var(--ink)}
+.home-showcase p,.learning-intro p{color:var(--muted)}
+.showcase-kicker{color:#b97d10}
+.lesson-hero{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.lesson-hero h2{color:var(--ink)}
+.lesson-hero p{color:var(--muted)}
+.lesson-hero .eyebrow{color:#b97d10}
+.lesson-content{max-width:920px}
+.lesson-block{box-shadow:none;border-radius:20px}
+.lesson-outcome{background:#fff7e0;border-color:#f0d48a;color:#5c4305}
+.road-card,.stat-card,.panel{box-shadow:none}
+.road-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+/* Onboarding acolhedor com o Bardou */
+.onboarding{background:radial-gradient(700px 420px at 80% -60px,#ffe9b8 0,transparent 60%),radial-gradient(640px 420px at 8% 90%,#d8eefb 0,transparent 55%),var(--bg)}
+.onboard-bardou{width:min(230px,52vw);display:block;margin:6px auto -34px;position:relative;z-index:2;filter:drop-shadow(0 16px 22px rgba(28,43,51,.18))}
+.onboard-card{border-radius:28px;padding-top:52px;box-shadow:0 24px 54px rgba(28,43,51,.12)}
+.onboard-card h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em}
+.level-options label span,.time-options label span{border-radius:16px;transition:.16s}
+.level-options label:hover span,.time-options label:hover span{border-color:#1282c9;transform:translateY(-2px)}
+.level-options input:checked+span,.time-options input:checked+span{background:var(--accent-soft);border-color:#1282c9;color:var(--accent-dark)}
+/* Bardou: imagem desenhada, sem caixa quadrada, arrastável e escondível */
+#bardouFab{background:transparent;border:0;box-shadow:none;padding:0;gap:0;animation:none;touch-action:none;cursor:grab}
+#bardouFab:active{cursor:grabbing}
+#bardouFab span{display:none}
+#bardouFab .bardou-img{width:92px;height:auto;filter:drop-shadow(0 12px 16px rgba(28,43,51,.28));transition:transform .2s;pointer-events:none}
+#bardouFab:hover .bardou-img{transform:translateY(-4px) rotate(-2deg)}
+#bardouRoot.bardou-hidden #bardouFab{transform:translateX(58%);opacity:.92}
+#bardouRoot.bardou-hidden #bardouFab .bardou-img{width:76px}
+#bardouPanel{border-radius:24px;box-shadow:0 28px 64px rgba(28,43,51,.24)}
+#bardouPanel:not(.hidden){animation:bardouIn .34s cubic-bezier(.2,.9,.25,1.15) both;transform-origin:bottom right}
+@keyframes bardouIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.bardou-head{background:var(--paper2)}
+.bardou-head .bardou-img{width:58px;height:auto}
+.bardou-msg .bardou-img{width:38px;height:auto;flex-shrink:0}
+#bardouHide{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:750;cursor:pointer;margin-left:8px}
+#bardouClose{margin-left:6px}
+@media(max-width:760px){#bardouFab .bardou-img{width:76px}.onboard-bardou{width:180px}}
