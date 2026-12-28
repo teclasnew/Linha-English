@@ -126,3 +126,15 @@ body.dark .lesson-outcome{background:#334638;border-color:#4e6654;border-left-co
 body.dark .home-showcase,body.dark .home-next,body.dark .learning-intro,body.dark .road-card{box-shadow:none}
 body.dark .showcase-art:after{background:linear-gradient(transparent,rgba(0,0,0,.72))}
 @media(max-width:760px){.home-showcase{grid-template-columns:1fr}.showcase-art{min-height:220px;grid-row:1}.showcase-copy{padding:25px}.home-next{grid-template-columns:1fr}.next-progress{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.learning-intro{align-items:flex-start;flex-direction:column}.learning-road:before{left:28px}.road-unit,.road-unit:nth-child(even){grid-template-columns:58px minmax(0,1fr);min-height:170px;gap:12px}.road-marker{grid-column:1;width:52px;height:52px}.road-card,.road-unit:nth-child(even) .road-card{grid-column:2;border-radius:20px 20px 20px 7px;padding:18px}.road-footer{align-items:flex-start;flex-direction:column}.road-footer .btn{width:100%}}
+
+/* Avaliação de fechamento da Unidade 1 */
+.review-assessment{display:grid;gap:12px}
+.review-question{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.review-question>b{display:block;margin-bottom:10px;font-size:14px;line-height:1.5}
+.review-question .quiz-option.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.review-question .quiz-option:disabled{cursor:default;opacity:1}
+.review-assessment-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}
+.review-result{display:grid;gap:5px;padding:13px 15px;border-radius:12px;background:var(--paper2);color:var(--ink);font-size:13px}
+.review-result:empty{display:none}
+.review-result strong{font:800 22px Manrope}
+.review-result span{color:var(--muted);line-height:1.5}
