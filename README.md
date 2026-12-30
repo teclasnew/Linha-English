@@ -1,4 +1,4 @@
-# Trilha ao Inglês · versão 19
+# Trilha ao Inglês · versão 23
 
 Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 horas em 10 unidades.
 
@@ -25,7 +25,23 @@ Plataforma front-end de aprendizagem de inglês baseada no planejamento de 100 h
 - As aulas detalhadas incluem explicação contextualizada, conversa com tradução, áudio por síntese de voz, exemplos extras, comparações entre formas corretas e incorretas, construção de frase, questões com feedback e prática oral.
 - A conclusão de cada aula registra o progresso e agenda revisões para 1, 3, 7 e 30 dias.
 - Ao concluir as aulas 1 a 9, a próxima aula abre automaticamente. Ao concluir a Aula 10, o aluno volta à trilha de aprendizagem.
-- As Unidades 1 a 4 liberam dez aulas reais cada. As demais permanecem em preparação, exceto o conteúdo parcial legado que já existia na Unidade 5.
+- As Unidades 1 a 8 liberam dez aulas didáticas cada. As Unidades 9 e 10 continuam em preparação e não são apresentadas como conteúdo concluído.
+
+## Unidade 7 concluída — Comida e compras
+As dez aulas detalhadas cobrem:
+1. Food and Drinks: Essential Vocabulary.
+2. Meals and Everyday Eating Habits.
+3. Countable and Uncountable Nouns.
+4. A, An and Some.
+5. Some, Any and Quantities.
+6. How Much and How Many: Asking About Quantity and Price.
+7. Likes, Dislikes and Food Preferences.
+8. Polite Requests: I’d Like, Can I Have and Would You Like.
+9. Eating Out and Shopping for Food (restaurante, supermercado, leitura e escrita contextualizadas).
+10. Unit 7 Review and Assessment.
+- As aulas incluem vocabulário agrupado com áudio, explicações em português, exemplos traduzidos, erros comuns, diálogos, construção de frase, três questões com feedback por aula, produção escrita com critérios e prática oral.
+- A avaliação final contém 20 questões cumulativas, com meta de 16/20 (80%), feedback explicativo e indicação da aula relacionada a cada resposta.
+- A conclusão registra progresso e agenda revisões para 1, 3, 7 e 30 dias. A Unidade 8 permanece bloqueada/em preparação.
 
 ## Imagens
 As cenas usam fotografias servidas pelo CDN do Unsplash. É necessária conexão com a internet para carregá-las. O texto alternativo descreve cada imagem para acessibilidade.
@@ -82,3 +98,55 @@ Nova identidade dinâmica (azul-arara, amarelo e papel quente), botões táteis 
 Engenharia reversa de princípios de apps famosos de idiomas (sem copiar design): uma ação principal óbvia, caminho visível, progresso sempre à mostra, erro sem punição e mascote como relação. Interface limpa e espaçosa, onboarding acolhedor com o Bardou, perfil corrigido, setinhas removidas dos botões.
 - Bardou agora é ilustração desenhada à mão (bardou.png, fundo transparente), sem caixa quadrada: arrastável para cima/baixo, escondível na borda da tela com botão Esconder e toque para voltar, painel com animação suave.
 - Unidade 5 Daily Routines (15h): 10 aulas no padrão, avaliação final de 20 questões (mínimo 16/20), produção final longa obrigatória, Bardou ensinando Simple Present, negativas, perguntas e frequência.
+
+
+## v20 · Unidade 6 concluída — Questions
+A Unidade 6 libera dez aulas completas sobre a construção de perguntas em inglês. A sequência cobre:
+1. Question Structure: Yes/No and WH-Questions — ordem das palavras e tipos de pergunta.
+2. WH-Questions — what, where, when, who, why e which.
+3. How Questions — how, how old, how many, how much, how often, how long e how far.
+4. Questions with Do and Does — auxiliares, forma-base, respostas curtas e do como auxiliar/verbo principal.
+5. Questions with To Be — am/is/are, inversão, WH + be e respostas curtas.
+6. Questions with Can and Could — habilidade, possibilidade e pedidos educados.
+7. Subject and Object Questions — diferença entre who/what como sujeito e como objeto.
+8. Questions About People, Places, Things and Possessions — whose, posse, is there/are there e perguntas contextualizadas.
+9. Interviews, Follow-up Questions and Real Conversations — entrevistas, perguntas de acompanhamento e estratégias para manter uma conversa.
+10. Final Review and Assessment — avaliação cumulativa de 20 questões, meta de 16/20 (80%), produção escrita obrigatória e prática oral.
+
+Cada aula inclui objetivo, vocabulário com áudio, explicação em português, contrastes de formas corretas/incorretas, diálogo traduzido, exemplos adicionais, montagem de frase, questões com feedback, produção escrita por critérios e prática oral. A conclusão continua condicionada às atividades da aula. O teste de fala é autodeclarado, não uma avaliação automática da pronúncia.
+
+O Bardou foi atualizado para reconhecer os tópicos da Unidade 6 e orientar dúvidas sobre WH-questions, how-questions, do/does, to be, can/could, subject/object questions, whose e perguntas sobre existência. As respostas continuam locais e baseadas em regras e conteúdo preparado, não em IA generativa.
+
+
+## v22 · Unidade 8 concluída — Gostos e habilidades
+A Unidade 8 libera dez aulas didáticas completas sobre preferências, hobbies, habilidades e apresentação pessoal:
+1. Like, Love and Hate: Expressing Preferences — like/love/enjoy/hate, afirmativas, negativas, terceira pessoa e verbo-ing.
+2. Hobbies and Interests — play/go/do, atividades de tempo livre, frequência, lugar e companhia.
+3. Can and Can’t: Ability and Possibility — afirmativas, negativas, perguntas, respostas curtas e verbo-base.
+4. Talking About Skills and What You Do Well — well, very well, a little, yet e contraste good/well.
+5. Adjectives of Opinion and Description — adjetivos, posição antes do substantivo e depois de to be.
+6. Basic Connectors: And, But and Because — adição, contraste e justificativas completas.
+7. Talking About Preferences: A Personal Profile — integração de preferências, habilidades e motivos.
+8. Reading: Free Time and Personal Interests — leitura contextualizada, ideia principal, busca de detalhes e compreensão.
+9. Writing and Speaking: My Interests and Abilities — produção escrita de 9–12 frases e apresentação oral guiada.
+10. Unit 8 Review and Assessment — avaliação cumulativa de 20 questões, meta 16/20 (80%), produção final obrigatória e prática oral.
+
+As aulas 1 a 9 incluem explicações em português, vocabulário por categorias com áudio, exemplos traduzidos, erros comuns, diálogos, construção de frase, questões com feedback, produção escrita avaliada por critérios e prática oral. O Bardou foi atualizado com o vocabulário e as estruturas da Unidade 8. A Unidade 9 permanece em preparação.
+
+
+## v23 · Unidade 9 concluída — Ações acontecendo agora (Present Continuous)
+A Unidade 9 libera dez aulas didáticas: 1) Actions in Progress: Verb Vocabulary; 2) Present Continuous: Affirmative; 3) Spelling Rules: Adding -ing; 4) Present Continuous: Negative Forms; 5) Present Continuous: Questions and Short Answers; 6) Present Simple vs Present Continuous; 7) Describing Pictures and Scenes; 8) Conversation: What’s Happening?; 9) Writing and Speaking: A Scene in Progress; 10) Unit 9 Review and Assessment.
+- As aulas 1 a 9 incluem objetivos, vocabulário por categoria com áudio, explicações em português, exemplos traduzidos, erros comuns, diálogos, construção de frase, quatro questões com feedback, produção escrita por critérios e prática oral.
+- A avaliação final contém 20 questões cumulativas, meta de 16/20 (80%), feedback por questão e indicação da aula para revisar.
+- Conteúdo gramatical: afirmativa, negativa, perguntas Yes/No e WH, respostas curtas, contrações, regras de grafia do -ing, usos temporários, contraste com Simple Present e verbos de estado mais comuns.
+- O Bardou foi atualizado para responder sobre Present Continuous, regras de -ing e contraste com Simple Present. A Unidade 10 permanece em preparação.
+- Validação: sintaxe JavaScript e integridade do ZIP conferidas; teste visual completo em navegador não executado.
+
+
+## v24 · Unidade 10 concluída — Lugares e direções
+A Unidade 10 libera dez aulas didáticas: 1) Places in Town: Essential Vocabulary; 2) Shops, Services and Neighborhood Places; 3) Prepositions of Place; 4) Imperatives: Giving Simple Instructions; 5) Asking for Directions: How Do I Get To…?; 6) Following a Route: Landmarks and Sequence; 7) Transportation and Getting Around; 8) Dialogue: Asking for and Giving Directions; 9) Writing: Describe My Neighborhood; 10) Unit 10 Review and Assessment.
+- As aulas 1 a 9 incluem objetivos, vocabulário categorizado com áudio, explicações em português, exemplos traduzidos, erros comuns, diálogos, construção de frase, quatro questões com feedback, produção escrita por critérios e prática oral.
+- A avaliação final contém 20 questões cumulativas, meta de 16/20 (80%), feedback por questão e indicação da aula para revisar. Inclui também produção escrita e oral com critérios.
+- Conteúdo: lugares urbanos, estabelecimentos, there is/there are, preposições de lugar, imperativos afirmativos e negativos, pedidos educados, perguntas How do I get to…?, pontos de referência, sequência de rotas e meios de transporte.
+- O Bardou foi atualizado para responder sobre lugares, direções, preposições, imperativos e transporte. As dez unidades planejadas do A1 estão disponíveis na trilha.
+- Validação: sintaxe JavaScript e integridade do ZIP conferidas; teste visual completo em navegador não executado.

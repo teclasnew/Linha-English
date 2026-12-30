@@ -345,3 +345,38 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #bardouHide{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:750;cursor:pointer;margin-left:8px}
 #bardouClose{margin-left:6px}
 @media(max-width:760px){#bardouFab .bardou-img{width:76px}.onboard-bardou{width:180px}}
+
+/* === Arara mascote (referência de Ryu): logo respirando/piscando, silhueta na busca, reações no Monte a frase === */
+.brand-arara{display:inline-flex;align-items:center;gap:12px}
+.brand-text{font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:21px;line-height:1.05;color:#263b2e;letter-spacing:-.02em}
+.brand-text em{font-style:normal;color:#5b4bc4;display:block}
+.welcome-arara .brand-text{font-size:26px}
+.arara{position:relative;display:inline-block;width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#0d0a1c;box-shadow:0 8px 20px rgba(38,27,110,.35),inset 0 0 0 2px rgba(150,120,255,.45);animation:araraBreathe 3.2s ease-in-out infinite;transform-origin:50% 85%}
+.welcome-arara .arara{width:88px;height:88px}
+.arara img{width:100%;height:100%;object-fit:cover;display:block}
+.arara-lid{position:absolute;background:#1a2680;border-radius:50%;transform:scaleY(0);transform-origin:50% 0;animation:araraBlink 4.6s ease-in-out infinite;pointer-events:none}
+.lid-l{left:24%;top:31%;width:25%;height:21%}
+.lid-r{left:60%;top:29%;width:23%;height:20%}
+.arara-pupil{position:absolute;width:7%;height:7%;border-radius:50%;background:#0a0818;opacity:0;pointer-events:none}
+.pup-l{left:34%;top:37%}.pup-r{left:68%;top:35%}
+.arara-smile{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s;pointer-events:none}
+@keyframes araraBreathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.045) translateY(-1.5px)}}
+@keyframes araraBlink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+/* busca: só silhueta monocromática */
+.vocab-tools{position:relative}
+.search-arara{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;overflow:hidden;pointer-events:none;opacity:.85}
+.search-arara img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.45) contrast(1.3)}
+.vocab-tools input{padding-left:52px!important}
+/* atividade Monte a frase */
+.order-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.arara-activity{width:92px;height:92px}
+.arara-activity.is-wrong{animation:araraWrong 1.15s ease-in-out}
+.arara-activity.is-wrong .arara-pupil{opacity:1;animation:araraEyeRoll 1.15s ease-in-out}
+.arara-activity.is-wrong .arara-lid{animation:none;transform:scaleY(.45)}
+.arara-activity.is-correct{animation:araraCorrect 1.15s ease-in-out}
+.arara-activity.is-correct .arara-smile{opacity:1}
+.arara-activity.is-correct .arara-lid{animation:none;transform:scaleY(.3)}
+@keyframes araraWrong{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg) translateX(-3px)}35%{transform:rotate(8deg) translateX(3px)}55%{transform:rotate(-7deg)}75%{transform:rotate(5deg)}}
+@keyframes araraEyeRoll{0%{transform:translate(0,0)}25%{transform:translate(4px,-5px)}50%{transform:translate(7px,1px)}75%{transform:translate(2px,4px)}100%{transform:translate(0,0)}}
+@keyframes araraCorrect{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(4px) rotate(2deg)}50%{transform:translateY(-3px) rotate(-1deg)}75%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.arara,.arara-lid{animation:none}}
