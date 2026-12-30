@@ -620,3 +620,33 @@ body.no-motion .mini-goal:hover .clock-svg,body.no-motion .thermo-scale span:hov
 @keyframes ucDrop{0%{opacity:0;transform:translate(-58px,-70px) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translate(58px,34px) scale(1.1)}}
 .bardou-note{color:var(--accent-dark);font-weight:700;font-size:12px}
 @media(prefers-reduced-motion:reduce){.uc-water,.uc-drop{transition:none;animation:none}.unit-celebration.show .uc-fill{height:100%}}
+
+/* v30 mobile fix: arara visível, Jogos no menu, barra inferior legível */
+.nav-short{display:none}
+#bardouRoot{position:static}
+#bardouFab{position:fixed!important;right:22px!important;bottom:22px!important;z-index:999!important;display:flex!important;opacity:1!important;visibility:visible!important;width:76px;height:76px;border-radius:50%;align-items:center;justify-content:center}
+#bardouFab .bardou-arara{width:76px!important;height:76px!important;display:block!important;opacity:1!important}
+#bardouPanel{z-index:1000!important}
+.welcome-mark{z-index:5;background:rgba(255,255,255,.88);padding:8px 14px 8px 8px;border-radius:999px;box-shadow:0 10px 28px rgba(28,43,51,.14)}
+.welcome-mark .brand-text{color:#263b2e!important}
+.onboard-bardou{margin:74px auto -18px!important;width:min(190px,48vw)!important}
+.breadcrumb b{display:none!important}
+@media(max-width:680px){
+ .sidebar{height:70px!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;z-index:900!important}
+ .main-nav{display:flex!important;height:100%}
+ .main-nav .nav-item:nth-child(6){display:flex!important}
+ .main-nav .nav-item{flex:1 1 0!important;min-width:0!important;padding:5px 1px!important;gap:2px!important;font-size:9.5px!important;line-height:1.1;white-space:nowrap;overflow:hidden;align-items:center;justify-content:center}
+ .main-nav .nav-item i{width:21px;height:21px;flex:0 0 21px}
+ .main-nav .nav-item i svg{width:20px;height:20px}
+ .nav-full{display:none!important}.nav-short{display:inline!important}
+ .main-area{padding-bottom:76px!important}
+ #bardouFab{right:14px!important;bottom:84px!important;width:64px;height:64px}
+ #bardouFab .bardou-arara{width:64px!important;height:64px!important}
+ #bardouPanel{right:10px!important;left:10px;width:auto!important;bottom:156px!important;height:min(560px,calc(100dvh - 176px))!important}
+ .welcome-mark{top:14px!important;left:14px!important}
+ .welcome-arara .arara{width:52px;height:52px}
+ .welcome-arara .brand-text{font-size:19px}
+ .welcome-arara .brand-text em{display:inline}
+ .onboard-bardou{margin-top:86px!important;width:min(165px,44vw)!important}
+ .breadcrumb span{display:none!important}
+}
