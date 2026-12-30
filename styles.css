@@ -357,9 +357,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .arara-lid{position:absolute;background:#1a2680;border-radius:50%;transform:scaleY(0);transform-origin:50% 0;animation:araraBlink 4.6s ease-in-out infinite;pointer-events:none}
 .lid-l{left:24%;top:31%;width:25%;height:21%}
 .lid-r{left:60%;top:29%;width:23%;height:20%}
-.arara-pupil{position:absolute;width:7%;height:7%;border-radius:50%;background:#0a0818;opacity:0;pointer-events:none}
 .pup-l{left:34%;top:37%}.pup-r{left:68%;top:35%}
-.arara-smile{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s;pointer-events:none}
 @keyframes araraBreathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.045) translateY(-1.5px)}}
 @keyframes araraBlink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
 /* busca: só silhueta monocromática */
@@ -370,15 +368,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 /* atividade Monte a frase */
 .order-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .arara-activity{width:92px;height:92px}
-.arara-activity.is-wrong{animation:araraWrong 1.15s ease-in-out}
-.arara-activity.is-wrong .arara-pupil{opacity:1;animation:araraEyeRoll 1.15s ease-in-out}
-.arara-activity.is-wrong .arara-lid{animation:none;transform:scaleY(.45)}
-.arara-activity.is-correct{animation:araraCorrect 1.15s ease-in-out}
-.arara-activity.is-correct .arara-smile{opacity:1}
-.arara-activity.is-correct .arara-lid{animation:none;transform:scaleY(.3)}
-@keyframes araraWrong{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg) translateX(-3px)}35%{transform:rotate(8deg) translateX(3px)}55%{transform:rotate(-7deg)}75%{transform:rotate(5deg)}}
-@keyframes araraEyeRoll{0%{transform:translate(0,0)}25%{transform:translate(4px,-5px)}50%{transform:translate(7px,1px)}75%{transform:translate(2px,4px)}100%{transform:translate(0,0)}}
-@keyframes araraCorrect{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(4px) rotate(2deg)}50%{transform:translateY(-3px) rotate(-1deg)}75%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.arara,.arara-lid{animation:none}}
 
 /* === v26: correções Ryu === */
@@ -442,3 +431,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .lesson-link.locked{opacity:.55;cursor:not-allowed}
 @media(max-width:860px){.home-extras{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#bardouRoot.bardou-hidden .bardou-wing,#bardouPanel:not(.hidden){animation:none}}
+
+/* v27: frames reais da arara, fotos reais, menu do perfil animado, termômetro */
+.arara-activity{animation:none}
+.arara-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .09s linear}
+.speaker-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-popover{width:272px;border-radius:18px;padding:12px}
+.profile-pop-head{display:flex;align-items:center;gap:11px;padding:6px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.profile-pop-head b{font:800 16px Manrope;display:block}
+.profile-pop-head small{color:var(--muted);font-size:11px}
+.pop-arara{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:inset 0 0 0 2px rgba(150,120,255,.5);animation:araraBreathe 3.2s ease-in-out infinite}
+.pop-arara img{width:100%;height:100%;object-fit:cover;display:block}
+.pop-item{position:relative;display:flex!important;align-items:center;gap:10px;overflow:hidden;border-radius:12px!important;transition:background .2s,transform .2s}
+.pop-item .pop-txt{position:relative;z-index:1;font-weight:700}
+.pop-item .pop-txt small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:1px}
+.pop-ico{position:relative;z-index:0;width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;font-size:17px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:11px;transform:translateX(-46px) rotate(-24deg) scale(.6);opacity:0;transition:transform .38s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+.pop-item:hover,.pop-item:focus-visible{background:var(--paper2);transform:translateX(2px)}
+.pop-item:hover .pop-ico,.pop-item:focus-visible .pop-ico,.pop-item:active .pop-ico{transform:translateX(0) rotate(0) scale(1);opacity:1}
+.level-wrap{position:relative}
+.level-pill{border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.level-pill:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(38,52,43,.14)}
+.thermo-pop{display:none;position:absolute;right:0;top:calc(100% + 12px);width:288px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);z-index:100}
+.thermo-pop.open{display:block;animation:fade .2s ease both}
+.thermo-head b{font:800 15px Manrope;display:block}
+.thermo-head small{color:var(--muted);font-size:11px}
+.thermo-track{position:relative;height:16px;border-radius:20px;margin:20px 4px 8px;background:linear-gradient(90deg,#d98a7a,#e8cf9a 50%,#8fb996);box-shadow:inset 0 2px 5px rgba(0,0,0,.14)}
+.thermo-fill{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.4));border-right:3px solid var(--paper);transition:width .8s cubic-bezier(.34,1.3,.64,1)}
+.thermo-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));transition:left .8s cubic-bezier(.34,1.3,.64,1)}
+.thermo-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);padding:0 2px}
+.thermo-stats{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.5}
+@media(max-width:680px){.thermo-pop{position:fixed;right:12px;top:58px;width:min(320px,calc(100vw - 24px))}}
+@media(prefers-reduced-motion:reduce){.pop-ico,.thermo-fill,.thermo-dot,.pop-arara{transition:none;animation:none}}
