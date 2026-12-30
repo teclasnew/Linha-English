@@ -1384,17 +1384,6844 @@ function a2Lesson(u,li){
  const assessment=[...d.questions,
   ["Qual frase usa o conteúdo desta unidade corretamente?",[d.examples[0][0],d.rightWrong[0][2],d.rightWrong[1][2]],0,"Confira os exemplos da unidade."],
   ["Na avaliação, o que você deve fazer ao errar?",["Desistir","Ler a explicação e revisar a aula indicada","Chutar de novo sem ler"],1,"Erro com explicação vira revisão."]];
+ const deep=(typeof A2_DEEP!=='undefined'&&A2_DEEP[u]&&A2_DEEP[u][li])||null;
+ const vocabUseHtml=deep&&deep.vocabUse?('<h4>Palavras em uso, em frase de verdade</h4>'+deep.vocabUse.map(v=>{const term=v[0],sentence=v.length>3?v[2]:v[1],tr=v.length>3?v[3]:v[2];return '<div class="example"><b>'+term+' — '+sentence+'</b><small>'+tr+'</small></div>'}).join('')):'';
  const lesson={title:d.topics[li],goal:focus[1]+" Tema: "+d.en+".",
-  intro:[d.examples[li%d.examples.length][0],d.examples[li%d.examples.length][1]],
-  vocab:d.vocab,explain:d.explain+"<p><b>Foco desta aula:</b> "+focus[0]+". "+focus[1]+"</p>"+A2_HOWTO[li],
-  rightWrong:d.rightWrong,dialogue:d.dialogue,examples:d.examples,
+  intro:deep?[deep.examples[0][0],deep.examples[0][1]]:[d.examples[li%d.examples.length][0],d.examples[li%d.examples.length][1]],
+  vocab:d.vocab,explain:(deep?deep.explain:d.explain)+"<p><b>Foco desta aula:</b> "+focus[0]+". "+focus[1]+"</p>"+vocabUseHtml+A2_HOWTO[li],
+  rightWrong:d.rightWrong,dialogue:deep?deep.dialogue:d.dialogue,examples:deep?deep.examples.map(e=>[e[0],e[1]]):d.examples,
   order:d.order,orderAnswer:d.orderAnswer,orderMeaning:d.orderMeaning,
-  questions:qs,oral:d.oral,
+  questions:deep?deep.questions:qs,oral:d.oral,
   next:isReview?"Unidade concluída: a aguinha desce pra próxima unidade do A2.":"Na próxima aula: "+d.topics[li+1]+"."};
  if(li>=6)lesson.production=d.production;
  if(isReview){lesson.review=true;lesson.assessment=assessment;lesson.passScore=8;}
  return lesson;
 }
+const A2_DEEP_01=[
+[
+{explain:"<p><b>Yesterday</b> significa <b>ontem</b> e funciona como uma etiqueta de tempo: quando ela aparece, a ação já terminou e o verbo precisa mostrar isso. A frase se monta assim: <b>pessoa + verbo no passado + complemento + yesterday</b>. Por exemplo, <i>Mia + cleaned + her room + yesterday</i> = <i>Mia cleaned her room yesterday</i> (A Mia limpou o quarto dela ontem). Repare que <i>yesterday</i> pode ir no fim, que é o lugar mais comum, ou no começo para dar destaque ao dia: <i>Yesterday, Mia cleaned her room</i>. Nos dois casos, o verbo continua no passado.</p><p>O erro clássico do brasileiro é traduzir palavra por palavra e manter o verbo no presente, porque em português a gente às vezes fala «ontem eu vou lá e...» contando história. Em inglês isso não funciona: <b>certo</b> <i>Yesterday I stayed home</i> (Ontem eu fiquei em casa); <b>errado</b> <i>Yesterday I stay home</i>, porque <i>stay</i> é presente e briga com <i>yesterday</i>. Pense assim: <i>yesterday</i> fecha a porta do presente — tudo que vem com ele já aconteceu.</p><p>Para começar uma conversa sobre ontem, a pergunta-modelo é <i>How was your day yesterday?</i> (Como foi seu dia ontem?) e a resposta curta pode ser <i>It was busy</i> (Foi corrido) seguida de um detalhe: <i>I helped my mother in the kitchen</i> (Ajudei minha mãe na cozinha). Um detalhe só já transforma resposta seca em conversa de verdade.</p>",
+examples:[["Yesterday, Tom fixed his bicycle in the garage.","Ontem, o Tom consertou a bicicleta dele na garagem."],["Sara called her cousin yesterday evening.","A Sara ligou para a prima dela ontem à noite."],["We stayed at home yesterday because it rained.","Ficamos em casa ontem porque choveu."],["How was your day yesterday?","Como foi o seu dia ontem?"]],
+questions:[["Você quer contar que ontem estudou inglês. Qual frase você diz?",["Yesterday I studied English.","Yesterday I study English.","Yesterday I studies English."],0,"Com yesterday, o verbo vai para o passado: study vira studied."],["Complete: ___ , Ben washed his car.",["Tomorrow","Yesterday","Every day"],1,"Washed está no passado, então a etiqueta de tempo é yesterday (ontem)."],["Um amigo pergunta: “How was your day yesterday?” Qual resposta combina?",["It is busy every day.","It will be busy tomorrow.","It was busy. I helped my father."],2,"A pergunta é sobre ontem, então a resposta usa was e verbo no passado."],["Qual frase está errada?",["Yesterday Mia cleans her room.","Yesterday Ava danced at the party.","Yesterday, Leo played volleyball."],0,"Cleans é presente; com yesterday o certo é cleaned."]],
+vocabUse:[["yesterday","I rested yesterday afternoon.","Eu descansei ontem à tarde."],["cleaned","Rafael cleaned the kitchen after lunch.","O Rafael limpou a cozinha depois do almoço."],["stayed home","We stayed home and played cards.","Ficamos em casa e jogamos cartas."],["busy","My day was busy yesterday.","Meu dia foi corrido ontem."]],
+dialogue:[["Maya","How was your day yesterday, Rafael?","Como foi seu dia ontem, Rafael?"],["Rafael","It was busy. I cleaned my room and helped my mother.","Foi corrido. Limpei meu quarto e ajudei minha mãe."],["Maya","I stayed home too. It rained all afternoon.","Eu também fiquei em casa. Choveu a tarde toda."],["Rafael","But in the evening I played cards with my brother.","Mas à noite joguei cartas com meu irmão."]]},
+{explain:"<p>Verbo regular no passado simples ganha <b>-ed</b> no fim, e isso vale para todas as pessoas — <i>I, you, he, she, we, they</i> usam a mesma forma, sem <i>-s</i> extra. Monte assim: <b>pessoa + verbo-ed + complemento</b>: <i>She + opened + the window</i> = <i>She opened the window</i> (Ela abriu a janela). Compare com o presente: <i>She opens the window every morning</i> (Ela abre a janela toda manhã). O <i>-s</i> de <i>opens</i> é marca de presente com he/she/it; no passado ele some e entra o <i>-ed</i>.</p><p>Três ajustes de escrita salvam você: verbo terminado em <b>-e</b> só ganha <b>-d</b> (<i>dance → danced, like → liked</i>); consoante + <b>-y</b> vira <b>-ied</b> (<i>study → studied, try → tried</i>), mas vogal + <i>y</i> não muda (<i>play → played</i>); e verbo curto terminando em consoante-vogal-consoante dobra a última letra (<i>stop → stopped, plan → planned</i>). <b>Certo:</b> <i>They stopped the car</i>. <b>Errado:</b> <i>They stoped the car</i> e <i>She studyed</i> — a escrita errada confunde quem lê, mesmo que a ideia seja clara.</p><p>Na pronúncia, o <i>-ed</i> tem três sons: depois de sons surdos, soa como <b>/t/</b> (<i>watched, helped</i>); depois de sons sonoros, como <b>/d/</b> (<i>played, cleaned</i>); e só vira sílaba extra <b>/ɪd/</b> depois de <i>t</i> ou <i>d</i> (<i>wanted, needed</i>). Não fale «watch-ed» com duas sílabas: é uma sílaba só, <i>watched</i>. Ouvir essa diferença ajuda você a reconhecer o passado quando alguém fala rápido.</p>",
+examples:[["Leo planned a picnic for Sunday.","O Leo planejou um piquenique para domingo."],["Mia tried a new recipe last night.","A Mia experimentou uma receita nova ontem à noite."],["The bus stopped in front of the school.","O ônibus parou em frente à escola."],["We danced and laughed at Sara's party.","Dançamos e rimos na festa da Sara."]],
+questions:[["Você quer dizer «Ela estudou ontem». Qual é a forma certa?",["She studyed yesterday.","She studied yesterday.","She studies yesterday."],1,"Study termina em consoante + y, então vira studied."],["Complete: The car ___ at the red light.",["stoped","stops yesterday","stopped"],2,"Stop dobra o p antes do -ed: stopped."],["Qual frase está no passado?",["He opened the door.","He opens the door.","He opening the door."],0,"Opened é open + -ed, passado simples."],["Seu amigo diz «I want-ed to go» com sílaba extra bem marcada. O que está certo?",["Nenhum -ed é pronunciado.","Wanted tem mesmo uma sílaba extra porque termina em t.","Todo -ed vira sílaba extra."],1,"Depois de t ou d, o -ed soa /ɪd/: wanted, needed. Nos outros casos, é só /t/ ou /d/."]],
+vocabUse:[["planned","We planned the trip together.","Planejamos a viagem juntos."],["tried","Tom tried the soup and smiled.","O Tom provou a sopa e sorriu."],["laughed","The children laughed at the story.","As crianças riram da história."],["opened","Ava opened the box slowly.","A Ava abriu a caixa devagar."]],
+dialogue:[["Leo","What did you do at the party, Mia?","O que você fez na festa, Mia?"],["Mia","We danced a lot and laughed at your jokes.","Dançamos muito e rimos das suas piadas."],["Leo","Did you try the cake?","Você provou o bolo?"],["Mia","Yes! Sara planned everything and the cake was delicious.","Sim! A Sara planejou tudo e o bolo estava delicioso."]]},
+{explain:"<p>O verbo <i>to be</i> no passado tem só duas formas: <b>was</b> para <i>I, he, she, it</i> e <b>were</b> para <i>you, we, they</i>. Ele serve para dizer como alguém <b>estava</b>, onde <b>estava</b> ou como algo <b>era</b> — sem precisar de outro verbo. Monte assim: <b>pessoa + was/were + adjetivo ou lugar</b>: <i>I was tired</i> (Eu estava cansado), <i>They were at the park</i> (Eles estavam no parque), <i>The soup was hot</i> (A sopa estava quente). Repare que em português «era» e «estava» são palavras diferentes; em inglês, <i>was/were</i> cobre os dois.</p><p>Para negar, acrescente <b>not</b> logo depois: <i>wasn't</i> (was not) e <i>weren't</i> (were not) — <i>She wasn't at school</i> (Ela não estava na escola). Para perguntar, inverta a ordem: <b>Was/Were + pessoa + ...?</b> — <i>Were you at home?</i> (Você estava em casa?). Resposta curta: <i>Yes, I was</i> / <i>No, I wasn't</i>. <b>Certo:</b> <i>We were happy</i>. <b>Errado:</b> <i>We was happy</i>, porque <i>we</i> pede <i>were</i>; e <i>I were tired</i> também erra, porque <i>I</i> pede <i>was</i>.</p><p>Um uso que brasileiro esquece: <i>there was / there were</i> para dizer «havia / tinha» no passado. <i>There was a dog in the garden</i> (Havia um cachorro no jardim) e <i>There were many people at the market</i> (Havia muita gente no mercado). Singular usa <i>was</i>, plural usa <i>were</i> — a mesma lógica de sempre.</p>",
+examples:[["I was nervous before the test.","Eu estava nervoso antes da prova."],["The children were quiet during the film.","As crianças ficaram quietas durante o filme."],["Was Ben at the library yesterday?","O Ben estava na biblioteca ontem?"],["There were three cats on the roof.","Havia três gatos no telhado."]],
+questions:[["Complete: We ___ very happy at the beach.",["was","is","were"],2,"We combina com were no passado."],["Você quer perguntar se a Sara estava em casa. Qual pergunta está certa?",["Was Sara at home?","Sara was at home?","Were Sara at home?"],0,"Pergunta inverte: Was + Sara. Sara é she, então was."],["Complete: She ___ at school yesterday; she was sick.",["weren't","wasn't","isn't yesterday"],1,"Negativa de was é wasn't: ela não estava na escola."],["Qual frase diz «Havia muita gente na festa»?",["There was many people at the party.","There are many people yesterday.","There were many people at the party."],2,"People é plural, então there were."]],
+vocabUse:[["was tired","I was tired after the long walk.","Eu estava cansado depois da caminhada longa."],["were late","They were late for the class.","Eles se atrasaram para a aula."],["wasn't","He wasn't hungry at lunch.","Ele não estava com fome no almoço."],["there was","There was a small shop near the station.","Havia uma lojinha perto da estação."]],
+dialogue:[["Sara","Were you at the park yesterday, Tom?","Você estava no parque ontem, Tom?"],["Tom","No, I wasn't. I was at home because I was tired.","Não, não estava. Eu estava em casa porque estava cansado."],["Sara","We were at the park. There were many families there.","Nós estávamos no parque. Havia muitas famílias lá."],["Tom","Was the weather good?","O tempo estava bom?"]]},
+{explain:"<p>Expressões de tempo são o GPS da frase: elas dizem <b>quando</b> e obrigam o verbo a ficar no passado. As principais desta aula: <b>yesterday</b> (ontem), <b>last night</b> (ontem à noite), <b>last week/month/year</b> (semana/mês/ano passado) e <b>... ago</b> (há ... / ... atrás). Monte assim: <b>frase no passado + expressão de tempo</b>: <i>We moved here two years ago</i> (Mudamos para cá há dois anos). Repare que <i>ago</i> sempre vem <b>depois</b> do tempo: <i>three days ago</i>, nunca <i>ago three days</i>.</p><p>Cuidado com duas armadilhas. Primeira: <b>last</b> não leva <i>the</i> antes nestas expressões — <b>certo</b> <i>last week</i>, <b>errado</b> <i>the last week</i> quando você quer dizer «semana passada». Segunda: <i>last night</i> já significa «ontem à noite», então não diga <i>yesterday night</i>. E <i>tonight</i> é «hoje à noite» (futuro próximo), não confunda com <i>last night</i>.</p><p>Escolher a expressão certa muda a história: <i>I saw Ana yesterday</i> (vi ontem), <i>I saw Ana last week</i> (semana passada), <i>I saw Ana a month ago</i> (há um mês). Se a pessoa pergunta <i>When did you see Ana?</i> (Quando você viu a Ana?), a resposta pode ser só a expressão: <i>Two days ago</i>. Curta, clara e completa.</p>",
+examples:[["We traveled to the countryside last month.","Viajamos para o interior no mês passado."],["Ben called me last night at nine.","O Ben me ligou ontem à noite às nove."],["I started this course three weeks ago.","Comecei este curso há três semanas."],["She visited her parents last weekend.","Ela visitou os pais no fim de semana passado."]],
+questions:[["Você quer dizer «há cinco dias». Qual é a forma certa?",["Five days ago","Ago five days","Last five days ago"],0,"Ago vem depois do tempo: five days ago."],["Complete: We watched a film ___ . (ontem à noite)",["yesterday night","last night","tonight yesterday"],1,"Ontem à noite é last night; yesterday night não existe."],["Um amigo pergunta “When did you start the course?” Qual resposta combina?",["In three weeks.","Every week.","Three weeks ago."],2,"A pergunta é sobre o passado; three weeks ago responde quando."],["Qual frase está errada?",["I saw him the last week.","I saw him last week.","I saw him a week ago."],0,"Para «semana passada» é só last week, sem the."]],
+vocabUse:[["last night","I slept well last night.","Dormi bem ontem à noite."],["last month","They moved last month.","Eles se mudaram no mês passado."],["ago","We met two years ago.","Nos conhecemos há dois anos."],["last weekend","Mia worked last weekend.","A Mia trabalhou no fim de semana passado."]],
+dialogue:[["Ava","When did you start English, Ben?","Quando você começou inglês, Ben?"],["Ben","I started two months ago.","Comecei há dois meses."],["Ava","Really? I started last year.","Sério? Eu comecei no ano passado."],["Ben","Last night I studied for an hour.","Ontem à noite estudei por uma hora."]]},
+{explain:"<p>Nesta aula de <b>listening</b> (escuta), o objetivo não é entender cada palavra: é pegar <b>quem fez o quê e quando</b>. Antes de ouvir, prepare o ouvido para as etiquetas de tempo — <i>yesterday, last Saturday, last night</i> — e para os verbos com som de passado (<i>visited, played, watched, was, were</i>). Na primeira escuta, responda só: foi um fim de semana bom ou ruim? Na segunda, anote as atividades na ordem em que aparecem.</p><p>Uma técnica que funciona: ouça procurando <b>palavras-âncora</b>. Se você ouve <i>Saturday... park... football</i>, já sabe que no sábado houve parque e futebol, mesmo perdendo o resto. Depois confirme com a frase completa: <i>On Saturday, we played football in the park</i>. <b>Certo</b> é reconstruir a ideia; <b>errado</b> é travar numa palavra desconhecida e perder as três frases seguintes.</p><p>Repare também nos conectores de sequência que aparecem em relatos de fim de semana: <i>first</i> (primeiro), <i>then</i> (depois), <i>after that</i> (depois disso) e <i>finally</i> (por fim). Eles são placas de trânsito da história: quando você ouve <i>then</i>, sabe que uma atividade nova está começando. Use o diálogo abaixo como seu áudio de treino: leia, tampe a tradução e tente contar o fim de semana do Leo com suas palavras.</p>",
+examples:[["On Saturday morning, we played volleyball at the beach.","No sábado de manhã, jogamos vôlei na praia."],["Then we had lunch at my aunt's house.","Depois almoçamos na casa da minha tia."],["After that, I rested and listened to music.","Depois disso, descansei e ouvi música."],["Finally, we watched the sunset together.","Por fim, assistimos ao pôr do sol juntos."]],
+questions:[["Você ouve: “Last Sunday, Sara visited her grandmother and cooked lunch.” O que a Sara fez?",["Trabalhou e estudou.","Visitou a avó e cozinhou o almoço.","Foi à praia e nadou."],1,"Visited her grandmother = visitou a avó; cooked lunch = cozinhou o almoço."],["Na escuta, qual palavra indica que uma nova atividade está começando na sequência?",["Yesterday","Happy","Then"],2,"Then (depois) marca a próxima atividade da história."],["Você ouve só as âncoras “Saturday... rain... home... film”. Qual reconstrução faz sentido?",["No sábado choveu, então ficamos em casa e vimos um filme.","No sábado fez sol e nadamos.","No sábado viajamos de avião."],0,"As âncoras rain, home e film apontam para ficar em casa vendo filme."],["Qual é a melhor estratégia na primeira escuta?",["Traduzir cada palavra","Pegar a ideia geral: bom ou ruim, quem e quando","Parar em toda palavra nova"],1,"Primeira escuta é para a ideia geral; detalhes vêm na segunda."]],
+vocabUse:[["first","First, we had breakfast together.","Primeiro, tomamos café da manhã juntos."],["then","Then we walked to the market.","Depois fomos andando ao mercado."],["after that","After that, I called my sister.","Depois disso, liguei para minha irmã."],["finally","Finally, we arrived home at ten.","Por fim, chegamos em casa às dez."]],
+dialogue:[["Mia","How was your weekend, Leo?","Como foi seu fim de semana, Leo?"],["Leo","It was great. On Saturday, I played volleyball with my cousins.","Foi ótimo. No sábado, joguei vôlei com meus primos."],["Mia","And on Sunday?","E no domingo?"],["Leo","I rested at home and watched a film with my parents.","Descansei em casa e assisti a um filme com meus pais."]]},
+{explain:"<p>Um <b>diário de viagem</b> (travel diary) conta o dia em frases curtas no passado, quase sempre nesta ordem: <b>onde a pessoa estava + o que fez + como se sentiu</b>. Exemplo de entrada: <i>Day 2. We arrived in the small town in the morning. We walked around the old streets and visited a museum. I was tired but happy.</i> (Dia 2. Chegamos à cidadezinha de manhã. Andamos pelas ruas antigas e visitamos um museu. Eu estava cansado, mas feliz.) Repare: <i>arrived, walked, visited</i> são ações; <i>was tired</i> é o sentimento que fecha o dia.</p><p>Para ler bem, faça três perguntas ao texto: <b>Where?</b> (Onde?), <b>What did they do?</b> (O que fizeram?) e <b>How did they feel?</b> (Como se sentiram?). As respostas estão sempre escondidas nos verbos: sublinhe mentalmente todo <i>-ed</i> e todo <i>was/were</i>. <b>Certo</b> é responder com evidência do texto; <b>errado</b> é inventar detalhe que o diário não diz — se o texto não fala de praia, não responda praia.</p><p>Palavras que aparecem em todo diário de viagem: <i>arrived</i> (chegou), <i>stayed</i> (ficou/hospedou-se), <i>walked around</i> (andou por aí conhecendo), <i>took photos</i> (tirou fotos) e <i>the view was beautiful</i> (a vista era linda). Com esse kit você lê a maioria dos relatos simples e já consegue escrever o seu.</p>",
+examples:[["We arrived at the hotel in the evening.","Chegamos ao hotel à noite."],["They stayed in a small house near the river.","Eles ficaram numa casinha perto do rio."],["I walked around the old town and took photos.","Andei pela cidade antiga e tirei fotos."],["The view from the mountain was beautiful.","A vista da montanha era linda."]],
+questions:[["Leia: “Day 3. We visited a waterfall and swam in the cold water. I was happy.” O que eles fizeram?",["Visitaram um museu e dormiram.","Andaram de bicicleta o dia todo.","Visitaram uma cachoeira e nadaram."],2,"Visited a waterfall = visitaram uma cachoeira; swam = nadaram."],["Na frase “I was tired but happy”, o que o autor conta?",["Um sentimento","Uma ação","Um plano"],0,"Was + adjetivo mostra como a pessoa se sentiu."],["Qual pergunta ajuda a achar o lugar no diário?",["How old are they?","Where were they?","What time is it now?"],1,"Where pergunta o lugar: onde eles estavam."],["Leia: “We stayed in a tent and cooked outside.” Onde eles dormiram?",["Num hotel","Na casa de amigos","Numa barraca"],2,"Tent é barraca; stayed in a tent = ficaram numa barraca."]],
+vocabUse:[["arrived","The train arrived at six.","O trem chegou às seis."],["stayed","We stayed two nights in the village.","Ficamos duas noites no vilarejo."],["walked around","She walked around the market slowly.","Ela andou pelo mercado devagar."],["view","The view from our window was amazing.","A vista da nossa janela era incrível."]],
+dialogue:[["Tom","I read your travel diary, Sara. Day two was my favorite.","Li seu diário de viagem, Sara. O dia dois foi meu favorito."],["Sara","We arrived in the mountains and walked around a lake.","Chegamos às montanhas e andamos ao redor de um lago."],["Tom","Were you tired?","Você estava cansada?"],["Sara","Very tired, but the view was beautiful.","Muito cansada, mas a vista era linda."]]},
+{explain:"<p>Para falar do seu último fim de semana sem travar, use a fórmula de <b>três partes</b>: abertura com o sentimento geral, duas atividades e um fechamento. Monte assim: <i>My weekend was relaxing</i> (Meu fim de semana foi relaxante) + <i>On Saturday, I visited my friends. On Sunday, I stayed home and cooked</i> + <i>It was a good weekend</i>. Três ou quatro frases já soam como conversa de verdade — ninguém espera um relatório completo.</p><p>O truque para não congelar é preparar <b>frases-modelo</b> que você só adapta: <i>I went to...</i> (Fui a...), <i>I stayed home and...</i> (Fiquei em casa e...), <i>I was with...</i> (Estava com...), <i>It was fun / relaxing / busy</i>. Troque só o final e a frase continua sua. <b>Certo:</b> <i>On Saturday I played football with my brother</i>. <b>Errado:</b> <i>On Saturday I play football</i> — sábado passado pede <i>played</i>, mesmo que a conversa seja hoje.</p><p>Quando alguém conta o fim de semana, responda com uma reação curta antes de contar o seu: <i>Nice!</i> (Que legal!), <i>Really?</i> (Sério?), <i>That sounds fun!</i> (Parece divertido!). E devolva a pergunta com <i>What about you?</i> (E você?). Conversa é pingue-pongue: reagir e perguntar de volta vale tanto quanto falar de si.</p>",
+examples:[["My weekend was relaxing. I stayed home and read a book.","Meu fim de semana foi relaxante. Fiquei em casa e li um livro."],["On Saturday, I visited my friends in the city.","No sábado, visitei meus amigos na cidade."],["That sounds fun! What about you?","Parece divertido! E você?"],["I was with my family all Sunday.","Estive com minha família o domingo todo."]],
+questions:[["Um colega pergunta: “How was your weekend?” Qual resposta segue a fórmula de três partes?",["It was relaxing. On Saturday I visited friends, and on Sunday I rested.","Good.","Weekend is Saturday and Sunday."],0,"Abertura com sentimento + atividades dos dois dias."],["Complete sua fala: On Saturday, I ___ football with my brother.",["play","played","plays"],1,"Sábado passado pede passado: played."],["Seu amigo conta que foi à praia. Qual reação mantém a conversa viva?",["Ok.","I don't like weekends.","That sounds fun! Was the water cold?"],2,"Reação + pergunta de volta mantém o pingue-pongue."],["Qual frase-modelo você adapta para dizer onde foi?",["I went to...","I am going yesterday to...","I goes to..."],0,"I went to + lugar é o modelo para contar onde você foi."]],
+vocabUse:[["relaxing","It was a relaxing Sunday.","Foi um domingo relaxante."],["sounds fun","That sounds fun! Tell me more.","Parece divertido! Me conta mais."],["what about you","I rested. What about you?","Eu descansei. E você?"],["all day","We talked all day.","Conversamos o dia todo."]],
+dialogue:[["Ben","How was your weekend, Ava?","Como foi seu fim de semana, Ava?"],["Ava","It was relaxing. On Saturday, I visited my sister.","Foi relaxante. No sábado, visitei minha irmã."],["Ben","Nice! And on Sunday?","Que legal! E no domingo?"],["Ava","I stayed home and cooked. What about you?","Fiquei em casa e cozinhei. E você?"]]},
+{explain:"<p>Escrever sobre ontem é montar um <b>parágrafo em ordem de tempo</b>: comece pela manhã, passe pela tarde e feche com a noite ou com o sentimento. Modelo completo: <i>Yesterday I woke up early. In the morning, I studied English. In the afternoon, I helped my mother. In the evening, I watched a film. It was a good day.</i> Repare nas placas de tempo — <i>in the morning, in the afternoon, in the evening</i> — que organizam o texto sem você precisar de frases complicadas.</p><p>Cada frase segue o mesmo esqueleto: <b>pessoa + verbo no passado + complemento</b>. Varie os verbos para o texto não ficar repetitivo: <i>studied, helped, cooked, called, walked, rested</i>. <b>Certo:</b> <i>In the afternoon, I walked in the park</i>. <b>Errado:</b> <i>In the afternoon, I walk in the park yesterday</i> — misturar presente com <i>yesterday</i> quebra a linha do tempo do parágrafo inteiro.</p><p>Antes de entregar, faça a revisão de três olhares: primeiro, todo verbo está no passado? Segundo, as placas de tempo estão na ordem certa? Terceiro, a última frase fecha com um sentimento (<i>It was a busy day</i>)? Esse fechamento é o que transforma lista de tarefas em texto de verdade.</p>",
+examples:[["Yesterday I woke up at seven and had breakfast with my family.","Ontem acordei às sete e tomei café da manhã com minha família."],["In the afternoon, I studied and cleaned my desk.","À tarde, estudei e limpei minha mesa."],["In the evening, we cooked soup together.","À noite, cozinhamos sopa juntos."],["It was a simple but happy day.","Foi um dia simples, mas feliz."]],
+questions:[["Qual ordem organiza melhor um texto sobre ontem?",["In the evening → in the morning → in the afternoon","In the morning → in the afternoon → in the evening","In the afternoon → in the evening → in the morning"],1,"A ordem do dia: manhã, tarde, noite."],["Complete o parágrafo: In the morning, I ___ English.",["study","studies yesterday","studied"],2,"Texto sobre ontem pede passado: studied."],["Qual frase fecha bem o parágrafo com sentimento?",["It was a busy but good day.","Yesterday is a day.","I study every day."],0,"Fechamento com sentimento: como o dia foi."],["Qual frase quebra a linha do tempo do texto?",["Yesterday I walked in the park.","Yesterday I walk in the park.","Yesterday I was in the park."],1,"Walk é presente e briga com yesterday; o certo é walked."]],
+vocabUse:[["woke up","I woke up early yesterday.","Acordei cedo ontem."],["in the morning","In the morning, she worked at home.","De manhã, ela trabalhou em casa."],["in the evening","In the evening, we listened to music.","À noite, ouvimos música."],["simple","It was a simple day.","Foi um dia simples."]],
+dialogue:[["Maya","I wrote about my yesterday, Rafael. Want to hear it?","Escrevi sobre meu ontem, Rafael. Quer ouvir?"],["Rafael","Sure! Read it to me.","Claro! Lê para mim."],["Maya","In the morning, I studied. In the afternoon, I walked in the park.","De manhã, estudei. À tarde, andei no parque."],["Rafael","Nice. It sounds like a good day.","Legal. Parece um dia bom."]]},
+{explain:"<p>A missão é <b>contar uma experiência</b> — uma coisa que aconteceu com você — em quatro movimentos: <b>quando foi, onde você estava, o que aconteceu e como você se sentiu</b>. Exemplo completo: <i>Last year, I traveled to a small town with my family. We stayed in a house near a river. One day, we walked to a waterfall and swam. I was very happy.</i> Quatro frases, história completa. Repare que cada movimento usa uma peça que você já aprendeu: expressão de tempo, <i>was/were</i> ou lugar, verbos no passado e sentimento.</p><p>O segredo de uma boa história curta é <b>um detalhe concreto</b>: não diga só <i>It was nice</i>; diga <i>The water was cold and we laughed a lot</i> (A água estava fria e rimos muito). Detalhe é o que faz quem ouve enxergar a cena. <b>Certo:</b> <i>We cooked fish outside and ate under the trees</i>. <b>Errado:</b> enfileirar dez atividades sem sentimento — vira lista de compras, não experiência.</p><p>Prepare sua missão escolhendo uma memória simples: uma viagem, uma festa, um dia diferente. Escreva as quatro frases, leia em voz alta duas vezes e depois conte sem olhar. Se travar numa palavra, contorne com uma mais simples em vez de parar — fluência no A2 é continuar, não acertar tudo.</p>",
+examples:[["Last year, I traveled to a small town with my family.","No ano passado, viajei para uma cidadezinha com minha família."],["One day, we walked to a waterfall and swam.","Um dia, andamos até uma cachoeira e nadamos."],["The water was cold and we laughed a lot.","A água estava fria e rimos muito."],["I was very happy that day.","Eu estava muito feliz naquele dia."]],
+questions:[["Qual é a ordem dos quatro movimentos para contar uma experiência?",["Sentimento → quando → onde → o que aconteceu","Onde → sentimento → quando → o que aconteceu","Quando → onde → o que aconteceu → sentimento"],2,"Quando, onde, o que aconteceu e como você se sentiu."],["Qual frase traz um detalhe concreto da experiência?",["The water was cold and we laughed a lot.","It was nice.","It was a day."],0,"Água fria e risadas fazem quem ouve enxergar a cena."],["Complete sua história: Last month, I ___ to the beach with my cousins.",["travel","traveled","travels"],1,"Last month pede passado: traveled."],["Você travou numa palavra no meio da história. O que fazer?",["Parar e desistir","Mudar para português","Contornar com uma palavra mais simples e continuar"],2,"No A2, fluência é continuar com o que você sabe."]],
+vocabUse:[["experience","It was a great experience.","Foi uma experiência ótima."],["one day","One day, we found a small lake.","Um dia, encontramos um laguinho."],["a lot","We laughed a lot.","Rimos muito."],["that day","I was happy that day.","Eu estava feliz naquele dia."]],
+dialogue:[["Leo","Tell me about a good experience, Mia.","Me conta uma experiência boa, Mia."],["Mia","Last year, I traveled to the mountains with my family.","No ano passado, viajei para as montanhas com minha família."],["Leo","What did you do there?","O que vocês fizeram lá?"],["Mia","We walked to a waterfall. The water was cold, but we laughed a lot.","Andamos até uma cachoeira. A água estava fria, mas rimos muito."]]},
+{explain:"<p>Revisão da unidade: você agora conta o passado com três ferramentas. Primeira, <b>verbos regulares com -ed</b> para ações terminadas: <i>visited, played, studied, stopped</i> — lembrando dos ajustes <i>danced</i> (só -d), <i>studied</i> (y vira ied) e <i>stopped</i> (dobra a letra). Segunda, <b>was/were</b> para estado, lugar e sentimento: <i>I was tired, they were at home</i>, com negativa <i>wasn't/weren't</i> e pergunta invertida <i>Were you...?</i>. Terceira, <b>expressões de tempo</b> que situam tudo: <i>yesterday, last night, last week, two days ago</i>.</p><p>Teste rápido de contraste: <b>certo</b> <i>Yesterday we were at the park and played volleyball</i> — <i>were</i> para onde estávamos, <i>played</i> para a ação. <b>Errado</b> <i>Yesterday we was at the park and play volleyball</i>, com dois problemas: <i>we</i> pede <i>were</i> e <i>yesterday</i> pede <i>played</i>. Quando revisar suas frases, procure exatamente esses dois pontos: a pessoa combina com <i>was/were</i>? O verbo combina com a expressão de tempo?</p><p>Na avaliação, leia cada questão procurando primeiro a <b>etiqueta de tempo</b> e a <b>pessoa</b> da frase: elas decidem quase todas as respostas. Se errar, anote qual das três ferramentas falhou e volte à aula dela — revisar com alvo é muito mais rápido do que refazer tudo.</p>",
+examples:[["Last Saturday, we were at the beach and played volleyball.","No sábado passado, estávamos na praia e jogamos vôlei."],["She wasn't at school yesterday because she was sick.","Ela não estava na escola ontem porque estava doente."],["Two days ago, Tom fixed his bicycle.","Dois dias atrás, o Tom consertou a bicicleta dele."],["Were you at home last night?","Você estava em casa ontem à noite?"]],
+questions:[["Complete: Yesterday they ___ at home and ___ a film.",["were / watched","was / watch","were / watch yesterday"],0,"They pede were; yesterday pede watched."],["Qual frase está totalmente correta?",["Last night I studyed a lot.","Last night I studied a lot.","Last night I study a lot."],1,"Study vira studied e last night pede passado."],["Complete: ___ you tired after the trip?",["Was","Are yesterday","Were"],2,"You combina com were na pergunta sobre o passado."],["Você quer dizer «há uma semana». Qual forma usa?",["A week ago","Ago a week","Last ago week"],0,"Ago vem depois do tempo: a week ago."]],
+vocabUse:[["last Saturday","We played volleyball last Saturday.","Jogamos vôlei no sábado passado."],["sick","He was sick last week.","Ele estava doente na semana passada."],["fixed","She fixed the chair yesterday.","Ela consertou a cadeira ontem."],["after","I was tired after the trip.","Eu estava cansado depois da viagem."]],
+dialogue:[["Sara","Quick review, Tom: where were you last night?","Revisão rápida, Tom: onde você estava ontem à noite?"],["Tom","I was at home. I studied and cooked dinner.","Eu estava em casa. Estudei e cozinhei o jantar."],["Sara","And two days ago?","E dois dias atrás?"],["Tom","Two days ago I played football with Leo. I was very tired after that!","Dois dias atrás joguei futebol com o Leo. Fiquei muito cansado depois disso!"]]}
+],
+[
+{explain:"<p>Alguns dos verbos mais usados do inglês são <b>irregulares</b>: no passado, eles mudam de forma em vez de ganhar <i>-ed</i>. Os dois desta aula: <b>go → went</b> (ir → fui/foi) e <b>see → saw</b> (ver → vi/viu). Monte do mesmo jeito de sempre — <b>pessoa + verbo no passado + complemento</b>: <i>I went to the market</i> (Fui ao mercado), <i>We saw a beautiful sunset</i> (Vimos um pôr do sol lindo). A estrutura não muda; só a forma do verbo é nova, e ela é igual para todas as pessoas: <i>she went, they went</i>.</p><p>Os erros que você precisa evitar: <b>errado</b> <i>I goed to school</i> e <i>I seed a film</i> — <i>goed</i> e <i>seed</i> não existem como passado. Também não confunda <i>saw</i> com <i>see</i> no presente: <i>I see Ana every day</i> (Vejo a Ana todo dia) contra <i>I saw Ana yesterday</i> (Vi a Ana ontem). A etiqueta de tempo decide qual forma usar.</p><p>Um detalhe de uso: <i>went</i> quase sempre pede destino com <b>to</b> — <i>went to the park, went to school, went home</i> (exceção: <i>home</i> não leva <i>to</i>). E <i>saw</i> combina com coisas e pessoas: <i>saw a film, saw my friend, saw the sea</i>. Decore os pares como blocos sonoros: «go-went, see-saw», repetindo em voz alta até soar automático.</p>",
+examples:[["Mia went to the library after lunch.","A Mia foi à biblioteca depois do almoço."],["We saw dolphins near the boat.","Vimos golfinhos perto do barco."],["He went home early yesterday.","Ele foi para casa cedo ontem."],["I saw your sister at the market.","Vi sua irmã no mercado."]],
+questions:[["Você quer dizer «Fui à escola ontem». Qual frase está certa?",["I goed to school yesterday.","I went to school yesterday.","I go to school yesterday."],1,"Go é irregular: o passado é went, nunca goed."],["Complete: Last night we ___ a beautiful moon.",["see","seed","saw"],2,"See vira saw no passado."],["Qual frase usa went corretamente?",["She went home early.","She went to home early.","She went at home early."],0,"Home não leva to: went home."],["Um amigo diz “I see Ana yesterday”. Qual é a correção?",["I seed Ana yesterday.","I saw Ana yesterday.","I sees Ana yesterday."],1,"Com yesterday, see vira saw."]],
+vocabUse:[["went","They went to the countryside on Sunday.","Eles foram para o interior no domingo."],["saw","I saw a rainbow after the rain.","Vi um arco-íris depois da chuva."],["went home","We went home at ten.","Fomos para casa às dez."],["saw a film","Sara saw a film with her cousin.","A Sara viu um filme com a prima dela."]],
+dialogue:[["Rafael","Where did you go yesterday, Maya?","Aonde você foi ontem, Maya?"],["Maya","I went to the park with my sister.","Fui ao parque com minha irmã."],["Rafael","Did you see anything interesting?","Você viu alguma coisa interessante?"],["Maya","Yes! We saw a man playing guitar under a tree.","Sim! Vimos um homem tocando violão debaixo de uma árvore."]]},
+{explain:"<p>Mais quatro irregulares essenciais: <b>eat → ate</b> (comer → comi/comeu), <b>drink → drank</b> (beber → bebi/bebeu), <b>buy → bought</b> (comprar → comprei/comprou) e <b>think → thought</b> (pensar/achar → pensei/achei). Eles aparecem em qualquer conversa sobre o dia: <i>We ate soup, drank juice, bought bread and thought about the trip</i>. Repare que <i>bought</i> e <i>thought</i> terminam em <i>-ought</i> e soam parecidos — /bɔːt/ e /θɔːt/ — sem pronunciar o <i>gh</i>.</p><p>Contraste para fixar: <b>certo</b> <i>She bought a notebook</i> (Ela comprou um caderno); <b>errado</b> <i>She buyed a notebook</i> e <i>She eated lunch</i> — irregular não aceita <i>-ed</i>. E atenção ao par <i>think/thought</i> para opinião no passado: <i>I thought the film was good</i> (Achei o filme bom). É a forma natural de dar opinião sobre algo que já passou.</p><p>Monte mini-histórias com os quatro para gravar de uma vez: <i>Yesterday I bought fruit at the market. At lunch, I ate rice and drank orange juice. I thought the food was delicious.</i> Quando os verbos aparecem juntos numa cena real da sua vida, a memória guarda a cena — e os verbos vão junto.</p>",
+examples:[["We ate sandwiches in the garden.","Comemos sanduíches no jardim."],["Tom drank water after the game.","O Tom bebeu água depois do jogo."],["Ava bought flowers for her mother.","A Ava comprou flores para a mãe dela."],["I thought the class was interesting.","Achei a aula interessante."]],
+questions:[["Complete: Yesterday she ___ a new notebook.",["buyed","buys yesterday","bought"],2,"Buy é irregular: bought."],["Você quer dizer «Comemos pizza ontem». Qual frase está certa?",["We ate pizza yesterday.","We eated pizza yesterday.","We eat pizza yesterday."],0,"Eat vira ate no passado."],["Complete: He ___ juice and ___ about the trip.",["drinked / thinked","drank / thought","drinks / thinks yesterday"],1,"Drink → drank; think → thought."],["Qual frase dá opinião sobre um filme que já passou?",["I think the film was good yesterday.","I thinked the film good.","I thought the film was good."],2,"Thought é o passado de think, usado para opinião passada."]],
+vocabUse:[["ate","I ate breakfast at seven.","Tomei café da manhã às sete."],["drank","She drank tea in the evening.","Ela bebeu chá à noite."],["bought","We bought bread at the bakery.","Compramos pão na padaria."],["thought","He thought the test was easy.","Ele achou a prova fácil."]],
+dialogue:[["Leo","What did you buy at the market, Mia?","O que você comprou no mercado, Mia?"],["Mia","I bought fruit and bread. Then we ate lunch at home.","Comprei fruta e pão. Depois almoçamos em casa."],["Leo","What did you drink?","O que vocês beberam?"],["Mia","We drank orange juice. I thought it was delicious.","Bebemos suco de laranja. Achei delicioso."]]},
+{explain:"<p>Para <b>perguntar</b> e <b>negar</b> no passado, o inglês usa um ajudante: <b>did</b>. A regra de ouro é: <b>o passado mora no did, e o verbo principal volta à forma base</b>. Pergunta: <b>Did + pessoa + verbo base + ...?</b> — <i>Did you go?</i> (Você foi?), <i>Did she eat?</i> (Ela comeu?). Negativa: <b>pessoa + didn't + verbo base</b> — <i>I didn't go</i> (Eu não fui), <i>She didn't eat</i> (Ela não comeu). Repare: <i>didn't</i> é <i>did + not</i> juntinhos.</p><p>O erro número um é marcar o passado duas vezes: <b>errado</b> <i>Did you went?</i> e <i>I didn't ate</i>. Pense no <i>did</i> como um carimbo de passado: uma vez carimbado, o verbo fica «limpo» na forma base — <i>go, eat, see, buy</i>. Isso vale para regulares também: <i>Did you watch the game?</i> (não <i>watched</i>) e <i>We didn't play</i> (não <i>played</i>).</p><p>Respostas curtas usam o próprio <i>did</i>: <i>Yes, I did</i> / <i>No, I didn't</i>. E a afirmativa não usa <i>did</i> no dia a dia: diga <i>I went</i>, não <i>I did go</i> (essa forma existe, mas é ênfase especial, coisa de nível avançado). Resumo da aula numa linha: afirmativa marca o verbo; pergunta e negativa marcam o <i>did</i>.</p>",
+examples:[["Did you sleep well last night?","Você dormiu bem ontem à noite?"],["I didn't watch TV yesterday.","Não assisti TV ontem."],["Did Sara buy the tickets?","A Sara comprou os ingressos?"],["We didn't eat at the restaurant.","Não comemos no restaurante."]],
+questions:[["Você quer perguntar se ele foi à festa. Qual pergunta está certa?",["Did he go to the party?","Did he went to the party?","Does he went to the party?"],0,"Depois de did, o verbo fica na base: go."],["Complete: She ___ lunch yesterday.",["didn't ate","didn't eat","doesn't ate"],1,"Didn't + forma base: didn't eat."],["Um amigo pergunta “Did you see Ana?” e você não viu. Qual é a resposta curta?",["No, I don't saw.","No, I not see.","No, I didn't."],2,"Resposta curta negativa: No, I didn't."],["Qual frase marca o passado duas vezes (erro)?",["Did you watched the game?","Did you watch the game?","I watched the game."],0,"Watched depois de did repete o passado; o certo é watch."]],
+vocabUse:[["did you","Did you call your mother?","Você ligou para sua mãe?"],["didn't","I didn't study last night.","Não estudei ontem à noite."],["yes, I did","Yes, I did. I went with Leo.","Sim. Fui com o Leo."],["didn't go","They didn't go to the party.","Eles não foram à festa."]],
+dialogue:[["Sara","Did you go to the gym yesterday, Tom?","Você foi à academia ontem, Tom?"],["Tom","No, I didn't. I stayed home and rested.","Não. Fiquei em casa e descansei."],["Sara","Did you watch the game?","Você assistiu ao jogo?"],["Tom","Yes, I did. It was a great game!","Assisti sim. Foi um jogão!"]]},
+{explain:"<p>Perguntas abertas no passado juntam duas peças que você já conhece: a <b>palavra de pergunta</b> (<i>what, where, when, who, why, how</i>) + <b>did + pessoa + verbo base</b>. Monte peça a peça: <i>Where</i> (onde) + <i>did you go</i> = <i>Where did you go?</i> (Aonde você foi?). <i>What did you eat?</i> (O que você comeu?). <i>When did she arrive?</i> (Quando ela chegou?). A ordem é sempre essa: palavra de pergunta primeiro, <i>did</i> logo depois.</p><p>Dois cuidados. Primeiro: o verbo continua na base depois do <i>did</i> — <b>certo</b> <i>What did you buy?</i>; <b>errado</b> <i>What did you bought?</i>. Segundo: <i>who</i> como sujeito dispensa o <i>did</i>: <i>Who called you?</i> (Quem te ligou?) já vem com o verbo no passado, porque <i>who</i> é quem fez a ação. Compare: <i>Who did you call?</i> (Para quem você ligou?) — aqui você é o sujeito, então o <i>did</i> aparece.</p><p>Para responder, devolva a informação pedida com o verbo no passado: <i>Where did you go? — I went to the beach.</i> <i>What did you do? — I visited my grandmother.</i> A pergunta <i>What did you do?</i> é a mais útil de todas: serve para abrir qualquer conversa sobre ontem, o fim de semana ou as férias.</p>",
+examples:[["What did you do last weekend?","O que você fez no fim de semana passado?"],["Where did they travel in July?","Para onde eles viajaram em julho?"],["When did Ben arrive?","Quando o Ben chegou?"],["Who called you last night?","Quem te ligou ontem à noite?"]],
+questions:[["Você quer saber o que a Mia comprou. Qual pergunta está certa?",["What did Mia bought?","What did Mia buy?","What Mia did buy?"],1,"Palavra de pergunta + did + pessoa + verbo base: What did Mia buy?"],["Complete: ___ did you go yesterday? — I went to the park.",["What","When","Where"],2,"A resposta é um lugar, então a pergunta é Where."],["Qual pergunta está correta?",["Who called you?","Who did call you?","Who calls you yesterday?"],0,"Who como sujeito dispensa o did: Who called you?"],["Um amigo pergunta “What did you do yesterday?” Qual resposta combina?",["I visit my grandmother.","I visited my grandmother.","I visiting my grandmother."],1,"A resposta usa o verbo no passado: visited."]],
+vocabUse:[["what did you do","What did you do on Sunday?","O que você fez no domingo?"],["where did you go","Where did you go on vacation?","Aonde você foi nas férias?"],["when did","When did the class start?","Quando a aula começou?"],["who called","Who called you this morning?","Quem te ligou hoje de manhã?"]],
+dialogue:[["Ben","What did you do yesterday, Ava?","O que você fez ontem, Ava?"],["Ava","I went to the market and bought fruit.","Fui ao mercado e comprei fruta."],["Ben","Where did you eat lunch?","Onde você almoçou?"],["Ava","At my grandmother's house. She cooked soup.","Na casa da minha avó. Ela cozinhou sopa."]]},
+{explain:"<p>Nesta escuta sobre uma <b>viagem curta</b>, treine o ouvido para os verbos irregulares que você aprendeu: <i>went, saw, ate, drank, bought, thought</i>. Eles são curtos e passam rápido na fala, então a estratégia é ouvir a <b>história</b>: para onde a pessoa foi, o que viu, o que comeu. Se você pega <i>went... beach... saw... boats... ate fish</i>, já reconstruiu a viagem inteira sem precisar de cada palavra.</p><p>Preste atenção especial em <i>went</i> e <i>want</i>, que brasileiros confundem: <i>went</i> é passado de <i>go</i> («fui») e soa /went/; <i>want</i> é «querer» no presente e soa /wɒnt/. O contexto salva: <i>Yesterday I went to the beach</i> só pode ser «fui», porque <i>yesterday</i> fecha a porta do presente. <b>Certo</b> é usar a etiqueta de tempo para decidir o que ouviu; <b>errado</b> é traduzir som por som sem olhar o contexto.</p><p>Na segunda escuta, anote três coisas: <b>destino</b> (where), <b>uma coisa vista</b> (saw) e <b>uma comida</b> (ate). Esse trio é o esqueleto de quase todo relato de viagem em inglês — e é exatamente o que as perguntas de compreensão costumam pedir.</p>",
+examples:[["We went to a small beach town on Saturday.","Fomos a uma cidadezinha de praia no sábado."],["I saw boats and fishermen at the port.","Vi barcos e pescadores no porto."],["We ate grilled fish for lunch.","Comemos peixe grelhado no almoço."],["I thought the town was beautiful.","Achei a cidade linda."]],
+questions:[["Você ouve: “We went to the mountains and saw a lake.” Para onde eles foram?",["Para a praia","Para a cidade","Para as montanhas"],2,"Went to the mountains = foram para as montanhas; viram um lago."],["Você ouve “Yesterday I went home early”. O que a pessoa disse?",["Fui para casa cedo ontem.","Quero ir para casa cedo.","Vou para casa cedo."],0,"Yesterday + went = fui; want seria «querer» no presente."],["Você ouve: “At lunch, we ate chicken and drank juice.” O que eles beberam?",["Água","Suco","Café"],1,"Drank juice = beberam suco."],["Qual trio você deve anotar na segunda escuta de um relato de viagem?",["Idade, profissão e endereço","Preço, horário e telefone","Destino, uma coisa vista e uma comida"],2,"Destino (went), coisa vista (saw) e comida (ate) formam o esqueleto do relato."]],
+vocabUse:[["went to","We went to a beach town.","Fomos a uma cidade de praia."],["saw boats","I saw boats at the port.","Vi barcos no porto."],["ate fish","They ate fish for lunch.","Eles comeram peixe no almoço."],["thought","I thought the town was beautiful.","Achei a cidade linda."]],
+dialogue:[["Maya","Tell me about your trip, Rafael.","Me conta da sua viagem, Rafael."],["Rafael","We went to a small beach town on Saturday.","Fomos a uma cidadezinha de praia no sábado."],["Maya","What did you see there?","O que vocês viram lá?"],["Rafael","We saw boats at the port and ate grilled fish.","Vimos barcos no porto e comemos peixe grelhado."]]},
+{explain:"<p>Este texto conta <b>o dia da Ana</b> misturando tudo da unidade: regulares, irregulares e <i>was/were</i>. Leia o modelo: <i>Ana woke up early. She went to the market and bought vegetables. At lunch, she ate with her brother. In the afternoon, she saw a film with Mia. She was tired in the evening, but she thought it was a good day.</i> Repare no ritmo: ação, ação, ação... e o sentimento fechando o dia, igual ao diário de viagem da unidade anterior.</p><p>Para ler com proveito, <b>circule os verbos no passado</b> e classifique: regulares ganham <i>-ed</i> (<i>woke</i> não — esse é irregular de <i>wake</i>), irregulares mudam de forma (<i>went, bought, ate, saw, thought</i>) e <i>was</i> mostra estado. <b>Certo</b> é responder às perguntas apontando a frase do texto; <b>errado</b> é responder pelo que você imagina que a Ana fez. Leitura em prova e na vida real é evidência, não chute.</p><p>Uma pergunta de leitura muito comum é sobre <b>ordem</b>: o que aconteceu primeiro, depois, por último. As placas <i>in the morning, at lunch, in the afternoon, in the evening</i> são o mapa. Se você segue as placas, nunca se perde no texto — mesmo sem conhecer todas as palavras.</p>",
+examples:[["Ana went to the market and bought vegetables.","A Ana foi ao mercado e comprou legumes."],["At lunch, she ate with her brother.","No almoço, ela comeu com o irmão."],["In the afternoon, she saw a film with Mia.","À tarde, ela viu um filme com a Mia."],["She thought it was a good day.","Ela achou que foi um dia bom."]],
+questions:[["Leia: “Ana bought vegetables in the morning. In the afternoon, she saw a film.” O que ela fez primeiro?",["Comprou legumes","Viu um filme","Almoçou com o irmão"],0,"In the morning vem antes de in the afternoon: comprou legumes primeiro."],["Leia: “She was tired in the evening, but happy.” Como a Ana estava à noite?",["Doente e triste","Cansada, mas feliz","Com fome"],1,"Tired = cansada; happy = feliz."],["Qual verbo do texto é irregular?",["walked","cleaned","bought"],2,"Bought é o passado irregular de buy; os outros ganham -ed."],["Leia: “At lunch, Ana ate with her brother.” Com quem ela almoçou?",["Com o irmão","Com a Mia","Sozinha"],0,"With her brother = com o irmão dela."]],
+vocabUse:[["woke up early","Ana woke up early on Saturday.","A Ana acordou cedo no sábado."],["vegetables","She bought vegetables at the market.","Ela comprou legumes no mercado."],["at lunch","At lunch, we ate together.","No almoço, comemos juntos."],["good day","It was a good day.","Foi um dia bom."]],
+dialogue:[["Leo","I read about Ana's day. It was busy!","Li sobre o dia da Ana. Foi corrido!"],["Mia","Yes. She went to the market in the morning.","Sim. Ela foi ao mercado de manhã."],["Leo","And in the afternoon?","E à tarde?"],["Mia","She saw a film with me. We ate popcorn.","Ela viu um filme comigo. Comemos pipoca."]]},
+{explain:"<p>Hora de <b>perguntar sobre ontem</b> falando. Tenha quatro perguntas prontas na ponta da língua: <i>What did you do yesterday?</i> (O que você fez ontem?), <i>Where did you go?</i> (Aonde você foi?), <i>Did you have fun?</i> (Você se divertiu?) e <i>Who were you with?</i> (Com quem você estava?). Com essas quatro, você sustenta uma conversa inteira sobre o dia de qualquer pessoa — e quem pergunta bem sempre tem o que falar.</p><p>A técnica é o <b>follow-up</b>: ouvir a resposta e puxar um detalhe dela. Se a pessoa diz <i>I went to the beach</i>, você pergunta <i>Was the water cold?</i> (A água estava fria?) ou <i>Who were you with?</i>. <b>Certo</b> é reagir ao que foi dito; <b>errado</b> é disparar a próxima pergunta da lista sem ouvir a resposta — soa como interrogatório, não conversa.</p><p>Prepare também suas respostas curtas para quando perguntarem de você: <i>I stayed home and rested</i>, <i>I went out with friends</i>, <i>I worked all day</i>. E feche com reação: <i>It was fun!</i> ou <i>I was very tired</i>. Pergunta pronta + resposta pronta + reação = você conversando no passado sem traduzir na cabeça.</p>",
+examples:[["What did you do yesterday evening?","O que você fez ontem à noite?"],["Did you have fun at the party?","Você se divertiu na festa?"],["Who were you with at the beach?","Com quem você estava na praia?"],["I went out with friends and we ate pizza.","Saí com amigos e comemos pizza."]],
+questions:[["Você quer abrir conversa sobre o ontem de um colega. Qual pergunta funciona melhor?",["What you do yesterday did?","What did you do yesterday?","Did what you do yesterday?"],1,"What + did + you + do é a ordem certa."],["Seu amigo diz “I went to the beach”. Qual follow-up reage ao que ele disse?",["What is your name?","Do you like pizza in general?","Was the water cold?"],2,"Perguntar da água reage ao detalhe da praia."],["Complete: ___ you have fun last night?",["Did","Do yesterday","Was"],0,"Pergunta de sim/não no passado usa Did + verbo base."],["Qual resposta curta conta seu ontem?",["I stay home yesterday rest.","I stayed home and rested.","Home I yesterday."],1,"Stayed e rested no passado contam o ontem corretamente."]],
+vocabUse:[["have fun","Did you have fun?","Você se divertiu?"],["went out","We went out on Friday night.","Saímos na sexta à noite."],["all day","I worked all day yesterday.","Trabalhei o dia todo ontem."],["with friends","She ate lunch with friends.","Ela almoçou com amigos."]],
+dialogue:[["Sara","What did you do yesterday, Tom?","O que você fez ontem, Tom?"],["Tom","I went out with friends. We ate pizza.","Saí com amigos. Comemos pizza."],["Sara","Did you have fun?","Você se divertiu?"],["Tom","Yes! And you? Where did you go?","Sim! E você? Aonde você foi?"]]},
+{explain:"<p>Escrever sobre <b>um dia diferente</b> é contar um dia que fugiu da rotina: uma viagem curta, uma visita, um imprevisto bom. A estrutura é a mesma do parágrafo de ontem — manhã, tarde, noite, sentimento — mas agora você mistura <b>regulares e irregulares</b> para o texto ganhar vida: <i>Last Sunday was different. In the morning, I went to my cousin's farm. We rode horses and ate lunch outside. In the afternoon, we saw a river and swam. I was tired, but I thought it was a perfect day.</i></p><p>Repare nos verbos que carregam a história: <i>went, rode, ate, saw, swam, thought</i> — quase todos irregulares, porque os verbos de ação mais comuns são irregulares. <b>Certo:</b> <i>We swam in the river</i> (Nadamos no rio). <b>Errado:</b> <i>We swimmed in the river</i> e <i>We goed to the farm</i>. Antes de escrever, liste os verbos que seu dia pede e confira a forma passada de cada um — dois minutos de lista evitam os erros mais visíveis.</p><p>Abra com uma frase que anuncia o dia diferente (<i>Last Sunday was different</i> / <i>Yesterday was a special day</i>) e feche com sua opinião usando <i>I thought...</i>. Abertura e fechamento são a moldura; o meio é só contar na ordem em que aconteceu.</p>",
+examples:[["Last Sunday was different. I went to my cousin's farm.","O domingo passado foi diferente. Fui à fazenda do meu primo."],["We ate lunch outside, under a big tree.","Almoçamos do lado de fora, debaixo de uma árvore grande."],["In the afternoon, we saw a river and swam.","À tarde, vimos um rio e nadamos."],["I thought it was a perfect day.","Achei que foi um dia perfeito."]],
+questions:[["Qual frase abre bem um texto sobre um dia diferente?",["Sundays are days.","I go to farm every Sunday yesterday.","Last Sunday was different."],2,"A abertura anuncia que o dia fugiu da rotina."],["Complete: We ___ in the river in the afternoon.",["swam","swimmed","swims yesterday"],0,"Swim é irregular: swam."],["Qual frase está errada?",["We went to the farm.","We goed to the farm.","We ate lunch outside."],1,"Go vira went; goed não existe."],["Qual fechamento dá sua opinião sobre o dia?",["The day was a day.","I think yesterday perfect.","I thought it was a perfect day."],2,"I thought + opinião fecha o texto com sua avaliação."]],
+vocabUse:[["different","Yesterday was a different day.","Ontem foi um dia diferente."],["farm","My cousin lives on a farm.","Meu primo mora numa fazenda."],["outside","We ate outside.","Comemos do lado de fora."],["perfect","It was a perfect afternoon.","Foi uma tarde perfeita."]],
+dialogue:[["Ben","I wrote about a different day, Ava. Last Sunday I went to a farm.","Escrevi sobre um dia diferente, Ava. No domingo passado fui a uma fazenda."],["Ava","What did you do there?","O que você fez lá?"],["Ben","We ate lunch outside and swam in a river.","Almoçamos do lado de fora e nadamos num rio."],["Ava","That sounds perfect!","Parece perfeito!"]]},
+{explain:"<p>A missão é uma <b>entrevista sobre o passado</b>: você pergunta, a outra pessoa responde, e você reage e puxa detalhes. Roteiro mínimo de entrevistador: abertura (<i>Can I ask you about yesterday?</i> — Posso te perguntar sobre ontem?), pergunta principal (<i>What did you do?</i>), dois follow-ups (<i>Where did you go? Who were you with?</i>) e fechamento agradecendo (<i>Thanks! That sounds fun.</i>). Cinco falas suas e a entrevista está completa.</p><p>O erro que mata a entrevista é perguntar tudo de uma vez ou não ouvir as respostas. <b>Certo:</b> ouvir <i>I bought a bike</i> e perguntar <i>Where did you buy it?</i> (Onde você comprou?). <b>Errado:</b> emendar <i>What did you eat? Where did you go? Did you sleep well?</i> sem pausa. Entrevista boa é pingue-pongue: pergunta, resposta, reação, pergunta nova nascida da resposta.</p><p>Se a pessoa responder curto demais (<i>Nothing special</i> — Nada de especial), tenha uma pergunta de resgate: <i>Did you stay home or go out?</i> (Você ficou em casa ou saiu?). Dar duas opções destrava qualquer entrevistado tímido — truque que jornalistas usam e que funciona igual em inglês.</p>",
+examples:[["Can I ask you about yesterday?","Posso te perguntar sobre ontem?"],["Where did you buy it?","Onde você comprou isso?"],["Did you stay home or go out?","Você ficou em casa ou saiu?"],["Thanks! That sounds fun.","Obrigado! Parece divertido."]],
+questions:[["Qual frase abre bem a entrevista?",["Can I ask you about yesterday?","Yesterday you did what answer now.","Tell yesterday fast."],0,"Can I ask you...? é abertura educada de entrevista."],["A pessoa diz “I bought a bike”. Qual follow-up nasce da resposta?",["What is a bike?","Where did you buy it?","Did you eat lunch?"],1,"Perguntar onde comprou puxa o detalhe da resposta."],["A pessoa responde “Nothing special”. Qual pergunta de resgate destrava?",["Why nothing?","Ok, bye.","Did you stay home or go out?"],2,"Dar duas opções facilita a resposta de quem travou."],["Qual comportamento mata a entrevista?",["Perguntar três coisas de uma vez sem ouvir","Ouvir e reagir","Agradecer no fim"],0,"Disparar perguntas sem ouvir vira interrogatório."]],
+vocabUse:[["can I ask","Can I ask you a question?","Posso te fazer uma pergunta?"],["nothing special","Nothing special. I rested.","Nada de especial. Eu descansei."],["go out","Did you go out last night?","Você saiu ontem à noite?"],["sounds fun","That sounds fun!","Parece divertido!"]],
+dialogue:[["Maya","Can I ask you about yesterday, Rafael?","Posso te perguntar sobre ontem, Rafael?"],["Rafael","Sure. I bought a bike in the morning.","Claro. Comprei uma bicicleta de manhã."],["Maya","Nice! Where did you buy it?","Que legal! Onde você comprou?"],["Rafael","At a small shop near my house. Then I rode it in the park.","Numa lojinha perto da minha casa. Depois andei com ela no parque."]]},
+{explain:"<p>Revisão da unidade: os <b>irregulares</b> mudam de forma — <i>go → went, see → saw, eat → ate, drink → drank, buy → bought, think → thought</i> — e nunca aceitam <i>-ed</i>. Para <b>perguntar e negar</b>, quem carrega o passado é o <b>did/didn't</b>, e o verbo principal volta à base: <i>Did you go? I didn't eat.</i> Perguntas abertas seguem a ordem <b>palavra de pergunta + did + pessoa + verbo base</b>: <i>What did you do? Where did you go?</i></p><p>Teste de contraste completo: <b>certo</b> <i>Yesterday we went to the market, bought fruit and ate lunch at home. Did you go out? No, I didn't.</i> <b>Errado</b> <i>Yesterday we goed to the market and buyed fruit. Did you went out?</i> — três erros clássicos numa frase só. Na avaliação, quando vir <i>did</i> na pergunta, procure a alternativa com verbo na base; quando não houver <i>did</i>, procure a forma passada correta do verbo.</p><p>Você fechou o bloco do passado: regulares com <i>-ed</i>, <i>was/were</i>, expressões de tempo, irregulares e perguntas com <i>did</i>. Com isso já dá para contar seu ontem, seu fim de semana e uma viagem inteira — que é exatamente a base para as histórias da próxima unidade.</p>",
+examples:[["Yesterday we went to the market and bought fruit.","Ontem fomos ao mercado e compramos fruta."],["Did you see the game last night?","Você viu o jogo ontem à noite?"],["She didn't drink coffee this morning.","Ela não bebeu café hoje de manhã."],["What did you think of the film?","O que você achou do filme?"]],
+questions:[["Complete: Last night I ___ a film and ___ popcorn.",["seed / eated","saw / ate","see / eat yesterday"],1,"See → saw; eat → ate."],["Qual pergunta está correta?",["Did you bought bread?","Do you bought bread yesterday?","Did you buy bread?"],2,"Depois de did, verbo na base: buy."],["Complete: He ___ to the party yesterday.",["didn't go","didn't went","doesn't went"],0,"Didn't + base: didn't go."],["Você quer saber onde ela foi. Qual pergunta usa?",["Where she went did?","Where did she go?","Where did she went?"],1,"Where + did + she + go (base)."]],
+vocabUse:[["went","We went out last night.","Saímos ontem à noite."],["bought","I bought a gift for Ana.","Comprei um presente para a Ana."],["didn't","She didn't call yesterday.","Ela não ligou ontem."],["thought","I thought the game was great.","Achei o jogo ótimo."]],
+dialogue:[["Leo","Quick review, Mia: what did you do yesterday?","Revisão rápida, Mia: o que você fez ontem?"],["Mia","I went to the market, bought fruit and ate lunch with Sara.","Fui ao mercado, comprei fruta e almocei com a Sara."],["Leo","Did you go out in the evening?","Você saiu à noite?"],["Mia","No, I didn't. I stayed home and saw a film.","Não. Fiquei em casa e vi um filme."]]}
+]
+];
+
+const A2_DEEP_23=[
+ [
+  {
+   "explain": "<p>Uma história não é só uma fila de verbos no passado: quem ouve precisa enxergar a <b>ordem dos fatos</b>. É para isso que servem <b>first</b> (primeiro), <b>then</b> (depois/então), <b>after that</b> (depois disso) e <b>finally</b> (finalmente). Monte cada passo assim: <b>marcador + vírgula + sujeito + verbo no passado + complemento</b> — <i>First, we missed the bus. Then, we called a taxi.</i> O marcador normalmente abre a frase porque ele funciona como uma placa para o ouvinte: antes de saber o fato, ele já sabe onde esse fato está na linha do tempo. Você não precisa colocar marcador em todas as frases; use-os nas viradas importantes, senão o relato vira uma lista robótica.</p><p>Repare nas diferenças finas. <b>Then</b> é o passo seguinte imediato; <b>after that</b> também é passo seguinte, mas soa um pouco mais narrado e retoma o fato anterior ('depois <i>daquilo</i>'), ótimo depois de uma frase mais longa. <b>Finally</b> não significa apenas 'por último numa lista': ele carrega alívio ou conclusão depois de espera/dificuldade — <i>Finally, the doctor called my name</i> sugere que você esperou. Para fechar sem esse alívio, prefira <b>at the end</b> (no fim): <i>At the end of the film, they got married.</i> Contraste: certo <i>First, I packed my bag. Then I locked the door.</i> / errado <i>First, I pack my bag yesterday</i> — o marcador organiza a ordem, mas quem coloca a história no passado é o verbo; com <i>yesterday</i> ou contexto passado, <i>pack</i> precisa virar <i>packed</i>. E evite <i>finally</i> no meio: se ainda vêm três fatos depois, ele perde o sentido de fechamento.</p>",
+   "examples": [
+    [
+     "First, the alarm didn't ring. Then I ran to the station, but the train was already leaving.",
+     "Primeiro, o despertador não tocou. Depois corri para a estação, mas o trem já estava saindo."
+    ],
+    [
+     "We waited for two hours. After that, a kind driver stopped and helped us.",
+     "Esperamos duas horas. Depois disso, um motorista gentil parou e nos ajudou."
+    ],
+    [
+     "First, she read the instructions twice. Then she built the shelf alone.",
+     "Primeiro, ela leu as instruções duas vezes. Depois montou a prateleira sozinha."
+    ],
+    [
+     "The rain stopped at midnight. Finally, we could sleep in silence.",
+     "A chuva parou à meia-noite. Finalmente, conseguimos dormir em silêncio."
+    ]
+   ],
+   "questions": [
+    [
+     "Você esperou o resultado por um mês e ele chegou. Qual fechamento passa alívio?",
+     [
+      "First, my result arrived.",
+      "Finally, my result arrived.",
+      "Then, my result arrived yesterday ago."
+     ],
+     1,
+     "Finally carrega conclusão depois de espera; first abre e then só continua a sequência."
+    ],
+    [
+     "Qual frase mantém a história no passado?",
+     [
+      "First, we buy tickets. Then we enter.",
+      "First, we bought tickets. Then we entered.",
+      "First, we buys tickets. Then we entered."
+     ],
+     1,
+     "Os dois verbos ficam no passado: bought e entered. O marcador não substitui o tempo verbal."
+    ],
+    [
+     "Depois de uma frase longa sobre a mudança, qual marcador retoma bem o fato anterior?",
+     [
+      "Yesterday after we order pizza.",
+      "Finally we first ordered pizza.",
+      "After that, we ordered pizza and sat on the floor."
+     ],
+     2,
+     "After that = depois disso; retoma o fato anterior e avança a história."
+    ],
+    [
+     "Qual uso de finally está estranho?",
+     [
+      "We searched everywhere. Finally, we found the key.",
+      "Finally, I woke up. Then I had lunch. Then I worked all day.",
+      "The bus was late, but finally it arrived."
+     ],
+     1,
+     "Finally fecha a sequência; usá-lo no começo, com vários fatos depois, quebra o sentido."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "first",
+     "First, I checked the address before leaving home.",
+     "Primeiro, conferi o endereço antes de sair de casa."
+    ],
+    [
+     "then",
+     "He washed the car, then he cleaned the windows.",
+     "Ele lavou o carro, depois limpou as janelas."
+    ],
+    [
+     "after that",
+     "We visited the museum. After that, we walked by the river.",
+     "Visitamos o museu. Depois disso, caminhamos perto do rio."
+    ],
+    [
+     "finally",
+     "After three tries, the old computer finally started.",
+     "Depois de três tentativas, o computador velho finalmente ligou."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "Why were you late for the wedding?",
+     "Por que você se atrasou para o casamento?"
+    ],
+    [
+     "Rafael",
+     "First, my shirt was dirty. Then the taxi went to the wrong street.",
+     "Primeiro, minha camisa estava suja. Depois o táxi foi para a rua errada."
+    ],
+    [
+     "Maya",
+     "Oh no. What did you do after that?",
+     "Ah, não. O que você fez depois disso?"
+    ],
+    [
+     "Rafael",
+     "I ran the last two blocks. Finally, I arrived before the music started.",
+     "Corri os últimos dois quarteirões. Finalmente, cheguei antes de a música começar."
+    ]
+   ]
+  },
+  {
+   "explain": "<p><b>When</b> (quando) e <b>while</b> (enquanto) ligam duas ações, mas contam histórias diferentes. <b>While</b> pede uma ação longa, em andamento, como um filme rodando ao fundo: <b>while + sujeito + was/were + verbo-ing</b>. <b>When</b> costuma trazer o fato curto que interrompe esse filme, no past simple: <i>While I was crossing the street, my phone fell.</i> Pense em câmera: <i>while</i> mostra o cenário em movimento; <i>when</i> é o clique do acontecimento. Por isso <i>While the phone fell, I was crossing</i> soa trocado: cair é instantâneo, não dura como fundo.</p><p>A ordem das partes pode inverter sem mudar o sentido, e a vírgula acompanha a inversão: <i>My phone fell while I was crossing the street</i> (sem vírgula antes de <i>while</i> no meio) e <i>While I was crossing the street, my phone fell</i> (vírgula separando as duas partes quando a frase começa com <i>while/when</i>). <b>When</b> também pode vir com ação em andamento — <i>When I was living in Recife, I swam every morning</i> — porque aí ele marca um período da vida, não uma interrupção. Contraste: certo <i>When the bell rang, we were writing the test</i> / errado <i>While the bell rang, we wrote the test all morning</i>: o sinal é curto e pede <i>when</i> + past simple; a ação longa fica no contínuo. Regra prática: duração = <i>while</i> + -ing; ponto no tempo = <i>when</i> + past simple.</p>",
+   "examples": [
+    [
+     "While the baby was sleeping, we spoke in whispers in the kitchen.",
+     "Enquanto o bebê dormia, falávamos sussurrando na cozinha."
+    ],
+    [
+     "I was tying my shoes when the dog escaped through the gate.",
+     "Eu estava amarrando os sapatos quando o cachorro escapou pelo portão."
+    ],
+    [
+     "When we lived near the school, I walked there with my cousins.",
+     "Quando morávamos perto da escola, eu ia andando para lá com meus primos."
+    ],
+    [
+     "While they were painting the wall, the children were playing outside.",
+     "Enquanto eles pintavam a parede, as crianças brincavam lá fora."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual frase coloca a ação longa como fundo e a curta como interrupção?",
+     [
+      "While the glass broke, I was washing dishes.",
+      "I was washing dishes when the glass broke.",
+      "When I wash dishes yesterday, the glass breaks."
+     ],
+     1,
+     "A ação longa (was washing) é o fundo; a curta (broke) interrompe, introduzida por when."
+    ],
+    [
+     "Complete: ___ we were driving home, it started to snow.",
+     [
+      "Finally",
+      "Because of",
+      "While"
+     ],
+     2,
+     "While + was/were + -ing marca a ação em andamento ao fundo."
+    ],
+    [
+     "Qual frase usa when para um período da vida, não uma interrupção?",
+     [
+      "When I was a child, I played in this street.",
+      "While the door opened, I was a child.",
+      "When the door opens yesterday, I played."
+     ],
+     0,
+     "When + passado pode marcar uma época: quando eu era criança."
+    ],
+    [
+     "Onde a vírgula está no lugar certo?",
+     [
+      "While she was studying, her brother called.",
+      "While she was studying her brother, called.",
+      "She was studying, while her brother called her phone ring."
+     ],
+     0,
+     "Começando com while, a vírgula separa a parte do fundo da parte principal."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "while",
+     "While I was waiting for the dentist, I read two chapters.",
+     "Enquanto esperava o dentista, li dois capítulos."
+    ],
+    [
+     "when",
+     "When the film ended, nobody moved for a minute.",
+     "Quando o filme acabou, ninguém se mexeu por um minuto."
+    ],
+    [
+     "suddenly",
+     "We were laughing when suddenly the lights went out in the hall.",
+     "Estávamos rindo quando, de repente, as luzes do salão apagaram."
+    ],
+    [
+     "because",
+     "She left early because her daughter was sick.",
+     "Ela saiu cedo porque a filha estava doente."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "You look tired. What happened last night?",
+     "Você parece cansado. O que aconteceu ontem à noite?"
+    ],
+    [
+     "Mia",
+     "While I was sleeping, my neighbor started a party.",
+     "Enquanto eu dormia, meu vizinho começou uma festa."
+    ],
+    [
+     "Leo",
+     "Did you call him?",
+     "Você ligou para ele?"
+    ],
+    [
+     "Mia",
+     "Yes, when the music got louder. He turned it down and said sorry.",
+     "Sim, quando a música ficou mais alta. Ele abaixou o som e pediu desculpas."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>O <b>past continuous</b> mostra uma ação <b>em andamento num momento do passado</b>, como uma foto em movimento: <b>sujeito + was/were + verbo-ing</b>. Use <b>was</b> com <i>I/he/she/it</i> e <b>were</b> com <i>you/we/they</i>: <i>She was studying at nine. They were studying at nine.</i> A peça <i>was/were</i> carrega o passado; o <i>-ing</i> carrega a ideia de duração. Sem o <i>was/were</i>, a frase quebra: <i>She studying at nine</i> não é frase completa em inglês, mesmo que em português 'ela estudando às nove' pareça quase funcionar. Na negativa, o <i>not</i> entra depois do <i>was/were</i> (<i>wasn't/were not listening</i>); na pergunta, <i>was/were</i> vai para a frente (<i>Were you listening?</i>).</p><p>Cuide da escrita do <i>-ing</i>: verbo terminado em <i>-e</i> mudo perde o <i>e</i> (<i>make → making, dance → dancing</i>); verbo curto com vogal + consoante dobra a consoante (<i>run → running, swim → swimming, sit → sitting</i>); <i>lie → lying</i> é exceção comum. E saiba quando <b>não</b> usar: fatos curtos e concluídos pedem past simple (<i>The train arrived at six</i>, não <i>was arriving</i> se você quer dizer que ele chegou e pronto), e verbos de estado como <i>know, want, love</i> normalmente não vão para o contínuo: certo <i>I knew the answer</i> / errado <i>I was knowing the answer</i>. Compare o efeito: <i>I read the message</i> = li até o fim; <i>I was reading the message when you called</i> = estava no meio da leitura.</p>",
+   "examples": [
+    [
+     "At seven this morning, I was running in the park with my sister.",
+     "Às sete desta manhã, eu estava correndo no parque com minha irmã."
+    ],
+    [
+     "They weren't listening, so the teacher repeated the question.",
+     "Eles não estavam ouvindo, então a professora repetiu a pergunta."
+    ],
+    [
+     "Was she making lunch when you arrived at her house?",
+     "Ela estava fazendo o almoço quando você chegou à casa dela?"
+    ],
+    [
+     "The children were swimming while their parents were watching from the sand.",
+     "As crianças estavam nadando enquanto os pais observavam da areia."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: At midnight, we ___ sleeping.",
+     [
+      "was",
+      "are being",
+      "were"
+     ],
+     2,
+     "We pede were: we were sleeping."
+    ],
+    [
+     "Qual é a forma -ing correta de swim?",
+     [
+      "swiming",
+      "swimming",
+      "swimeing"
+     ],
+     1,
+     "Verbo curto vogal+consoante dobra a consoante: swimming."
+    ],
+    [
+     "Qual frase está errada?",
+     [
+      "I was knowing the answer.",
+      "I knew the answer.",
+      "I was reading when you called."
+     ],
+     0,
+     "Know é verbo de estado; não vai para o contínuo: I knew."
+    ],
+    [
+     "Pergunta correta sobre ontem às oito:",
+     [
+      "You were working at eight?",
+      "Was you working at eight?",
+      "Were you working at eight?"
+     ],
+     2,
+     "Na pergunta, were vai para a frente do sujeito you."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "was walking",
+     "I was walking to work when I met an old friend.",
+     "Eu estava indo a pé para o trabalho quando encontrei um amigo antigo."
+    ],
+    [
+     "were talking",
+     "We were talking about the trip during dinner.",
+     "Estávamos conversando sobre a viagem durante o jantar."
+    ],
+    [
+     "was raining",
+     "It was raining hard, so we stayed under the roof.",
+     "Estava chovendo forte, então ficamos embaixo do telhado."
+    ],
+    [
+     "was smiling",
+     "She was smiling in every photo from that day.",
+     "Ela estava sorrindo em todas as fotos daquele dia."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "Where were you at eight last night?",
+     "Onde você estava ontem à noite às oito?"
+    ],
+    [
+     "Tom",
+     "I was fixing my bike in the garage.",
+     "Eu estava consertando minha bicicleta na garagem."
+    ],
+    [
+     "Sara",
+     "I called you twice!",
+     "Liguei para você duas vezes!"
+    ],
+    [
+     "Tom",
+     "Sorry, my phone was charging in the bedroom.",
+     "Desculpe, meu celular estava carregando no quarto."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Contar uma memória bem não é despejar fatos: é montar uma <b>cena</b>. Use quatro movimentos: <b>abertura</b> (<i>I remember a day when...</i> / <i>When I was twelve...</i>), <b>cenário em andamento</b> com past continuous (<i>The sun was shining and people were laughing</i>), <b>fato que muda tudo</b> no past simple (<i>Suddenly, my grandfather stood up and sang</i>) e <b>fechamento com sentimento</b> (<i>I still smile when I think about it</i>). Essa mistura de fundo contínuo + fato simples é o que faz a memória parecer viva, em vez de relatório. Detalhes sensoriais curtos ajudam mais que adjetivos vagos: em vez de <i>It was very nice</i>, diga <i>The kitchen smelled of cinnamon and the radio was playing old songs</i>.</p><p>Ligue as ideias com intenção: <b>because</b> explica o motivo (<i>I cried because I missed her</i>), <b>so</b> mostra consequência (<i>It was late, so we took a taxi</i>), <b>but</b> cria contraste (<i>I was nervous, but everyone helped me</i>). Não confunda <i>because</i> com <i>so</i>: certo <i>I stayed home because I was sick</i> / errado <i>I was sick because I stayed home</i> — a segunda inverte causa e efeito e muda a história. Outro cuidado: mantenha o tempo verbal coerente. Começou no passado, fique no passado; só volte ao presente no fechamento, quando falar do sentimento de hoje (<i>Today, that photo still makes me happy</i>). Misturar <i>Yesterday we go... and then she says...</i> faz o ouvinte se perder no tempo.</p>",
+   "examples": [
+    [
+     "I remember the afternoon when my little brother learned to ride a bike.",
+     "Lembro da tarde em que meu irmãozinho aprendeu a andar de bicicleta."
+    ],
+    [
+     "The street was quiet and the sky was turning orange when Grandma called us inside.",
+     "A rua estava quieta e o céu ficava laranja quando a vovó nos chamou para dentro."
+    ],
+    [
+     "I was nervous on my first day, but the teacher sat beside me and smiled.",
+     "Eu estava nervoso no meu primeiro dia, mas a professora sentou ao meu lado e sorriu."
+    ],
+    [
+     "We had no money for the bus, so we walked home singing.",
+     "Não tínhamos dinheiro para o ônibus, então fomos andando para casa cantando."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual abertura coloca o ouvinte dentro de uma memória?",
+     [
+      "I remember a morning when the whole house smelled of bread.",
+      "Bread is a food. People eat it.",
+      "Tomorrow I remember bread."
+     ],
+     0,
+     "I remember a morning when... abre a cena e ancora a memória."
+    ],
+    [
+     "Qual frase liga causa e efeito na ordem certa?",
+     [
+      "I was tired because I slept early and rested.",
+      "I went to bed early because I was tired.",
+      "Because I went to bed, I was tired yesterday morning at work tired."
+     ],
+     1,
+     "Because introduz o motivo: fui dormir cedo porque estava cansado."
+    ],
+    [
+     "Qual detalhe deixa a cena mais viva?",
+     [
+      "It was nice and good.",
+      "Nice things happened nicely.",
+      "The kitchen smelled of cinnamon and Grandpa was humming."
+     ],
+     2,
+     "Detalhe sensorial (cheiro, som) cria a cena; nice/good são vagos."
+    ],
+    [
+     "Qual fechamento volta ao presente do jeito certo?",
+     [
+      "Today, I still keep that ticket in my drawer.",
+      "Yesterday, I still keep that ticket tomorrow.",
+      "I keeped that ticket yesterday still."
+     ],
+     0,
+     "O fechamento pode falar do hoje: today, I still keep..."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "remember",
+     "I remember my first English class very well.",
+     "Lembro muito bem da minha primeira aula de inglês."
+    ],
+    [
+     "suddenly",
+     "Suddenly, the cat jumped onto the table.",
+     "De repente, o gato pulou em cima da mesa."
+    ],
+    [
+     "because",
+     "We laughed because the baby made a funny face.",
+     "Rimos porque o bebê fez uma cara engraçada."
+    ],
+    [
+     "still",
+     "I still have the letter she wrote me in 2019.",
+     "Ainda tenho a carta que ela me escreveu em 2019."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ava",
+     "Tell me a memory from your childhood.",
+     "Me conta uma memória da sua infância."
+    ],
+    [
+     "Ben",
+     "When I was nine, we were camping and it started to rain hard.",
+     "Quando eu tinha nove anos, estávamos acampando e começou a chover forte."
+    ],
+    [
+     "Ava",
+     "Were you scared?",
+     "Você ficou com medo?"
+    ],
+    [
+     "Ben",
+     "A little, but my father told stories until I fell asleep. I still love rainy nights.",
+     "Um pouco, mas meu pai contou histórias até eu dormir. Ainda adoro noites de chuva."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Ouvir uma história curta em inglês fica muito mais fácil quando você sabe <b>o que procurar</b>. Na primeira audição, não tente traduzir palavra por palavra: pegue só o esqueleto — <b>quem, onde e o problema</b>. Na segunda, ouça os marcadores de ordem (<i>first, then, after that, finally</i>), porque eles são as placas da história: cada um anuncia um passo novo. Na terceira, capture detalhes: horários, lugares, motivos com <i>because</i>. Quem tenta entender 100% na primeira vez trava numa palavra desconhecida e perde as três frases seguintes; quem ouve em camadas monta o sentido mesmo com buracos.</p><p>Preste atenção especial em duas armadilhas sonoras. Primeira: o <b>-ed final</b> do past simple é curto e some na fala rápida — <i>walked, missed, helped</i> terminam num som seco de 't'; se você só espera ouvir o verbo 'inteiro', perde o passado. Segunda: <b>was/were + -ing</b> vem colado e reduzido (<i>we were waiting</i> soa quase como uma palavra só); o sinal é o <i>-ing</i> longo no fim. Antes de ouvir, faça uma previsão rápida a partir do título: se a história se chama 'The Lost Key', espere palavras como <i>door, bag, pocket, found</i>. Prever não é chutar a resposta: é preparar o ouvido para reconhecer as palavras quando elas chegarem. Contraste de estratégia: errado pausar a cada palavra desconhecida / certo deixar a frase terminar e usar o contexto — a frase seguinte quase sempre explica a anterior.</p>",
+   "examples": [
+    [
+     "First, Nina put the tickets in her coat pocket. Then she left the house in a hurry.",
+     "Primeiro, Nina colocou os ingressos no bolso do casaco. Depois saiu de casa com pressa."
+    ],
+    [
+     "While she was waiting for the bus, she checked her bag twice.",
+     "Enquanto esperava o ônibus, ela conferiu a bolsa duas vezes."
+    ],
+    [
+     "Suddenly, she remembered: the tickets were in the other coat.",
+     "De repente, ela lembrou: os ingressos estavam no outro casaco."
+    ],
+    [
+     "Finally, her brother arrived with the coat, and they entered the theater laughing.",
+     "Finalmente, o irmão dela chegou com o casaco, e eles entraram no teatro rindo."
+    ]
+   ],
+   "questions": [
+    [
+     "Na primeira audição de uma história, o melhor objetivo é…",
+     [
+      "traduzir cada palavra",
+      "pegar quem, onde e o problema",
+      "decorar os verbos"
+     ],
+     1,
+     "Primeiro o esqueleto da história; detalhes vêm nas audições seguintes."
+    ],
+    [
+     "Você ouve 'first... then... finally'. Isso ajuda a perceber…",
+     [
+      "a opinião do narrador sobre política",
+      "o preço das coisas",
+      "a ordem dos fatos"
+     ],
+     2,
+     "Marcadores de ordem são as placas da sequência da história."
+    ],
+    [
+     "Por que o -ed de walked pode passar despercebido?",
+     [
+      "Porque ele é mudo sempre",
+      "Porque na fala ele é um som curto e seco no fim do verbo",
+      "Porque walked é presente"
+     ],
+     1,
+     "O -ed soa como um 't' curto; é preciso ouvir o fim do verbo."
+    ],
+    [
+     "Antes de ouvir 'The Lost Key', uma boa previsão é esperar palavras como…",
+     [
+      "door, pocket, found",
+      "recipe, oven, salt",
+      "ticket price and hotel"
+     ],
+     0,
+     "O título prepara o ouvido para o vocabulário provável da história."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "listen for",
+     "Listen for the words first and finally in the story.",
+     "Ouça procurando as palavras first e finally na história."
+    ],
+    [
+     "missed",
+     "Sorry, I missed the last part. Can you repeat it?",
+     "Desculpe, perdi a última parte. Pode repetir?"
+    ],
+    [
+     "happened",
+     "What happened after she opened the door?",
+     "O que aconteceu depois que ela abriu a porta?"
+    ],
+    [
+     "in a hurry",
+     "He left in a hurry and forgot his umbrella.",
+     "Ele saiu com pressa e esqueceu o guarda-chuva."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "Did you understand the story about the tickets?",
+     "Você entendeu a história dos ingressos?"
+    ],
+    [
+     "Leo",
+     "Almost. I missed the middle part.",
+     "Quase. Perdi a parte do meio."
+    ],
+    [
+     "Maya",
+     "She was waiting for the bus when she remembered the other coat.",
+     "Ela estava esperando o ônibus quando lembrou do outro casaco."
+    ],
+    [
+     "Leo",
+     "Ah, now it makes sense. Finally, her brother saved the day.",
+     "Ah, agora faz sentido. Finalmente, o irmão dela salvou o dia."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Ler um texto chamado 'o dia em que tudo mudou' pede duas leituras diferentes. Na primeira, leia rápido para achar a <b>virada</b>: o fato depois do qual nada foi igual. Geralmente ele vem marcado por <i>suddenly, one day, then</i> ou por um verbo forte no past simple (<i>The letter arrived. The factory closed. She said yes.</i>). Na segunda leitura, volte e sublinhe as <b>evidências</b>: onde a pessoa estava, o que ela estava fazendo (past continuous = cenário) e como ela se sentiu antes e depois. Separar cenário de virada é a chave: <i>He was working in a small shop when a famous singer walked in</i> — o trabalho é o fundo; a entrada da cantora é a mudança.</p><p>Dois recursos de leitura economizam tempo. Primeiro, siga os <b>pronomes</b>: em <i>Ana met Paula at the station. She was carrying a red suitcase</i>, o <i>she</i> aponta para a última pessoa mencionada que faz sentido no contexto — conferir isso evita trocar os personagens. Segundo, desconfie de palavras desconhecidas: muitas se explicam pela frase vizinha. Se lê <i>The bridge was closed, so they crossed the river by boat</i>, você não precisa do dicionário para <i>bridge</i> se entendeu <i>closed, river, boat</i>. Contraste de interpretação: certo concluir 'a vida dele mudou porque ele perdeu o emprego' quando o texto diz <i>After the factory closed, he opened his own bakery</i> / errado concluir que ele 'sempre quis ser padeiro' sem nenhuma frase que prove isso. Em leitura, opinião sem evidência é chute.</p>",
+   "examples": [
+    [
+     "He was selling fruit at the market when a TV reporter stopped at his stall.",
+     "Ele estava vendendo fruta na feira quando um repórter de TV parou na barraca dele."
+    ],
+    [
+     "That night, thousands of people watched the video and his small shop became famous.",
+     "Naquela noite, milhares de pessoas assistiram ao vídeo e a lojinha dele ficou famosa."
+    ],
+    [
+     "Before that day, she was afraid to speak in public. After it, she taught classes every week.",
+     "Antes daquele dia, ela tinha medo de falar em público. Depois, passou a dar aulas toda semana."
+    ],
+    [
+     "The letter was short, but it changed where the family lived for the next ten years.",
+     "A carta era curta, mas mudou onde a família morou pelos dez anos seguintes."
+    ]
+   ],
+   "questions": [
+    [
+     "Num texto 'o dia em que tudo mudou', a virada geralmente vem…",
+     [
+      "no cenário em past continuous",
+      "na lista de adjetivos",
+      "num fato forte no past simple, muitas vezes com suddenly"
+     ],
+     2,
+     "O cenário é fundo; a virada é o fato que muda a história."
+    ],
+    [
+     "Em 'Ana met Paula. She was carrying a red suitcase', para saber quem é she você deve…",
+     [
+      "ignorar o contexto",
+      "seguir a referência no texto e no sentido da frase",
+      "sempre escolher a primeira pessoa"
+     ],
+     1,
+     "Pronome se resolve pelo contexto, não por regra cega."
+    ],
+    [
+     "O texto diz: 'After the factory closed, he opened his own bakery.' A conclusão com evidência é…",
+     [
+      "Ele sempre sonhou em ser padeiro desde criança.",
+      "A vida dele mudou depois do fechamento da fábrica.",
+      "Ele odiava a fábrica."
+     ],
+     1,
+     "Só a segunda conclusão está provada pelas frases do texto."
+    ],
+    [
+     "Você não conhece bridge em 'The bridge was closed, so they crossed by boat'. Melhor estratégia:",
+     [
+      "parar a leitura e desistir",
+      "traduzir o texto inteiro palavra por palavra",
+      "usar closed, river e boat para inferir o sentido"
+     ],
+     2,
+     "O contexto ao redor explica a palavra desconhecida."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "changed",
+     "That phone call changed her plans completely.",
+     "Aquela ligação mudou os planos dela completamente."
+    ],
+    [
+     "before",
+     "Before that summer, he never traveled alone.",
+     "Antes daquele verão, ele nunca viajava sozinho."
+    ],
+    [
+     "after",
+     "After the course, she found a better job.",
+     "Depois do curso, ela encontrou um emprego melhor."
+    ],
+    [
+     "afraid",
+     "He was afraid, but he opened the door anyway.",
+     "Ele estava com medo, mas abriu a porta mesmo assim."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "I read a story about a fruit seller who became famous.",
+     "Li uma história sobre um vendedor de frutas que ficou famoso."
+    ],
+    [
+     "Tom",
+     "What happened to him?",
+     "O que aconteceu com ele?"
+    ],
+    [
+     "Sara",
+     "He was working at the market when a reporter filmed his stall.",
+     "Ele estava trabalhando na feira quando um repórter filmou a barraca dele."
+    ],
+    [
+     "Tom",
+     "So one normal day changed everything.",
+     "Então um dia normal mudou tudo."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Falar de uma lembrança sem travar depende menos de vocabulário difícil e mais de <b>frases de apoio</b> que você já tem na ponta da língua. Monte seu relato com moldes: <i>One day, when I was... / I was ...ing when... / Suddenly... / In the end... / I still remember...</i> Com esses moldes, sua cabeça só precisa trocar os detalhes, não inventar a estrutura enquanto fala. E prepare também as perguntas para manter a conversa viva do outro lado: <i>What happened then? Were you scared? And after that?</i> Conversa é pingue-pongue: quem só conta e nunca pergunta transforma o parceiro em plateia.</p><p>Quando faltar uma palavra no meio da fala, não pare a história: <b>descreva</b> a palavra (<i>the thing you use to open bottles</i>) ou use uma palavra mais simples (<i>big</i> no lugar de <i>huge</i>) e siga. Frases de reparo salvam o momento: <i>How do you say... in English? / I mean... / Let me think.</i> Isso não é fraqueza; é exatamente o que falantes reais fazem. Contraste: certo <i>I was cooking when the phone rang. I mean, my mother's phone</i> — você se corrige e continua / errado parar, pedir desculpas por um minuto e abandonar a história. Na pronúncia, cuide do fim dos verbos no passado: <i>walked, helped, missed</i> terminam secos; se você apaga esse som, o ouvinte pode entender presente e se perder no tempo da sua memória.</p>",
+   "examples": [
+    [
+     "One day, when I was fifteen, I got lost in a new city.",
+     "Um dia, quando eu tinha quinze anos, me perdi numa cidade nova."
+    ],
+    [
+     "I was looking at the map when an old lady offered to help me.",
+     "Eu estava olhando o mapa quando uma senhora se ofereceu para me ajudar."
+    ],
+    [
+     "In the end, she walked with me to the station and told me stories.",
+     "No fim, ela caminhou comigo até a estação e me contou histórias."
+    ],
+    [
+     "I still remember her blue hat and her kind voice.",
+     "Ainda lembro do chapéu azul dela e da voz gentil dela."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual frase ajuda a continuar a conversa depois do relato do parceiro?",
+     [
+      "What happened then?",
+      "I don't know English.",
+      "Yesterday tomorrow."
+     ],
+     0,
+     "Perguntas de continuação mantêm o pingue-pongue da conversa."
+    ],
+    [
+     "Faltou a palavra 'abridor de garrafa' falando. Melhor saída:",
+     [
+      "parar a história e desistir",
+      "descrever: the thing you use to open bottles",
+      "falar a palavra em português bem alto"
+     ],
+     1,
+     "Descrever a palavra mantém a história andando."
+    ],
+    [
+     "Qual molde abre bem uma lembrança falada?",
+     [
+      "I am remember yesterday day...",
+      "Tomorrow, when I was a child...",
+      "One day, when I was a child..."
+     ],
+     2,
+     "One day, when I was... ancora a memória no passado."
+    ],
+    [
+     "Por que cuidar do som final de walked e helped?",
+     [
+      "Porque sem ele o ouvinte pode entender presente",
+      "Porque é enfeite",
+      "Porque muda o significado para futuro"
+     ],
+     0,
+     "O -ed final marca o passado na fala; apagá-lo confunde o tempo."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "one day",
+     "One day, we found a puppy near the school gate.",
+     "Um dia, encontramos um filhote perto do portão da escola."
+    ],
+    [
+     "in the end",
+     "In the end, everyone arrived safe and happy.",
+     "No fim, todo mundo chegou seguro e feliz."
+    ],
+    [
+     "I mean",
+     "I met him on Friday, I mean, on Saturday morning.",
+     "Encontrei com ele na sexta, quer dizer, no sábado de manhã."
+    ],
+    [
+     "what happened",
+     "What happened after the lights went out?",
+     "O que aconteceu depois que as luzes apagaram?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Mia",
+     "One day, when I was twelve, I sang in front of the whole school.",
+     "Um dia, quando eu tinha doze anos, cantei na frente da escola inteira."
+    ],
+    [
+     "Leo",
+     "Were you nervous?",
+     "Você estava nervosa?"
+    ],
+    [
+     "Mia",
+     "Very! I was shaking when the music started.",
+     "Muito! Eu estava tremendo quando a música começou."
+    ],
+    [
+     "Leo",
+     "And in the end?",
+     "E no fim?"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Escrever uma pequena história é montar um parágrafo com <b>começo, meio e fim</b>, não uma lista de frases soltas. Começo: apresente pessoa, lugar e tempo numa frase (<i>Last winter, my cousin Rafael stayed at our house for a week</i>). Meio: dois ou três fatos ligados por <i>first, then, after that, suddenly, because, but, so</i>, com um cenário em past continuous para dar imagem (<i>One night, we were playing cards when the dog started barking at the door</i>). Fim: feche com resultado ou sentimento (<i>We still laugh about that night</i>). Seis a oito frases bem ligadas valem mais que quinze frases desconectadas.</p><p>Depois de escrever, revise em três passadas curtas, uma de cada vez. Passada 1, <b>tempo verbal</b>: todos os fatos estão no passado? Cace verbos no presente escondidos (<i>then he opens the door</i> → <i>opened</i>). Passada 2, <b>ligações</b>: cada frase se conecta com a anterior por um marcador ou por sentido claro? Se duas frases brigam, falta um <i>but</i> ou um <i>because</i>. Passada 3, <b>detalhes</b>: troque um adjetivo vago (<i>nice, good, big</i>) por um detalhe concreto (<i>a cake with strawberries</i>). Contraste: certo <i>She was tired, so she went to bed early</i> / errado <i>She was tired, because she went to bed early</i> — na revisão, pergunte 'o que é causa e o que é consequência?' antes de escolher a palavra de ligação.</p>",
+   "examples": [
+    [
+     "Last winter, my cousin stayed at our house for a whole week.",
+     "No inverno passado, meu primo ficou na nossa casa por uma semana inteira."
+    ],
+    [
+     "One night, we were playing cards when the dog started barking at the door.",
+     "Uma noite, estávamos jogando cartas quando o cachorro começou a latir para a porta."
+    ],
+    [
+     "Rafael opened it slowly, but there was only a box of oranges from our neighbor.",
+     "Rafael abriu devagar, mas havia só uma caixa de laranjas do nosso vizinho."
+    ],
+    [
+     "We ate oranges at midnight and laughed until our stomachs hurt.",
+     "Comemos laranjas à meia-noite e rimos até a barriga doer."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual é a melhor abertura para uma história escrita curta?",
+     [
+      "Things happened and stuff.",
+      "Last summer, Ana traveled to her grandmother's village.",
+      "I like stories very much."
+     ],
+     1,
+     "Abertura boa apresenta pessoa, lugar e tempo."
+    ],
+    [
+     "Na revisão, você lê 'then he opens the door yesterday'. O erro é…",
+     [
+      "a frase é longa demais",
+      "falta um adjetivo",
+      "opens deveria ser opened, para manter o passado"
+     ],
+     2,
+     "História no passado pede verbos no passado de forma consistente."
+    ],
+    [
+     "Qual ligação está certa?",
+     [
+      "She was hungry, because she ate a big lunch.",
+      "She was hungry, so she made a sandwich.",
+      "She made a sandwich, so she was hungry before."
+     ],
+     1,
+     "So mostra consequência: estava com fome, então fez um sanduíche."
+    ],
+    [
+     "Trocar 'a nice cake' por detalhe concreto seria…",
+     [
+      "a very nice good cake",
+      "a chocolate cake with strawberries on top",
+      "a cake cake"
+     ],
+     1,
+     "Detalhe concreto cria imagem; nice/good repetidos não criam."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "last winter",
+     "Last winter, we visited my aunt in the mountains.",
+     "No inverno passado, visitamos minha tia nas montanhas."
+    ],
+    [
+     "slowly",
+     "He opened the old box slowly.",
+     "Ele abriu a caixa velha devagar."
+    ],
+    [
+     "only",
+     "There was only one chair in the room.",
+     "Havia só uma cadeira no quarto."
+    ],
+    [
+     "until",
+     "We talked until the sun came up.",
+     "Conversamos até o sol nascer."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "I wrote a story about my cousin's visit.",
+     "Escrevi uma história sobre a visita do meu primo."
+    ],
+    [
+     "Sara",
+     "Does it have a beginning, a middle and an end?",
+     "Ela tem começo, meio e fim?"
+    ],
+    [
+     "Tom",
+     "Yes, and I checked the past verbs twice.",
+     "Sim, e conferi os verbos no passado duas vezes."
+    ],
+    [
+     "Sara",
+     "Then read it to me. I want the orange part again.",
+     "Então lê para mim. Quero a parte das laranjas de novo."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>A missão é contar uma história em <b>exatamente seis frases</b>, e o segredo é dar uma função para cada frase antes de escrever. Frase 1, abertura: quem, onde, quando (<i>Two years ago, I traveled to the beach with my friends</i>). Frase 2, cenário: o que estava acontecendo (<i>We were swimming and laughing all morning</i>). Frase 3, problema ou virada: <i>Suddenly, dark clouds covered the sky</i>. Frase 4, reação: o que vocês fizeram (<i>We ran to a small restaurant because the rain was strong</i>). Frase 5, desfecho: <i>After that, the owner gave us hot soup and told us stories</i>. Frase 6, fechamento com sentimento: <i>Finally, we went home wet, tired and happy</i>. Com esse mapa, você nunca fica sem saber o que escrever na frase seguinte.</p><p>Confira a missão como um fiscal gentil: conte as frases nos dedos; verifique se há pelo menos um <b>past continuous</b> para o cenário, verbos principais no <b>past simple</b>, e marcadores variados — não use <i>then</i> seis vezes, porque a história fica monótona; combine <i>first/then/after that/suddenly/finally</i>. Erro comum: gastar três frases na abertura e não sobrar espaço para o problema — história sem problema não tem graça nem virada. Outro erro: terminar sem sentimento, só com fato seco (<i>Then we went home</i>); acrescente como você se sentiu ou o que aprendeu. Contraste: fraco <i>We went to the beach. We swam. We ate. We went home.</i> / forte a versão com cenário, problema e fechamento acima — mesmos fatos, mas agora há uma história.</p>",
+   "examples": [
+    [
+     "Two years ago, I traveled to a small beach town with my best friends.",
+     "Dois anos atrás, viajei para uma cidadezinha de praia com meus melhores amigos."
+    ],
+    [
+     "We were swimming and taking photos when dark clouds covered the sky.",
+     "Estávamos nadando e tirando fotos quando nuvens escuras cobriram o céu."
+    ],
+    [
+     "Suddenly, the rain started, so we ran to a little restaurant.",
+     "De repente, a chuva começou, então corremos para um restaurantezinho."
+    ],
+    [
+     "Finally, we went home wet and tired, but we still talk about that day.",
+     "Finalmente, fomos para casa molhados e cansados, mas ainda falamos daquele dia."
+    ]
+   ],
+   "questions": [
+    [
+     "Numa história de seis frases, a frase do cenário serve para…",
+     [
+      "listar preços",
+      "encerrar a história",
+      "mostrar o que estava acontecendo antes da virada"
+     ],
+     2,
+     "O cenário em past continuous prepara a virada."
+    ],
+    [
+     "Qual conjunto de marcadores é mais variado e natural?",
+     [
+      "then, then, then, then",
+      "first, suddenly, after that, finally",
+      "yesterday, yesterday, yesterday"
+     ],
+     1,
+     "Marcadores variados mostram ordem, surpresa e fechamento."
+    ],
+    [
+     "Qual fechamento é mais forte?",
+     [
+      "Then we went home.",
+      "Finally, we went home tired but happy, and I learned to check the weather.",
+      "Home."
+     ],
+     1,
+     "Fechamento com sentimento ou aprendizado conclui a história."
+    ],
+    [
+     "Sua história tem abertura longa e nenhum problema. O que falta?",
+     [
+      "Frases no presente",
+      "Mais adjetivos vagos",
+      "Uma virada que crie interesse"
+     ],
+     2,
+     "Sem problema ou virada, não há história, só lista de fatos."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "two years ago",
+     "Two years ago, I started learning English.",
+     "Dois anos atrás, comecei a aprender inglês."
+    ],
+    [
+     "covered",
+     "Clouds covered the mountains in the morning.",
+     "Nuvens cobriram as montanhas de manhã."
+    ],
+    [
+     "wet",
+     "Our shoes were wet after the rain.",
+     "Nossos sapatos estavam molhados depois da chuva."
+    ],
+    [
+     "tired but happy",
+     "We arrived tired but happy after the long walk.",
+     "Chegamos cansados, mas felizes, depois da longa caminhada."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "My mission story has six sentences. Want to hear it?",
+     "Minha história da missão tem seis frases. Quer ouvir?"
+    ],
+    [
+     "Ava",
+     "Yes! Does it have a problem in the middle?",
+     "Sim! Ela tem um problema no meio?"
+    ],
+    [
+     "Ben",
+     "It does. We were camping when a goat ate our bread.",
+     "Tem. Estávamos acampando quando uma cabra comeu nosso pão."
+    ],
+    [
+     "Ava",
+     "Perfect. A story without a problem is just a list.",
+     "Perfeito. História sem problema é só uma lista."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Revisão boa não é reler tudo: é <b>testar as decisões</b> que esta unidade ensinou. Decisão 1, ordem: você sabe abrir com <i>first</i>, avançar com <i>then/after that</i> e fechar com <i>finally</i> só quando há conclusão ou alívio? Decisão 2, câmera: ação longa de fundo vai para <b>was/were + -ing</b> com <i>while</i>; fato curto que interrompe vai para <b>past simple</b> com <i>when</i>. Decisão 3, ligação: <i>because</i> aponta para a causa, <i>so</i> aponta para a consequência, <i>but</i> marca contraste. Se você acerta essas três decisões, sua história fica clara mesmo com vocabulário simples — e é isso que o nível A2 pede: comunicar uma sequência real sem travar.</p><p>Use esta revisão para caçar seus erros típicos. Erro 1: esquecer o <i>was/were</i> (<i>I sleeping when you called</i> → <i>I was sleeping</i>). Erro 2: trocar causa e efeito com <i>because/so</i>. Erro 3: misturar presente no meio do relato passado. Erro 4: usar <i>finally</i> como se fosse <i>then</i>. Para cada erro que você encontrar nas suas frases antigas, reescreva a frase corrigida em voz alta uma vez: corrigir falando fixa mais que só olhar. E lembre do critério de sucesso da unidade: contar uma memória real, em seis frases, com cenário, virada e sentimento, de um jeito que outra pessoa consiga recontar depois de ouvir. Se a pessoa consegue recontar, sua história funcionou.</p>",
+   "examples": [
+    [
+     "While I was cooking rice, the phone rang twice.",
+     "Enquanto eu cozinhava arroz, o telefone tocou duas vezes."
+    ],
+    [
+     "First, we lost the map. Then we asked a farmer for help.",
+     "Primeiro, perdemos o mapa. Depois pedimos ajuda a um fazendeiro."
+    ],
+    [
+     "He was tired, so he slept on the bus.",
+     "Ele estava cansado, então dormiu no ônibus."
+    ],
+    [
+     "Finally, after a long day, we saw the lights of our town.",
+     "Finalmente, depois de um longo dia, vimos as luzes da nossa cidade."
+    ]
+   ],
+   "questions": [
+    [
+     "Corrija: 'I sleeping when you called.'",
+     [
+      "I was sleeping when you called.",
+      "I sleep when you called yesterday tomorrow.",
+      "I am sleeping when you called last night ago."
+     ],
+     0,
+     "Falta o was: past continuous é was/were + -ing."
+    ],
+    [
+     "Qual frase tem causa e consequência certas?",
+     [
+      "I stayed home because I was sick.",
+      "I was sick because I stayed home resting.",
+      "Because I stayed home, sick I was."
+     ],
+     0,
+     "Because introduz a causa: fiquei em casa porque estava doente."
+    ],
+    [
+     "Ação longa de fundo + interrupção curta:",
+     [
+      "While the doorbell rang, I was showering.",
+      "When I shower yesterday, the doorbell rings.",
+      "I was showering when the doorbell rang."
+     ],
+     2,
+     "Fundo longo no contínuo; fato curto com when no past simple."
+    ],
+    [
+     "Qual frase mistura o tempo verbal por engano?",
+     [
+      "We walked home and then we eat dinner.",
+      "We walked home and then we ate dinner.",
+      "We were walking home when it rained."
+     ],
+     0,
+     "Eat quebra o relato no passado; o certo é ate."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "after that",
+     "We missed the train. After that, we waited for the next one.",
+     "Perdemos o trem. Depois disso, esperamos o próximo."
+    ],
+    [
+     "was waiting",
+     "She was waiting outside when the shop opened.",
+     "Ela estava esperando lá fora quando a loja abriu."
+    ],
+    [
+     "so",
+     "The road was closed, so we took another way.",
+     "A estrada estava fechada, então pegamos outro caminho."
+    ],
+    [
+     "finally",
+     "Finally, the baby fell asleep and the house was quiet.",
+     "Finalmente, o bebê dormiu e a casa ficou quieta."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "Quiz me before the test, Maya.",
+     "Me testa antes da prova, Maya."
+    ],
+    [
+     "Maya",
+     "Okay: you were sleeping, and I called. One sentence.",
+     "Tá: você estava dormindo, e eu liguei. Uma frase."
+    ],
+    [
+     "Rafael",
+     "I was sleeping when you called.",
+     "Eu estava dormindo quando você ligou."
+    ],
+    [
+     "Maya",
+     "Perfect. Background, interruption, past tense. You are ready.",
+     "Perfeito. Fundo, interrupção, passado. Você está pronto."
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "explain": "<p><b>Going to</b> fala de um futuro que já nasceu na sua cabeça: a decisão foi tomada <b>antes</b> do momento da fala. A estrutura é uma corrente de três peças que não pode perder nenhum elo: <b>sujeito + am/is/are + going to + verbo na base</b> — <i>I'm going to save money. She is going to change jobs. They are going to move.</i> O <i>am/is/are</i> concorda com o sujeito; o <i>going to</i> é fixo; o verbo final nunca ganha <i>-s</i>, <i>-ed</i> ou <i>-ing</i>. Erros clássicos de brasileiro: esquecer o <i>am/is/are</i> (<i>I going to travel</i>) porque em português 'eu vou viajar' não tem esse verbo de apoio, e colocar <i>to</i> duas vezes ou trocar por <i>for</i> (<i>I'm going for travel</i>). Na negativa, o <i>not</i> entra depois do <i>be</i>: <i>I'm not going to wait.</i> Na pergunta, o <i>be</i> vai para a frente: <i>Are you going to wait?</i></p><p>Há um segundo uso importante: <b>previsão com evidência presente</b>. Se você vê nuvens pretas e vento forte, diz <i>It's going to rain</i> — não é plano de ninguém, é o futuro que os sinais de agora anunciam. O mesmo vale para <i>Watch out! You're going to fall!</i> quando a pessoa já está desequilibrada. Repare que <i>I'm going to go</i> está correto, embora pareça repetido: o primeiro <i>going</i> faz parte da estrutura de futuro e o <i>go</i> final é o verbo 'ir'. Contraste: certo <i>We're going to paint the kitchen this weekend</i> (decisão já tomada, tinta comprada) / estranho usar <i>going to</i> para decisão que nasce agora diante de um problema — aí entra o <i>will</i>, que você verá na aula 3 desta unidade.</p>",
+   "examples": [
+    [
+     "I'm going to learn to drive this year, starting in March.",
+     "Vou aprender a dirigir este ano, começando em março."
+    ],
+    [
+     "Look at those black clouds. It's going to rain before lunch.",
+     "Olha aquelas nuvens pretas. Vai chover antes do almoço."
+    ],
+    [
+     "She isn't going to sell her bike; she loves it too much.",
+     "Ela não vai vender a bicicleta; ela gosta demais dela."
+    ],
+    [
+     "Are they going to open a bakery near the station?",
+     "Eles vão abrir uma padaria perto da estação?"
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: They ___ going to move to a bigger house.",
+     [
+      "is",
+      "are",
+      "am"
+     ],
+     1,
+     "They pede are: they are going to move."
+    ],
+    [
+     "Qual frase está completa e correta?",
+     [
+      "I going to study medicine.",
+      "I'm going to studies medicine.",
+      "I'm going to study medicine."
+     ],
+     2,
+     "Estrutura completa: I'm + going to + verbo na base (study)."
+    ],
+    [
+     "Você vê um copo na beira da mesa, balançando. A previsão natural é…",
+     [
+      "It is going to fall!",
+      "It falls yesterday!",
+      "It going fall tomorrow."
+     ],
+     0,
+     "Evidência presente (copo balançando) pede going to."
+    ],
+    [
+     "Negativa correta de 'She is going to wait':",
+     [
+      "She is not going to wait.",
+      "She not is going to wait.",
+      "She isn't going wait to."
+     ],
+     0,
+     "O not entra depois do be: is not going to wait."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "going to save",
+     "I'm going to save a little money every month.",
+     "Vou economizar um pouco de dinheiro todo mês."
+    ],
+    [
+     "going to rain",
+     "Take an umbrella; it's going to rain this afternoon.",
+     "Leve um guarda-chuva; vai chover esta tarde."
+    ],
+    [
+     "going to change",
+     "He is going to change his phone next month.",
+     "Ele vai trocar de celular no mês que vem."
+    ],
+    [
+     "going to start",
+     "We are going to start a garden behind the house.",
+     "Vamos começar uma horta atrás da casa."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "What are your plans for this year?",
+     "Quais são seus planos para este ano?"
+    ],
+    [
+     "Tom",
+     "I'm going to learn to swim. I already bought the cap and goggles.",
+     "Vou aprender a nadar. Já comprei a touca e os óculos."
+    ],
+    [
+     "Maya",
+     "Nice! And is your sister going to join you?",
+     "Legal! E sua irmã vai entrar com você?"
+    ],
+    [
+     "Tom",
+     "No, she is going to study French instead.",
+     "Não, ela vai estudar francês em vez disso."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Quando o plano já está <b>marcado</b> — com pessoa, hora ou lugar combinados — o inglês usa o <b>present continuous</b> para falar do futuro: <b>am/is/are + verbo-ing + marcador de tempo futuro</b>. <i>I'm meeting the dentist at three tomorrow. We're leaving on Friday morning. She's having lunch with her boss today.</i> É a mesma forma de 'estou fazendo agora', e quem separa os dois sentidos é o contexto: se há <i>tomorrow, at three, on Friday</i>, é compromisso na agenda, não ação acontecendo. Pense assim: o plano está tão certo que você fala dele como se já estivesse em movimento.</p><p>Compare com <i>going to</i>: <i>I'm going to meet Ana sometime</i> é intenção vaga; <i>I'm meeting Ana at seven at the café</i> é encontro combinado com a Ana, que também sabe. Por isso verbos de agenda funcionam bem aqui: <i>meet, leave, arrive, start, have</i> (em <i>have lunch/a meeting</i>). Já planos que dependem só de você e ainda são desejo pedem <i>going to</i>: certo <i>I'm going to buy a car one day</i> / estranho <i>I'm buying a car one day</i>, porque <i>one day</i> não é compromisso marcado. Cuide das preposições de tempo que acompanham o compromisso: <b>at</b> + hora (<i>at seven</i>), <b>on</b> + dia (<i>on Saturday</i>), <b>in</b> + mês/ano (<i>in June</i>). E não esqueça o <i>am/is/are</i>: <i>I meeting Leo</i> está quebrado; o certo é <i>I'm meeting Leo</i>.</p>",
+   "examples": [
+    [
+     "I'm meeting my cousin at the airport at six tomorrow morning.",
+     "Vou encontrar meu primo no aeroporto às seis amanhã de manhã."
+    ],
+    [
+     "We're leaving for the farm on Friday after work.",
+     "Vamos sair para a fazenda na sexta depois do trabalho."
+    ],
+    [
+     "She's having dinner with her new neighbors tonight.",
+     "Ela vai jantar com os vizinhos novos hoje à noite."
+    ],
+    [
+     "The course is starting in September, so I need a notebook.",
+     "O curso começa em setembro, então preciso de um caderno."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual frase mostra compromisso marcado, com hora e pessoa?",
+     [
+      "I'm going to meet someone one day.",
+      "I meet people sometimes.",
+      "I'm meeting Dr. Lima at three tomorrow."
+     ],
+     2,
+     "Hora e pessoa combinadas pedem present continuous de agenda."
+    ],
+    [
+     "Complete: We ___ leaving on Sunday morning.",
+     [
+      "is",
+      "are",
+      "am"
+     ],
+     1,
+     "We pede are: we are leaving."
+    ],
+    [
+     "Qual preposição acompanha a hora do compromisso?",
+     [
+      "on seven",
+      "at seven",
+      "in seven"
+     ],
+     1,
+     "Hora usa at: at seven. Dia usa on; mês usa in."
+    ],
+    [
+     "Qual frase está estranha?",
+     [
+      "I'm meeting the bank manager on Monday.",
+      "I'm going to buy a house one day.",
+      "I'm buying a house one day, maybe."
+     ],
+     2,
+     "One day/maybe é intenção vaga, não compromisso marcado; use going to."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "I'm meeting",
+     "I'm meeting Sara at the library at four.",
+     "Vou encontrar a Sara na biblioteca às quatro."
+    ],
+    [
+     "we're leaving",
+     "We're leaving early to avoid the traffic.",
+     "Vamos sair cedo para evitar o trânsito."
+    ],
+    [
+     "at seven",
+     "The train arrives at seven, so be ready.",
+     "O trem chega às sete, então esteja pronto."
+    ],
+    [
+     "on Saturday",
+     "I'm working on Saturday, but Sunday is free.",
+     "Trabalho no sábado, mas o domingo está livre."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "Are you free tomorrow afternoon?",
+     "Você está livre amanhã à tarde?"
+    ],
+    [
+     "Ava",
+     "Not really. I'm meeting my study group at two.",
+     "Não muito. Vou encontrar meu grupo de estudos às duas."
+    ],
+    [
+     "Ben",
+     "And after that?",
+     "E depois disso?"
+    ],
+    [
+     "Ava",
+     "We're presenting our project at five. Wish me luck!",
+     "Vamos apresentar nosso projeto às cinco. Me deseje sorte!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p><b>Will</b> é o futuro da <b>decisão na hora</b>: você vê a situação e decide naquele segundo. Alguém está com as mãos cheias na porta: <i>I'll open it for you.</i> O telefone toca: <i>I'll get it.</i> A estrutura é enxuta: <b>will + verbo na base</b>, igual para todas as pessoas, sem <i>am/is/are</i> e sem <i>to</i>: <i>I will call, she will call, they will call</i>. Na fala, ele quase sempre encolhe para <b>'ll</b> colado no sujeito (<i>I'll, you'll, we'll</i>), e a negativa é <b>won't</b> (<i>I won't forget</i>). Erro comum: <i>I will to call you</i> ou <i>she will calls</i> — depois de <i>will</i>, o verbo volta à forma mais simples possível, sem enfeite nenhum.</p><p>O <i>will</i> também faz <b>promessas</b> e <b>ofertas</b>: <i>I'll help you move on Saturday, I promise. I'll carry that bag.</i> E aparece em previsões de opinião, sem evidência na frente dos olhos: <i>I think Brazil will win. It will be a great party.</i> O contraste central da unidade é o <b>momento da decisão</b>: decidiu antes, com plano → <i>going to</i> (<i>I'm going to help Ana move; we planned it last week</i>); decidiu agora, reagindo → <i>will</i> (<i>Oh, Ana is moving? I'll help her!</i>). Na pergunta de oferta educada, usa-se <i>Shall I...?</i> em inglês britânico (<i>Shall I open the window?</i>), mas <i>I'll open it, okay?</i> resolve em qualquer lugar. E atenção: <i>won't</i> pode soar como recusa forte (<i>He won't listen</i> = ele se recusa a ouvir), não só futuro negativo.</p>",
+   "examples": [
+    [
+     "Don't worry about the boxes. I'll carry the heavy one.",
+     "Não se preocupe com as caixas. Eu carrego a pesada."
+    ],
+    [
+     "I promise I won't tell anyone your secret.",
+     "Prometo que não conto seu segredo para ninguém."
+    ],
+    [
+     "The phone is ringing. I'll answer it; you keep cooking.",
+     "O telefone está tocando. Eu atendo; continue cozinhando."
+    ],
+    [
+     "I think the new park will be beautiful in summer.",
+     "Acho que o parque novo vai ficar lindo no verão."
+    ]
+   ],
+   "questions": [
+    [
+     "Um amigo chega com as mãos cheias. A oferta natural na hora é…",
+     [
+      "I am going to open the door last week.",
+      "I'll open the door for you.",
+      "I opens the door tomorrow yesterday."
+     ],
+     1,
+     "Decisão/oferta na hora pede will: I'll open it."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "She will calls you tonight.",
+      "She will call you tonight.",
+      "She will to call you tonight."
+     ],
+     1,
+     "Depois de will, verbo na base: call, sem -s e sem to."
+    ],
+    [
+     "Você planejou a viagem há um mês, com passagens compradas. Melhor dizer:",
+     [
+      "I'll travel, I decided this second.",
+      "I travel yesterday next month.",
+      "I'm going to travel next month; the tickets are ready."
+     ],
+     2,
+     "Plano decidido antes pede going to."
+    ],
+    [
+     "'I won't forget your birthday' significa…",
+     [
+      "Prometo não esquecer seu aniversário.",
+      "Esqueci seu aniversário ontem.",
+      "Talvez eu esqueça, tanto faz."
+     ],
+     0,
+     "Won't em promessa: não vou esquecer."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "I'll help you",
+     "Sit down, I'll help you with the report.",
+     "Sente-se, eu te ajudo com o relatório."
+    ],
+    [
+     "I will call you",
+     "I will call you when I arrive at the hotel.",
+     "Vou te ligar quando chegar ao hotel."
+    ],
+    [
+     "won't",
+     "He won't be late; he left home early.",
+     "Ele não vai se atrasar; saiu de casa cedo."
+    ],
+    [
+     "don't worry",
+     "Don't worry, the bus will come soon.",
+     "Não se preocupe, o ônibus já vem."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "Oh no, I forgot my wallet at home!",
+     "Ah, não, esqueci minha carteira em casa!"
+    ],
+    [
+     "Leo",
+     "Don't worry. I'll pay for lunch today.",
+     "Não se preocupe. Eu pago o almoço hoje."
+    ],
+    [
+     "Sara",
+     "Thank you! I'll pay next time, I promise.",
+     "Obrigada! Eu pago da próxima vez, prometo."
+    ],
+    [
+     "Leo",
+     "Deal. Now, will you choose the restaurant?",
+     "Combinado. Agora, você escolhe o restaurante?"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Expressões de tempo futuro parecem simples, mas cada uma tem sua lógica. <b>Tonight</b> é 'hoje à noite' — uma palavra só, sem <i>this night</i> (que soa errado nesse sentido). <b>Tomorrow</b> é amanhã; <b>tomorrow morning/afternoon/evening</b> detalham o período, mas atenção: 'amanhã à noite' é <b>tomorrow night</b> ou <b>tomorrow evening</b>, nunca <i>tomorrow tonight</i>. <b>Next</b> aponta para o próximo período inteiro: <i>next week</i> (semana que vem), <i>next month, next year, next Saturday</i>. Não confunda com <i>last</i>, que aponta para trás: <i>last week</i> é semana passada. Trocar <i>next</i> por <i>last</i> inverte a direção do tempo e marca o compromisso no dia errado.</p><p>Outras peças úteis: <b>this weekend</b> (neste fim de semana, o que está chegando), <b>in two days</b> (daqui a dois dias — o <i>in</i> aqui mede distância no futuro, não lugar), <b>soon</b> (em breve), <b>later</b> (mais tarde). Na frase, a expressão de tempo costuma ir no <b>fim</b> (<i>I'm meeting Ana tomorrow</i>) ou no <b>começo</b> com vírgula para dar destaque (<i>Tomorrow, I'm meeting Ana</i>); o que ela não faz é quebrar o meio da estrutura (<i>I'm tomorrow meeting Ana</i> está errado). Com dias e períodos combinados, a preposição segue o dia: <i>on Saturday morning, on Friday night</i> — mesmo tendo <i>morning/night</i>, quem manda é o dia da semana. Contraste: certo <i>See you tonight</i> / errado <i>See you this night</i>; certo <i>in three days</i> / errado <i>after three days</i> para dizer 'daqui a três dias' a partir de agora.</p>",
+   "examples": [
+    [
+     "We're having a small party tonight, just family and two friends.",
+     "Vamos fazer uma festinha hoje à noite, só família e dois amigos."
+    ],
+    [
+     "Next month, my brother is moving to a new apartment.",
+     "No mês que vem, meu irmão vai se mudar para um apartamento novo."
+    ],
+    [
+     "The package will arrive in three days, on Thursday.",
+     "O pacote vai chegar daqui a três dias, na quinta-feira."
+    ],
+    [
+     "See you on Saturday morning at the market entrance.",
+     "Te vejo no sábado de manhã na entrada da feira."
+    ]
+   ],
+   "questions": [
+    [
+     "'Hoje à noite' em inglês é…",
+     [
+      "this night",
+      "tonight",
+      "tomorrow night"
+     ],
+     1,
+     "Tonight é a palavra certa para hoje à noite."
+    ],
+    [
+     "Qual frase marca o compromisso no futuro?",
+     [
+      "I met Ana last week.",
+      "I meet Ana every last week.",
+      "I'm meeting Ana next week."
+     ],
+     2,
+     "Next week aponta para a semana que vem."
+    ],
+    [
+     "'Daqui a dois dias' se diz…",
+     [
+      "in two days",
+      "on two days",
+      "at two days"
+     ],
+     0,
+     "In + período mede distância futura: in two days."
+    ],
+    [
+     "Onde a expressão de tempo está bem colocada?",
+     [
+      "I'm tomorrow meeting Ana.",
+      "I'm meeting Ana tomorrow.",
+      "Meeting tomorrow I'm Ana."
+     ],
+     1,
+     "A expressão vai no fim (ou no começo com vírgula), sem quebrar a estrutura."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "tonight",
+     "Are you going to watch the game tonight?",
+     "Você vai assistir ao jogo hoje à noite?"
+    ],
+    [
+     "next week",
+     "Next week, we are starting a new course.",
+     "Na semana que vem, vamos começar um curso novo."
+    ],
+    [
+     "tomorrow morning",
+     "Tomorrow morning, I'm meeting the doctor at nine.",
+     "Amanhã de manhã, vou encontrar o médico às nove."
+    ],
+    [
+     "soon",
+     "Write to me soon; I miss your letters.",
+     "Escreva para mim em breve; sinto falta das suas cartas."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Mia",
+     "When is your sister arriving?",
+     "Quando sua irmã chega?"
+    ],
+    [
+     "Tom",
+     "Tomorrow night, around nine.",
+     "Amanhã à noite, por volta das nove."
+    ],
+    [
+     "Mia",
+     "And the family lunch?",
+     "E o almoço de família?"
+    ],
+    [
+     "Tom",
+     "Next Sunday, at my parents' house. You're invited!",
+     "No domingo que vem, na casa dos meus pais. Você está convidada!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Ouvir planos de fim de semana é um exercício de <b>capturar três informações</b>: quem, o quê e quando. Antes de ouvir, prepare uma tabelinha mental com essas três colunas. Na primeira audição, marque só as atividades (<i>visit, cook, play, rest</i>). Na segunda, prenda cada atividade ao seu tempo (<i>on Saturday morning, tonight, on Sunday</i>) — é aí que a maioria erra, porque troca o dia das atividades. Na terceira, ouça as <b>mudanças e negações</b>: planos em conversa real mudam no meio (<i>I'm going to the beach... actually, no, it's going to rain, so we're staying home</i>). Quem ouve só a primeira metade anota o plano cancelado.</p><p>Preste atenção nos sons que carregam o futuro. O <b>'ll</b> de <i>I'll call you</i> é quase invisível na fala rápida — um som curto colado no <i>I</i>; se você espera ouvir <i>will</i> inteiro, perde a promessa. O <b>going to</b> muitas vezes soa reduzido, quase 'gonna' na fala informal; reconheça a forma, mas na sua escrita e fala cuidadosa use <i>going to</i> completo. E o <b>-ing</b> dos compromissos (<i>I'm meeting, we're leaving</i>) vem acompanhado de tempo futuro logo depois — ouça a frase inteira antes de decidir se é 'agora' ou 'agenda'. Contraste de estratégia: errado anotar cada palavra e perder o fio / certo anotar palavras-chave curtas (<i>Sat — beach? no, rain — home, film</i>) e montar o sentido depois.</p>",
+   "examples": [
+    [
+     "On Saturday morning, Rafael is playing football with his work friends.",
+     "No sábado de manhã, Rafael vai jogar futebol com os amigos do trabalho."
+    ],
+    [
+     "Actually, the game is canceled, so he's going to fix his bike instead.",
+     "Na verdade, o jogo foi cancelado, então ele vai consertar a bicicleta em vez disso."
+    ],
+    [
+     "Tonight, Maya is cooking pasta for her parents.",
+     "Hoje à noite, Maya vai cozinhar macarrão para os pais dela."
+    ],
+    [
+     "On Sunday, they will rest at home and call their grandmother.",
+     "No domingo, eles vão descansar em casa e ligar para a avó."
+    ]
+   ],
+   "questions": [
+    [
+     "Ao ouvir planos, as três informações essenciais são…",
+     [
+      "passado, presente e opinião",
+      "preço, cor e tamanho",
+      "quem, o quê e quando"
+     ],
+     2,
+     "Quem faz, o que faz e quando: é o esqueleto de qualquer plano."
+    ],
+    [
+     "Por que ouvir a conversa até o fim é importante?",
+     [
+      "Porque planos podem mudar no meio da conversa",
+      "Porque o fim é sempre mais alto",
+      "Porque a primeira parte nunca importa"
+     ],
+     0,
+     "Mudanças e cancelamentos costumam vir na segunda metade."
+    ],
+    [
+     "O 'll em 'I'll call you' na fala rápida…",
+     [
+      "é bem longo e claro",
+      "é um som curto colado no sujeito",
+      "não existe"
+     ],
+     1,
+     "O 'll encolhe; é preciso treinar o ouvido para ele."
+    ],
+    [
+     "Qual anotação de listening é mais útil?",
+     [
+      "frases inteiras copiadas palavra por palavra",
+      "desenhos sem palavras",
+      "palavras-chave: Sat, rain, home, film"
+     ],
+     2,
+     "Palavras-chave guardam o sentido sem fazer você perder o fio."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "actually",
+     "Actually, I'm free on Sunday, not Saturday.",
+     "Na verdade, estou livre no domingo, não no sábado."
+    ],
+    [
+     "instead",
+     "The park is closed, so let's go to the museum instead.",
+     "O parque está fechado, então vamos ao museu em vez disso."
+    ],
+    [
+     "canceled",
+     "The class was canceled because of the rain.",
+     "A aula foi cancelada por causa da chuva."
+    ],
+    [
+     "this weekend",
+     "What are you doing this weekend?",
+     "O que você vai fazer neste fim de semana?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ava",
+     "What are you doing this weekend, Ben?",
+     "O que você vai fazer neste fim de semana, Ben?"
+    ],
+    [
+     "Ben",
+     "On Saturday, I'm visiting my grandparents. Actually, wait — that's on Sunday.",
+     "No sábado, vou visitar meus avós. Na verdade, espera — isso é no domingo."
+    ],
+    [
+     "Ava",
+     "And on Saturday?",
+     "E no sábado?"
+    ],
+    [
+     "Ben",
+     "I'm going to help my neighbor paint his fence.",
+     "Vou ajudar meu vizinho a pintar a cerca dele."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Mensagens sobre planos são curtas, mas carregam decisões importantes escondidas em poucas palavras. Ao ler, procure primeiro o <b>verbo de futuro</b> e classifique: <i>going to</i> = intenção decidida (<i>I'm going to bring dessert</i>); present continuous + tempo = compromisso (<i>We're meeting at the station at eight</i>); <i>will/'ll</i> = promessa ou decisão na hora (<i>I'll bring the drinks, don't worry</i>). Depois, circule as <b>expressões de tempo e lugar</b> — são elas que você precisa guardar. Por fim, leia as mensagens na ordem e observe <b>mudanças</b>: um <i>actually</i>, um <i>but</i> ou um <i>sorry, I can't</i> pode trocar hora, lugar ou até cancelar o plano.</p><p>Mensagens reais usam atalhos que você precisa reconhecer sem copiar na escrita formal: <i>u</i> = you, <i>tmrw</i> = tomorrow, <i>pls</i> = please, <i>see u there</i> = te vejo lá. Entender atalho é leitura; escrever atalho para o chefe é risco. Outro ponto: respostas curtas têm significado preciso. <i>Sounds good!</i> aceita a ideia; <i>I'll be there</i> confirma presença; <i>Maybe</i> sozinho não confirma nada; <i>Sorry, I can't make it</i> recusa com educação — repare que <i>make it</i> aqui significa 'conseguir ir', não 'fazer isso'. Contraste de interpretação: se a mensagem diz <i>I'm going to try to come</i>, a pessoa <b>não confirmou</b>; contar com ela como presença certa é ler além do texto. Em leitura de planos, a pergunta de ouro é: 'isso está confirmado, é intenção ou é só possibilidade?'</p>",
+   "examples": [
+    [
+     "Hi! We're meeting at the station at eight. Don't be late!",
+     "Oi! Vamos nos encontrar na estação às oito. Não se atrase!"
+    ],
+    [
+     "I'm going to bring a chocolate cake for dessert.",
+     "Vou levar um bolo de chocolate para a sobremesa."
+    ],
+    [
+     "Sorry, I can't make it on Friday, but I'm free on Saturday.",
+     "Desculpe, não consigo ir na sexta, mas estou livre no sábado."
+    ],
+    [
+     "Sounds good! I'll be there with my camera.",
+     "Parece ótimo! Estarei lá com minha câmera."
+    ]
+   ],
+   "questions": [
+    [
+     "Na mensagem 'We're meeting at the station at eight', o plano é…",
+     [
+      "uma intenção vaga",
+      "um compromisso marcado com lugar e hora",
+      "um fato passado"
+     ],
+     1,
+     "Present continuous + lugar + hora = compromisso na agenda."
+    ],
+    [
+     "'Sorry, I can't make it' significa…",
+     [
+      "Desculpe, não consigo fazer o bolo.",
+      "Desculpe, não consigo ir.",
+      "Desculpe, cheguei."
+     ],
+     1,
+     "Can't make it = não conseguir comparecer."
+    ],
+    [
+     "A mensagem diz 'I'm going to try to come'. A leitura certa é…",
+     [
+      "presença confirmada",
+      "recusa definitiva",
+      "intenção de tentar, sem confirmação"
+     ],
+     2,
+     "Try to come não confirma presença."
+    ],
+    [
+     "Qual resposta confirma presença de verdade?",
+     [
+      "Maybe.",
+      "I'll be there.",
+      "Hmm."
+     ],
+     1,
+     "I'll be there confirma; maybe deixa em aberto."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "sounds good",
+     "A picnic on Sunday? Sounds good to me!",
+     "Um piquenique no domingo? Parece ótimo para mim!"
+    ],
+    [
+     "I'll be there",
+     "The party starts at seven? I'll be there.",
+     "A festa começa às sete? Estarei lá."
+    ],
+    [
+     "can't make it",
+     "I can't make it tonight; I have to work late.",
+     "Não consigo ir hoje à noite; tenho que trabalhar até tarde."
+    ],
+    [
+     "see you there",
+     "The café on the corner, right? See you there!",
+     "O café da esquina, certo? Te vejo lá!"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Did Sara answer your message about Saturday?",
+     "A Sara respondeu sua mensagem sobre sábado?"
+    ],
+    [
+     "Mia",
+     "She did. She can't make it in the morning, but she's free after lunch.",
+     "Respondeu. Ela não consegue de manhã, mas está livre depois do almoço."
+    ],
+    [
+     "Leo",
+     "So we're meeting after lunch, then.",
+     "Então vamos nos encontrar depois do almoço."
+    ],
+    [
+     "Mia",
+     "Exactly. I'll send her the new time now.",
+     "Exatamente. Vou mandar o novo horário para ela agora."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Falar dos seus planos com naturalidade é dominar um ciclo de quatro movimentos: <b>perguntar</b> (<i>What are you doing this weekend? / Any plans for tonight?</i>), <b>responder com a forma certa</b> (<i>I'm visiting my parents</i> para compromisso; <i>I'm going to rest</i> para intenção), <b>reagir</b> (<i>Sounds fun! / Lucky you! / Oh, really?</i>) e <b>continuar</b> com uma pergunta de detalhe (<i>Where? Who is going with you? What time?</i>). Quem só responde 'nothing' ou 'I don't know' mata a conversa; mesmo sem plano, dá para responder com intenção: <i>I'm going to stay home and watch a film. And you?</i> — e devolver a pergunta mantém o pingue-pongue.</p><p>Prepare também o vocabulário da <b>incerteza educada</b>, porque nem todo plano está fechado: <i>Maybe I'll go to the beach. I'm not sure yet. It depends on the weather.</i> Repare que <i>maybe</i> combina bem com <i>will</i>, porque a decisão ainda não foi tomada. E quando o plano envolve convidar, use a escada da educação: <i>Would you like to come with us?</i> é mais gentil que <i>Come with us</i>, que pode soar como ordem. Contraste: certo <i>I'm meeting Ana at seven, but maybe I'll call you after</i> — compromisso firme + possibilidade / errado misturar tudo em <i>I meet Ana maybe yesterday at seven will</i>. Na pronúncia, o <i>going to</i> falado com clareza vale mais que tentar imitar o 'gonna' dos filmes: clareza primeiro, velocidade depois.</p>",
+   "examples": [
+    [
+     "Any plans for tonight? I'm going to try that new pizza place.",
+     "Algum plano para hoje à noite? Vou experimentar aquela pizzaria nova."
+    ],
+    [
+     "I'm not sure yet. It depends on the weather.",
+     "Ainda não tenho certeza. Depende do tempo."
+    ],
+    [
+     "Maybe I'll visit the museum, or maybe I'll just rest at home.",
+     "Talvez eu visite o museu, ou talvez só descanse em casa."
+    ],
+    [
+     "Would you like to come with us to the river on Sunday?",
+     "Você gostaria de vir com a gente ao rio no domingo?"
+    ]
+   ],
+   "questions": [
+    [
+     "Qual pergunta abre bem uma conversa sobre planos?",
+     [
+      "What are you doing this weekend?",
+      "What did you do next weekend?",
+      "You weekend what?"
+     ],
+     0,
+     "What are you doing...? pergunta planos próximos com naturalidade."
+    ],
+    [
+     "Seu plano ainda não está decidido. A frase certa é…",
+     [
+      "I'm meeting Ana at seven for sure maybe yesterday.",
+      "I go beach tomorrow last week.",
+      "Maybe I'll go to the beach; I'm not sure yet."
+     ],
+     2,
+     "Maybe + will mostra decisão ainda aberta."
+    ],
+    [
+     "Qual convite soa mais educado?",
+     [
+      "Come with us now.",
+      "Would you like to come with us?",
+      "You come with us, okay?"
+     ],
+     1,
+     "Would you like to...? convida sem soar como ordem."
+    ],
+    [
+     "Você não tem plano nenhum. A melhor resposta para manter a conversa é…",
+     [
+      "Nothing. Bye.",
+      "I'm going to stay home and watch a film. And you?",
+      "I don't know English."
+     ],
+     1,
+     "Intenção simples + devolver a pergunta mantém o diálogo vivo."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "any plans",
+     "Any plans for the holiday next month?",
+     "Algum plano para o feriado do mês que vem?"
+    ],
+    [
+     "not sure yet",
+     "I'm not sure yet; I'll decide on Friday.",
+     "Ainda não tenho certeza; decido na sexta."
+    ],
+    [
+     "depends on",
+     "It depends on my work schedule.",
+     "Depende do meu horário de trabalho."
+    ],
+    [
+     "sounds fun",
+     "A trip to the waterfall? That sounds fun!",
+     "Uma viagem à cachoeira? Parece divertido!"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "Any plans for Sunday, Sara?",
+     "Algum plano para domingo, Sara?"
+    ],
+    [
+     "Sara",
+     "I'm going to visit a waterfall with my cousins. Would you like to come?",
+     "Vou visitar uma cachoeira com meus primos. Você gostaria de vir?"
+    ],
+    [
+     "Tom",
+     "That sounds fun! What time are you leaving?",
+     "Parece divertido! Que horas vocês vão sair?"
+    ],
+    [
+     "Sara",
+     "At eight. I'll send you the address tonight.",
+     "Às oito. Te mando o endereço hoje à noite."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Um convite escrito bem feito responde a quatro perguntas sem o leitor precisar perguntar de volta: <b>o quê, quando, onde e como confirmar</b>. Monte assim: abertura calorosa (<i>Hi Ana!</i>), convite claro (<i>I'm having a small dinner at my house</i> — repare no present continuous para o evento marcado), detalhes (<i>on Saturday at seven, at my place</i>), um toque pessoal (<i>I'm going to cook that pasta you love</i>) e fechamento com pedido de confirmação (<i>Please let me know if you can come</i>). <i>Let me know</i> é a fórmula fixa para 'me avise'; não tente traduzir palavra por palavra.</p><p>A resposta também tem estrutura. Aceitando: agradeça, confirme e mostre entusiasmo (<i>Thanks for inviting me! I'd love to come. See you on Saturday!</i>). <i>I'd love to</i> é o aceite caloroso padrão. Recusando: agradeça, peça desculpas com motivo curto e, se possível, ofereça alternativa (<i>Thanks for the invitation. Sorry, I can't make it on Saturday because I work late. How about Sunday?</i>). Recusar sem agradecer soa frio; recusar com uma história longa soa como desculpa inventada. Contraste: certo <i>Sorry, I can't come, but let's have coffee next week</i> — recusa + ponte para o futuro / errado simplesmente não responder, que em qualquer cultura é a pior resposta. E confira os detalhes antes de enviar: dia, hora e endereço errados transformam um convite bonito em confusão.</p>",
+   "examples": [
+    [
+     "Hi Ana! I'm having a small dinner at my house on Saturday at seven.",
+     "Oi, Ana! Vou fazer um jantarzinho na minha casa no sábado às sete."
+    ],
+    [
+     "I'm going to cook that pasta you love. Please let me know if you can come.",
+     "Vou cozinhar aquele macarrão que você adora. Por favor, me avise se você pode vir."
+    ],
+    [
+     "Thanks for inviting me! I'd love to come. See you on Saturday!",
+     "Obrigada por me convidar! Adoraria ir. Te vejo no sábado!"
+    ],
+    [
+     "Sorry, I can't make it on Saturday, but how about coffee on Sunday?",
+     "Desculpe, não consigo no sábado, mas que tal um café no domingo?"
+    ]
+   ],
+   "questions": [
+    [
+     "Um bom convite escrito precisa responder…",
+     [
+      "a história da sua vida",
+      "só o nome da pessoa",
+      "o quê, quando, onde e como confirmar"
+     ],
+     2,
+     "Detalhes completos evitam perguntas de volta e confusão."
+    ],
+    [
+     "'Please let me know if you can come' significa…",
+     [
+      "Por favor, me avise se você pode vir.",
+      "Por favor, venha sem avisar.",
+      "Por favor, saiba que eu vou."
+     ],
+     0,
+     "Let me know é a fórmula fixa para 'me avise'."
+    ],
+    [
+     "Qual recusa é educada e mantém a ponte?",
+     [
+      "No.",
+      "Thanks for the invitation. Sorry, I work late on Saturday. How about Sunday?",
+      "I can't. Bye forever."
+     ],
+     1,
+     "Agradecer, motivo curto e alternativa: recusa completa e gentil."
+    ],
+    [
+     "'I'd love to come' é…",
+     [
+      "uma recusa fria",
+      "uma pergunta sobre o endereço",
+      "um aceite caloroso"
+     ],
+     2,
+     "I'd love to é o aceite entusiasmado padrão."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "let me know",
+     "Let me know if you need a ride to the party.",
+     "Me avise se você precisar de carona para a festa."
+    ],
+    [
+     "I'd love to",
+     "I'd love to join the trip in July.",
+     "Adoraria participar da viagem em julho."
+    ],
+    [
+     "thanks for inviting me",
+     "Thanks for inviting me to your wedding.",
+     "Obrigado por me convidar para o seu casamento."
+    ],
+    [
+     "how about",
+     "How about meeting at the park at ten?",
+     "Que tal nos encontrarmos no parque às dez?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "I got an invitation to Ben's barbecue on Sunday.",
+     "Recebi um convite para o churrasco do Ben no domingo."
+    ],
+    [
+     "Rafael",
+     "Are you going to accept?",
+     "Você vai aceitar?"
+    ],
+    [
+     "Maya",
+     "Yes, I already answered: I'd love to come.",
+     "Sim, já respondi: adoraria ir."
+    ],
+    [
+     "Rafael",
+     "Great. I'll bring the salad, then.",
+     "Ótimo. Então eu levo a salada."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Organizar um passeio em inglês junta tudo o que a unidade ensinou numa sequência real de decisões. Passo 1, <b>propor a ideia</b> com intenção: <i>I'm going to organize a picnic this Sunday. Would you like to come?</i> Passo 2, <b>fechar o compromisso</b> com hora e lugar no present continuous: <i>We're meeting at the park gate at ten.</i> Passo 3, <b>dividir tarefas</b> com promessas e ofertas em <i>will</i>: <i>I'll bring the sandwiches. Mia will bring juice.</i> Passo 4, <b>confirmar e prever</b>: <i>It's going to be sunny, so bring a hat. See you there!</i> Cada forma de futuro tem um trabalho: intenção, agenda, promessa e previsão com evidência.</p><p>O erro que mais confunde quem organiza é misturar os trabalhos: anunciar hora e lugar como intenção vaga (<i>Maybe we're going to meet sometime</i>) faz ninguém aparecer; prometer tarefa com forma de agenda também soa estranho. Outro cuidado: confirme com cada pessoa usando <i>let me know</i> e tenha um <b>plano B</b> para o tempo (<i>If it rains, we're going to meet at my house instead</i>). Repare no <i>if</i> + presente para a condição e <i>going to</i> para o plano alternativo já pensado. Contraste: fraco <i>Picnic Sunday maybe come</i> / forte a sequência completa acima — a diferença não é vocabulário difícil, é cada decisão na forma certa, com hora, lugar, tarefas e confirmação.</p>",
+   "examples": [
+    [
+     "I'm going to organize a picnic this Sunday. Would you like to come?",
+     "Vou organizar um piquenique neste domingo. Você gostaria de vir?"
+    ],
+    [
+     "We're meeting at the park gate at ten in the morning.",
+     "Vamos nos encontrar no portão do parque às dez da manhã."
+    ],
+    [
+     "I'll bring sandwiches, and Leo will bring juice and cups.",
+     "Eu levo os sanduíches, e o Leo leva suco e copos."
+    ],
+    [
+     "If it rains, we're going to meet at my house instead.",
+     "Se chover, vamos nos encontrar na minha casa em vez disso."
+    ]
+   ],
+   "questions": [
+    [
+     "Para anunciar hora e lugar já combinados do passeio, use…",
+     [
+      "present continuous: We're meeting at ten at the gate.",
+      "maybe sometime: We meet maybe.",
+      "past simple: We met tomorrow."
+     ],
+     0,
+     "Compromisso fechado pede present continuous com hora e lugar."
+    ],
+    [
+     "Dividir tarefas com promessa fica natural com…",
+     [
+      "I'll bring the sandwiches.",
+      "I bring sandwiches yesterday.",
+      "I'm bring sandwiches tomorrow last week."
+     ],
+     0,
+     "Will faz a promessa/oferta de tarefa: I'll bring."
+    ],
+    [
+     "Um plano B bem formado é…",
+     [
+      "Rain maybe picnic no.",
+      "If rains yesterday, meet house.",
+      "If it rains, we're going to meet at my house instead."
+     ],
+     2,
+     "If + presente para a condição; going to para o plano alternativo."
+    ],
+    [
+     "Por que pedir 'let me know' ao organizar?",
+     [
+      "Para confirmar quem realmente vai",
+      "Para enfeitar a mensagem",
+      "Para cancelar o passeio"
+     ],
+     0,
+     "Confirmação evita organizar para pessoas que não vêm."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "organize",
+     "She is going to organize a surprise party for her father.",
+     "Ela vai organizar uma festa surpresa para o pai dela."
+    ],
+    [
+     "picnic",
+     "We had a picnic under the big tree by the lake.",
+     "Fizemos um piquenique embaixo da árvore grande perto do lago."
+    ],
+    [
+     "bring",
+     "Please bring a jacket; the evening will be cold.",
+     "Por favor, traga um casaco; a noite vai estar fria."
+    ],
+    [
+     "see you there",
+     "The park gate at ten. See you there!",
+     "O portão do parque às dez. Te vejo lá!"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ava",
+     "I'm going to organize a picnic on Sunday. Are you in?",
+     "Vou organizar um piquenique no domingo. Você topa?"
+    ],
+    [
+     "Ben",
+     "I'm in! What time are we meeting?",
+     "Topo! Que horas vamos nos encontrar?"
+    ],
+    [
+     "Ava",
+     "At ten, at the park gate. I'll bring sandwiches.",
+     "Às dez, no portão do parque. Eu levo os sanduíches."
+    ],
+    [
+     "Ben",
+     "Perfect. I'll bring juice and a ball for the kids.",
+     "Perfeito. Eu levo suco e uma bola para as crianças."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>A revisão desta unidade se resume a uma pergunta: <b>quando a decisão foi tomada?</b> Se ela já existia antes da conversa, é intenção ou plano: <i>going to</i> (<i>I'm going to study tonight — já decidi</i>). Se o plano está marcado com pessoa, hora e lugar, é agenda: present continuous (<i>I'm meeting Ana at seven</i>). Se a decisão nasce agora, reagindo à situação, ou é promessa/oferta: <i>will</i> (<i>I'll help you!</i>). E se você prevê a partir de sinais visíveis, volte ao <i>going to</i> (<i>Look at the sky — it's going to rain</i>). Quem escolhe a forma pelo momento da decisão soa natural; quem traduz 'vou' sempre do mesmo jeito soa como robô, porque em português uma forma só cobre tudo isso.</p><p>Cace os erros típicos antes da avaliação. Erro 1: perder o <i>am/is/are</i> (<i>I going to travel</i> → <i>I'm going to travel</i>; <i>I meeting Ana</i> → <i>I'm meeting Ana</i>). Erro 2: enfeitar o verbo depois de <i>will/going to</i> (<i>will calls, going to studies</i> → verbo na base, sempre). Erro 3: trocar <i>next</i> por <i>last</i> e marcar o compromisso na semana errada. Erro 4: usar <i>this night</i> no lugar de <i>tonight</i>. Para fixar, pegue três planos reais da sua semana e diga cada um em voz alta escolhendo a forma pelo momento da decisão. Se você consegue explicar por que escolheu cada forma, você dominou a unidade — não decorou, entendeu.</p>",
+   "examples": [
+    [
+     "I'm going to read more this year; I already bought three books.",
+     "Vou ler mais este ano; já comprei três livros."
+    ],
+    [
+     "We're meeting the new teacher tomorrow at nine.",
+     "Vamos encontrar a professora nova amanhã às nove."
+    ],
+    [
+     "Your bag looks heavy. I'll carry it to the car.",
+     "Sua bolsa parece pesada. Eu carrego até o carro."
+    ],
+    [
+     "Careful! That glass is going to fall from the table.",
+     "Cuidado! Aquele copo vai cair da mesa."
+    ]
+   ],
+   "questions": [
+    [
+     "Decisão tomada antes, com preparo feito. A forma natural é…",
+     [
+      "I'm going to paint the room; I bought the paint.",
+      "I'll paint the room, I decided this second.",
+      "I paint room yesterday tomorrow."
+     ],
+     0,
+     "Plano prévio com preparo pede going to."
+    ],
+    [
+     "Corrija: 'She will calls you tonight.'",
+     [
+      "She calls will you tonight.",
+      "She will to call you tonight.",
+      "She will call you tonight."
+     ],
+     2,
+     "Depois de will, verbo na base: call."
+    ],
+    [
+     "Compromisso marcado com hora e pessoa:",
+     [
+      "I'm meeting the doctor at nine tomorrow.",
+      "I'm going to meet a doctor one day maybe.",
+      "I meet doctors sometimes."
+     ],
+     0,
+     "Agenda fechada pede present continuous."
+    ],
+    [
+     "Qual frase usa a expressão de tempo certa?",
+     [
+      "See you this night at eight.",
+      "See you tonight at eight.",
+      "See you next yesterday at eight."
+     ],
+     1,
+     "Tonight é hoje à noite; this night está errado nesse sentido."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "next week",
+     "Next week, I'm meeting my old school friends.",
+     "Na semana que vem, vou encontrar meus amigos antigos da escola."
+    ],
+    [
+     "tonight",
+     "Tonight, we're going to watch a film at home.",
+     "Hoje à noite, vamos assistir a um filme em casa."
+    ],
+    [
+     "I'll call you",
+     "I'll call you after the meeting, I promise.",
+     "Te ligo depois da reunião, prometo."
+    ],
+    [
+     "going to travel",
+     "They are going to travel by train in December.",
+     "Eles vão viajar de trem em dezembro."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Final test, Mia: your plans for tomorrow?",
+     "Teste final, Mia: seus planos para amanhã?"
+    ],
+    [
+     "Mia",
+     "I'm meeting my teacher at nine, and I'm going to study all afternoon.",
+     "Vou encontrar minha professora às nove e vou estudar a tarde toda."
+    ],
+    [
+     "Leo",
+     "And if you need help?",
+     "E se você precisar de ajuda?"
+    ],
+    [
+     "Mia",
+     "Then I'll call you. See? Agenda, intenção e promessa.",
+     "Então eu te ligo. Viu? Agenda, intenção e promessa."
+    ]
+   ]
+  }
+ ]
+];
+
+const A2_DEEP_45=[
+ [
+  {
+   "explain": "<p>Comparar duas coisas em inglês é montar uma balança: <b>coisa A + is + adjetivo-er + than + coisa B</b>. Com adjetivos curtos (geralmente uma sílaba), o comparativo se forma colando <b>-er</b> no adjetivo: <i>small → smaller, fast → faster, old → older, cheap → cheaper</i>. Repare nas três adaptações de grafia, peça por peça: se o adjetivo termina em <b>-e</b>, só entra o <b>-r</b> (<i>large → larger, nice → nicer</i>); se termina em <b>consoante + vogal + consoante</b> com sílaba forte, a última consoante dobra (<i>big → bigger, hot → hotter, thin → thinner</i>); se termina em <b>consoante + y</b>, o y vira <b>i</b> (<i>happy → happier, easy → easier, busy → busier</i>). E a palavrinha que liga os dois lados da balança é sempre <b>than</b> (do que) — nunca <i>then</i>, que significa 'depois/então' e é o erro clássico de quem escreve pelo som.</p><p>O contraste que mais reprova brasileiro: em português dizemos 'mais grande', então o cérebro quer <i>more big</i> ou junta os dois sistemas em <i>more bigger</i>. Em inglês é <b>um sistema só</b>: ✓ <i>This bag is bigger than that one.</i> ✗ <i>This bag is more bigger than that one.</i> Para reforçar ou suavizar a diferença, use <b>much / a lot</b> (muito) ou <b>a bit / a little</b> (um pouco) antes do comparativo: <i>much faster, a bit cheaper</i> — mas nunca <i>very bigger</i>, porque <i>very</i> só reforça adjetivo normal (<i>very big</i>), não comparativo. Dois irregulares que você vai usar toda semana fogem da regra e precisam ser decorados como bloco: <b>good → better</b> e <b>bad → worse</b>. Monte a frase-modelo e troque só as peças: <i>My city is smaller than São Paulo, but it is a bit cheaper.</i></p>",
+   "examples": [
+    [
+     "This phone is faster than my old one.",
+     "Este celular é mais rápido que o meu antigo."
+    ],
+    [
+     "Today is hotter than yesterday.",
+     "Hoje está mais quente que ontem."
+    ],
+    [
+     "English is easier than I thought.",
+     "Inglês é mais fácil do que eu pensava."
+    ],
+    [
+     "Your bag is much bigger than mine.",
+     "Sua bolsa é muito maior que a minha."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: Curitiba is ___ than São Paulo. (small)",
+     [
+      "smaller",
+      "more small",
+      "smallest"
+     ],
+     0,
+     "Adjetivo curto usa -er: small → smaller. More small e smallest (superlativo) não cabem numa comparação entre duas cidades."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "This car is more faster than that one.",
+      "This car is faster then that one.",
+      "This car is faster than that one."
+     ],
+     2,
+     "Um sistema só (faster, sem more) e a ligação é than, não then."
+    ],
+    [
+     "O comparativo de big é…",
+     [
+      "biger",
+      "bigger",
+      "more big"
+     ],
+     1,
+     "Big termina em consoante+vogal+consoante, então o g dobra: bigger."
+    ],
+    [
+     "Complete: I feel ___ today than yesterday. (good)",
+     [
+      "gooder",
+      "more good",
+      "better"
+     ],
+     2,
+     "Good é irregular: o comparativo é better, decorado como bloco."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "bigger",
+     "My apartment is bigger than yours.",
+     "Meu apartamento é maior que o seu."
+    ],
+    [
+     "than",
+     "She is taller than her brother.",
+     "Ela é mais alta que o irmão dela."
+    ],
+    [
+     "a bit cheaper",
+     "This market is a bit cheaper than the other one.",
+     "Este mercado é um pouco mais barato que o outro."
+    ],
+    [
+     "worse",
+     "The traffic is worse on Fridays.",
+     "O trânsito é pior às sextas-feiras."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "Is your new phone faster than the old one?",
+     "Seu celular novo é mais rápido que o antigo?"
+    ],
+    [
+     "Maya",
+     "Yes, much faster. And the screen is bigger too.",
+     "Sim, muito mais rápido. E a tela é maior também."
+    ],
+    [
+     "Rafael",
+     "Was it more expensive?",
+     "Ele foi mais caro?"
+    ],
+    [
+     "Maya",
+     "No, it was a bit cheaper, actually. Lucky me!",
+     "Não, foi um pouco mais barato, na verdade. Que sorte a minha!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Quando o adjetivo é <b>longo</b> (duas sílabas ou mais: <i>interesting, expensive, beautiful, difficult, comfortable</i>), o inglês não cola -er no final — seria uma palavra enorme e difícil de falar. Em vez disso, a palavra <b>more</b> (mais) entra <b>antes</b> do adjetivo, que fica intacto: <b>A + is + more + adjetivo + than + B</b>. <i>This book is more interesting than the film.</i> Para dizer o contrário, 'menos', troque more por <b>less</b>: <i>less expensive, less difficult</i>. As peças de reforço funcionam igual à aula anterior: <i>much more interesting</i> (muito mais), <i>a bit more expensive</i> (um pouco mais). Note que <i>more</i> aqui não é 'mais' de quantidade (como em <i>more water</i>); é a engrenagem do comparativo de adjetivo longo.</p><p>Os erros típicos são três. Primeiro, colar -er em adjetivo longo: ✗ <i>interestinger, beautifuler</i> — essas palavras não existem. Segundo, misturar os dois sistemas: ✗ <i>more better</i> (better já é comparativo completo). Terceiro, esquecer o <i>than</i> quando o segundo lado aparece: ✗ <i>This hotel is more comfortable the other one.</i> ✓ <i>...more comfortable than the other one.</i> E atenção à fronteira: alguns adjetivos de duas sílabas terminados em -y seguem a regra curta (<i>happy → happier, friendly → friendlier</i>), porque o -y vira -i e a palavra continua curta. Na dúvida prática: se o adjetivo tem 3+ sílabas, é <i>more</i> com certeza; se tem 1 sílaba, é <i>-er</i> com certeza. Frase-modelo para descrever qualquer coisa: <i>The second course is more difficult, but it is also more interesting than the first one.</i></p>",
+   "examples": [
+    [
+     "This film is more interesting than the book.",
+     "Este filme é mais interessante que o livro."
+    ],
+    [
+     "Hotels in December are more expensive than in June.",
+     "Hotéis em dezembro são mais caros que em junho."
+    ],
+    [
+     "Portuguese is less difficult than Russian, I think.",
+     "Português é menos difícil que russo, eu acho."
+    ],
+    [
+     "Your new job sounds much more comfortable than the old one.",
+     "Seu novo emprego parece muito mais confortável que o antigo."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: This exercise is ___ than the first one. (difficult)",
+     [
+      "more difficult",
+      "difficulter",
+      "most difficult"
+     ],
+     0,
+     "Adjetivo longo usa more antes, sem mexer no adjetivo: more difficult."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "She is more happier than before.",
+      "She is happier than before.",
+      "She is happyer than before."
+     ],
+     1,
+     "Happy termina em consoante+y: o y vira i e entra -er (happier), sem more."
+    ],
+    [
+     "Complete: Flying is ___ than driving on this road. (less / expensive — escolha a frase certa)",
+     [
+      "Flying is more less expensive than driving.",
+      "Flying is less expensive than driving.",
+      "Flying is less expensiver than driving."
+     ],
+     1,
+     "Less substitui more para dizer 'menos'; nunca os dois juntos nem -er em adjetivo longo."
+    ],
+    [
+     "Você quer dizer 'muito mais interessante'. O certo é…",
+     [
+      "much more interesting",
+      "very more interesting",
+      "more very interesting"
+     ],
+     0,
+     "Quem reforça comparativo é much/a lot, não very."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "more expensive",
+     "This restaurant is more expensive than the one near my house.",
+     "Este restaurante é mais caro que o perto da minha casa."
+    ],
+    [
+     "less difficult",
+     "The second test was less difficult than the first.",
+     "A segunda prova foi menos difícil que a primeira."
+    ],
+    [
+     "more comfortable",
+     "These shoes are more comfortable than my boots.",
+     "Estes sapatos são mais confortáveis que minhas botas."
+    ],
+    [
+     "more interesting",
+     "History is more interesting than I expected.",
+     "História é mais interessante do que eu esperava."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Which course are you taking, Spanish or French?",
+     "Qual curso você está fazendo, espanhol ou francês?"
+    ],
+    [
+     "Sara",
+     "French. It's more difficult than Spanish, but more interesting too.",
+     "Francês. É mais difícil que espanhol, mas mais interessante também."
+    ],
+    [
+     "Leo",
+     "Is it more expensive?",
+     "É mais caro?"
+    ],
+    [
+     "Sara",
+     "A bit more expensive, yes. But the teacher is friendlier.",
+     "Um pouco mais caro, sim. Mas a professora é mais simpática."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Comparativo coloca <b>duas</b> coisas na balança; <b>superlativo</b> coloca <b>uma</b> no topo de um grupo inteiro: o maior da turma, a melhor da cidade, o mais caro da loja. A montagem muda em duas peças: entra o artigo <b>the</b> antes (quase sempre obrigatório) e o adjetivo ganha <b>-est</b> se for curto ou <b>most</b> se for longo. <i>big → the biggest, fast → the fastest, happy → the happiest, interesting → the most interesting, expensive → the most expensive.</i> As adaptações de grafia são as mesmas do comparativo: dobra a consoante (<i>biggest, hottest</i>), y vira i (<i>happiest, easiest</i>), -e só ganha -st (<i>largest</i>). Irregulares de novo em bloco: <b>good → the best</b>, <b>bad → the worst</b>.</p><p>Depois do superlativo, o grupo de comparação vem com <b>in</b> para lugares e grupos fechados (<i>the biggest city in Brazil, the best student in the class</i>) e <b>of</b> para conjuntos contados (<i>the oldest of the three brothers, the best day of my life</i>). Contrastes que caem em prova e em conversa: ✗ <i>the most biggest</i> (dois sistemas juntos de novo); ✗ <i>He is biggest than me</i> (superlativo não usa than — than é só do comparativo entre dois); ✗ esquecer o the: <i>She is best singer here</i> soa incompleto, o certo é <i>the best singer</i>. Duas expressões que elevam seu inglês na hora: <b>one of the best</b> (um dos melhores — note o plural depois: <i>one of the best films</i>) e <b>ever</b> no final para 'de todos os tempos': <i>the best coffee ever</i>. Frase-modelo: <i>São Paulo is the biggest city in Brazil, and for me it has the best pizza in the country.</i></p>",
+   "examples": [
+    [
+     "This is the biggest park in the city.",
+     "Este é o maior parque da cidade."
+    ],
+    [
+     "She is the best student in our class.",
+     "Ela é a melhor aluna da nossa turma."
+    ],
+    [
+     "That was the most expensive hotel in town.",
+     "Aquele era o hotel mais caro da cidade."
+    ],
+    [
+     "It was the worst day of my life.",
+     "Foi o pior dia da minha vida."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: He is ___ runner in the school. (fast)",
+     [
+      "the faster",
+      "fastest than",
+      "the fastest"
+     ],
+     2,
+     "Topo de um grupo pede superlativo com the: the fastest. Than não combina com superlativo."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "This is the most interesting book of the three.",
+      "This is the interestinger book of the three.",
+      "This is most interesting book of the three."
+     ],
+     0,
+     "Adjetivo longo: the most + adjetivo, com the presente."
+    ],
+    [
+     "Complete: Of my three sisters, Ana is ___. (young)",
+     [
+      "the younger",
+      "the youngest",
+      "more young"
+     ],
+     1,
+     "Comparando três ou mais, usa-se o superlativo: the youngest."
+    ],
+    [
+     "O superlativo de bad é…",
+     [
+      "the baddest",
+      "the more bad",
+      "the worst"
+     ],
+     2,
+     "Bad é irregular: bad → worse → the worst."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "the biggest",
+     "The Amazon is the biggest rainforest in the world.",
+     "A Amazônia é a maior floresta tropical do mundo."
+    ],
+    [
+     "the best",
+     "You make the best coffee in this house.",
+     "Você faz o melhor café desta casa."
+    ],
+    [
+     "the most expensive",
+     "This is the most expensive restaurant in the neighborhood.",
+     "Este é o restaurante mais caro do bairro."
+    ],
+    [
+     "one of the best",
+     "It is one of the best films of the year.",
+     "É um dos melhores filmes do ano."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "Which is the biggest city in Brazil?",
+     "Qual é a maior cidade do Brasil?"
+    ],
+    [
+     "Ava",
+     "São Paulo. It's also one of the most expensive.",
+     "São Paulo. Também é uma das mais caras."
+    ],
+    [
+     "Tom",
+     "And the best place for a holiday?",
+     "E o melhor lugar para férias?"
+    ],
+    [
+     "Ava",
+     "For me, the beach near my parents' house. The best ever!",
+     "Para mim, a praia perto da casa dos meus pais. A melhor de todas!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Nem toda comparação tem vencedor. Para dizer que duas coisas são <b>iguais</b> num ponto, o inglês usa uma moldura com o adjetivo <b>no meio, sem -er e sem more</b>: <b>as + adjetivo + as</b>. <i>My brother is as tall as me.</i> (Meu irmão é tão alto quanto eu.) Na negativa, a moldura vira 'não tão... quanto': <i>This city is not as big as São Paulo.</i> — ou seja, é menor, dito de forma suave. O erro clássico é enfiar o comparativo dentro da moldura: ✗ <i>as bigger as</i>. Dentro do as...as, o adjetivo fica na forma pura: <i>as big as, as interesting as, as fast as</i>.</p><p>As outras duas peças desta aula medem <b>se algo passa ou alcança o limite</b>. <b>Too</b> + adjetivo significa 'demais', excesso com problema: <i>This coffee is too hot</i> (quente demais, não dá pra beber), <i>The box is too heavy for me</i>. Não confunda com <i>very</i>, que só intensifica sem problema: <i>very hot</i> pode ser ótimo num dia de praia; <i>too hot</i> sempre reclama de algo. Já <b>enough</b> (suficiente) tem posição traiçoeira: ele vem <b>depois</b> do adjetivo — <i>big enough, old enough, warm enough</i> — ao contrário do português 'suficientemente grande'. ✗ <i>enough big</i> não existe. E com substantivo ele volta pra frente: <i>enough money, enough time</i>. Frase-modelo completa: <i>The room is not as big as yours, but it is big enough for me, and it is not too expensive.</i></p>",
+   "examples": [
+    [
+     "My sister is as tall as me.",
+     "Minha irmã é tão alta quanto eu."
+    ],
+    [
+     "This soup is too hot. Wait a minute.",
+     "Esta sopa está quente demais. Espere um minuto."
+    ],
+    [
+     "Is the water warm enough for a swim?",
+     "A água está quente o suficiente para nadar?"
+    ],
+    [
+     "The film was not as interesting as the book.",
+     "O filme não foi tão interessante quanto o livro."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: He runs ___ fast ___ his brother.",
+     [
+      "as / as",
+      "more / than",
+      "too / to"
+     ],
+     0,
+     "Igualdade usa a moldura as + adjetivo puro + as."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "The house is enough big for us.",
+      "The house is big too for us.",
+      "The house is big enough for us."
+     ],
+     2,
+     "Enough vem depois do adjetivo: big enough."
+    ],
+    [
+     "'This bag is too heavy' significa…",
+     [
+      "A bolsa é muito pesada, mas eu consigo.",
+      "A bolsa é pesada demais (é um problema).",
+      "A bolsa é a mais pesada."
+     ],
+     1,
+     "Too indica excesso com problema, diferente de very."
+    ],
+    [
+     "Complete: She is not ___ old ___ her cousin.",
+     [
+      "older / as",
+      "as / than",
+      "as / as"
+     ],
+     2,
+     "Na negativa a moldura continua as...as, com adjetivo puro: not as old as."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "as tall as",
+     "Our new teacher is as tall as the door.",
+     "Nosso novo professor é tão alto quanto a porta."
+    ],
+    [
+     "too expensive",
+     "That jacket is too expensive for me.",
+     "Aquela jaqueta é cara demais para mim."
+    ],
+    [
+     "old enough",
+     "My son is old enough to travel alone.",
+     "Meu filho tem idade suficiente para viajar sozinho."
+    ],
+    [
+     "not as big as",
+     "Recife is not as big as São Paulo.",
+     "Recife não é tão grande quanto São Paulo."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Mia",
+     "Is this apartment as big as your old one?",
+     "Este apartamento é tão grande quanto o seu antigo?"
+    ],
+    [
+     "Ben",
+     "Not as big, but it's big enough for me.",
+     "Não tão grande, mas é grande o suficiente para mim."
+    ],
+    [
+     "Mia",
+     "And the rent?",
+     "E o aluguel?"
+    ],
+    [
+     "Ben",
+     "It's not too expensive. That's the best part!",
+     "Não é caro demais. Essa é a melhor parte!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Nesta aula você treina o ouvido, e a estratégia muda tudo: em vez de tentar entender cada palavra, <b>escute primeiro a ideia geral</b> (quem está comparando o quê?) e só na segunda escuta cace os detalhes. As palavras-sinal desta unidade são fáceis de pescar no meio da frase porque têm som forte: o <b>-er</b> final (<i>bigger, colder</i>), o <b>more</b> antes do adjetivo e o <b>than</b> que anuncia o segundo lado. Quando ouvir <i>than</i>, prepare-se: o nome da outra cidade vem logo depois. No diálogo abaixo, Maya e Rafael comparam <b>Curitiba e Salvador</b>: preste atenção em tamanho, clima e praia — e em quem prefere o quê, porque opinião e fato se misturam.</p><p>Um truque de quem ouve bem: anote só <b>palavras-chave</b>, não frases inteiras — <i>Curitiba: colder, smaller / Salvador: hotter, beach</i>. Números e superlativos também são âncoras: <i>the biggest, the best</i> costumam vir com ênfase na voz. E cuidado com o falso amigo sonoro: <i>than</i> e <i>then</i> soam quase iguais; quem decide é o contexto — se veio um comparativo antes, é <i>than</i>. Depois de ouvir, confira: Curitiba é descrita como <b>menor e mais fria</b>; Salvador, como <b>maior, mais quente e com as melhores praias</b>; Maya prefere Salvador pelo mar, Rafael prefere Curitiba pelo clima fresco. Se você pegou esses quatro pontos, seu listening funcionou — o resto é detalhe.</p>",
+   "examples": [
+    [
+     "Curitiba is smaller and colder than Salvador.",
+     "Curitiba é menor e mais fria que Salvador."
+    ],
+    [
+     "Salvador is hotter, and it has the best beaches.",
+     "Salvador é mais quente e tem as melhores praias."
+    ],
+    [
+     "I prefer Curitiba because the weather is cooler.",
+     "Prefiro Curitiba porque o clima é mais fresco."
+    ],
+    [
+     "Which city is bigger, Curitiba or Salvador?",
+     "Qual cidade é maior, Curitiba ou Salvador?"
+    ]
+   ],
+   "questions": [
+    [
+     "No diálogo, como Curitiba é descrita?",
+     [
+      "Menor e mais fria que Salvador",
+      "Maior e mais quente que Salvador",
+      "Igual a Salvador"
+     ],
+     0,
+     "Rafael diz que Curitiba é smaller and colder than Salvador."
+    ],
+    [
+     "Por que Maya prefere Salvador?",
+     [
+      "Porque é mais barata",
+      "Porque tem as melhores praias",
+      "Porque é mais fria"
+     ],
+     1,
+     "Ela cita o mar e as praias como o motivo da preferência."
+    ],
+    [
+     "Ao ouvir 'than' numa frase, o que você deve esperar em seguida?",
+     [
+      "Uma pergunta",
+      "O segundo lado da comparação",
+      "O fim da conversa"
+     ],
+     1,
+     "Than liga os dois lados: depois dele vem a coisa comparada."
+    ],
+    [
+     "Qual é a melhor estratégia na primeira escuta?",
+     [
+      "Pegar a ideia geral e as palavras-sinal",
+      "Traduzir cada palavra",
+      "Anotar frases inteiras"
+     ],
+     0,
+     "Primeiro a ideia geral; detalhes e palavras-chave vêm na segunda escuta."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "colder",
+     "Winters in Curitiba are colder than in Salvador.",
+     "Os invernos em Curitiba são mais frios que em Salvador."
+    ],
+    [
+     "prefer",
+     "I prefer small cities to big ones.",
+     "Prefiro cidades pequenas às grandes."
+    ],
+    [
+     "weather",
+     "The weather is cooler here in July.",
+     "O clima é mais fresco aqui em julho."
+    ],
+    [
+     "beaches",
+     "Salvador has some of the best beaches in Brazil.",
+     "Salvador tem algumas das melhores praias do Brasil."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "Which city do you prefer, Curitiba or Salvador?",
+     "Qual cidade você prefere, Curitiba ou Salvador?"
+    ],
+    [
+     "Rafael",
+     "Curitiba. It's smaller and colder than Salvador. I love cool weather.",
+     "Curitiba. É menor e mais fria que Salvador. Adoro clima fresco."
+    ],
+    [
+     "Maya",
+     "Really? Salvador is bigger and hotter, and it has the best beaches.",
+     "Sério? Salvador é maior e mais quente, e tem as melhores praias."
+    ],
+    [
+     "Rafael",
+     "True, but for me the weather in Curitiba is better.",
+     "Verdade, mas para mim o clima de Curitiba é melhor."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Ler um texto que compara duas opções é como assistir a um debate: cada parágrafo defende um lado e o final entrega o veredito. Leia este mini-texto: <i>'Two apartments, one choice. The first apartment is bigger and cheaper than the second one, and it has a beautiful view. But it is farther from the center, and the street is noisier. The second apartment is smaller and more expensive, but it is closer to work and much quieter. For a family, the first one is better. For a young worker, the second one is probably the best choice.'</i> Repare como cada adjetivo comparativo vem em par com o seu oposto: <i>bigger/cheaper</i> contra <i>farther/noisier</i>. Quem lê bem <b>sublinha os comparativos</b> e monta duas colunas mentais, uma para cada opção.</p><p>Três sinais guiam a leitura. Primeiro, <b>but</b> e <b>however</b> anunciam a virada: tudo antes é vantagem, depois vem o problema (ou o contrário). Segundo, superlativos como <i>the best choice</i> marcam a conclusão do autor — é opinião, não fato. Terceiro, palavras como <i>probably</i> (provavelmente) mostram que o autor está sugerindo, não afirmando. A pergunta-chave de qualquer reading comparativo é: <b>melhor para quem?</b> O texto não diz que um apartamento é simplesmente melhor; ele diz que depende da pessoa. Quando você for responder questões, volte ao texto e ache a frase exata — em reading, a resposta está escrita, não na sua opinião. Frase-modelo para resumir: <i>The first apartment is bigger, but the second one is quieter and closer to work.</i></p>",
+   "examples": [
+    [
+     "The first apartment is bigger and cheaper than the second one.",
+     "O primeiro apartamento é maior e mais barato que o segundo."
+    ],
+    [
+     "But the street is noisier at night.",
+     "Mas a rua é mais barulhenta à noite."
+    ],
+    [
+     "The second one is closer to work and much quieter.",
+     "O segundo é mais perto do trabalho e muito mais silencioso."
+    ],
+    [
+     "For a young worker, it is probably the best choice.",
+     "Para um jovem trabalhador, é provavelmente a melhor escolha."
+    ]
+   ],
+   "questions": [
+    [
+     "Segundo o texto, o primeiro apartamento é…",
+     [
+      "menor e mais caro",
+      "mais perto do centro",
+      "maior e mais barato"
+     ],
+     2,
+     "O texto diz: bigger and cheaper than the second one."
+    ],
+    [
+     "Qual é a desvantagem do primeiro apartamento?",
+     [
+      "É mais barulhento e mais longe do centro",
+      "Não tem vista",
+      "É pequeno demais"
+     ],
+     0,
+     "Farther from the center e a rua é noisier."
+    ],
+    [
+     "Para quem o segundo apartamento é a melhor escolha, segundo o autor?",
+     [
+      "Para uma família grande",
+      "Para um jovem trabalhador",
+      "Para ninguém"
+     ],
+     1,
+     "O veredito final: for a young worker, the best choice."
+    ],
+    [
+     "A palavra but num texto comparativo geralmente anuncia…",
+     [
+      "o fim do texto",
+      "uma lista de preços",
+      "uma virada: vantagem vira problema, ou o contrário"
+     ],
+     2,
+     "But/however marcam a mudança de lado no debate."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "farther",
+     "This beach is farther from the city than that one.",
+     "Esta praia é mais longe da cidade que aquela."
+    ],
+    [
+     "noisier",
+     "My street is noisier on weekends.",
+     "Minha rua é mais barulhenta nos fins de semana."
+    ],
+    [
+     "closer to",
+     "The new office is closer to my house.",
+     "O novo escritório é mais perto da minha casa."
+    ],
+    [
+     "probably",
+     "It will probably rain tomorrow.",
+     "Provavelmente vai chover amanhã."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "Which apartment is better, the big one or the quiet one?",
+     "Qual apartamento é melhor, o grande ou o silencioso?"
+    ],
+    [
+     "Leo",
+     "The big one is cheaper, but the street is noisier.",
+     "O grande é mais barato, mas a rua é mais barulhenta."
+    ],
+    [
+     "Sara",
+     "And the small one?",
+     "E o pequeno?"
+    ],
+    [
+     "Leo",
+     "It's more expensive, but it's closer to work. For me, that's the best choice.",
+     "É mais caro, mas é mais perto do trabalho. Para mim, é a melhor escolha."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Falar comparando não é despejar adjetivos: é seguir um roteiro curto que o ouvinte consegue acompanhar. Use três blocos, sempre na mesma ordem — <b>tamanho, clima, vida</b> — e uma frase por bloco: <i>My city is smaller than São Paulo. It is hotter in summer. Life here is quieter and cheaper.</i> Comece com uma frase de abertura que situa o ouvinte (<i>I live in Recife, in the northeast of Brazil</i>) e feche com sua opinião (<i>For me, it is the best place to live</i>). Esse esqueleto funciona para qualquer cidade do mundo; você só troca as peças.</p><p>Na pronúncia, dois detalhes fazem você soar natural. O <b>-er</b> final é curto e fraco, quase um 'ã' rápido: <i>big-gã, fast-ã</i> — nada de 'biguér'. E o <b>than</b> também é fraco na frase, quase grudado no que vem depois: <i>bigger than mine</i> soa como uma palavra só. Para não travar, tenha conectores de bolso: <b>but</b> para contraste (<i>smaller, but friendlier</i>), <b>also</b> para somar (<i>It is also cheaper</i>) e <b>because</b> para justificar (<i>I prefer it because the weather is better</i>). Se esquecer um adjetivo no meio, não pare: troque por um que você sabe — <i>good → better</i> salva quase qualquer frase. Meta realista: 5 frases seguidas, sem ler, comparando sua cidade com outra que você conhece.</p>",
+   "examples": [
+    [
+     "I live in a small city in the south of Brazil.",
+     "Moro numa cidade pequena no sul do Brasil."
+    ],
+    [
+     "It is colder than Rio, but life is quieter here.",
+     "É mais fria que o Rio, mas a vida é mais tranquila aqui."
+    ],
+    [
+     "People are friendlier, and everything is cheaper.",
+     "As pessoas são mais simpáticas e tudo é mais barato."
+    ],
+    [
+     "For me, it is the best place to live.",
+     "Para mim, é o melhor lugar para morar."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual é uma boa frase de abertura para comparar sua cidade?",
+     [
+      "I live in Recife, in the northeast of Brazil.",
+      "Bigger than São Paulo.",
+      "The best city ever, yes."
+     ],
+     0,
+     "Primeiro situe o ouvinte: onde você mora. Depois vêm as comparações."
+    ],
+    [
+     "Complete a fala: My city is smaller than the capital, ___ life is quieter here.",
+     [
+      "than",
+      "as",
+      "but"
+     ],
+     2,
+     "But marca o contraste entre desvantagem e vantagem."
+    ],
+    [
+     "Como soa o -er final de bigger na fala natural?",
+     [
+      "Forte, como 'biguér'",
+      "Curto e fraco, quase um 'ã' rápido",
+      "Não se pronuncia"
+     ],
+     1,
+     "O -er comparativo é fraco e rápido; a força fica na primeira sílaba."
+    ],
+    [
+     "Você esqueceu o adjetivo no meio da frase. A melhor saída é…",
+     [
+      "parar e ficar em silêncio",
+      "voltar ao português",
+      "trocar por um adjetivo que você sabe, como better"
+     ],
+     2,
+     "Better salva quase qualquer comparação e mantém a conversa andando."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "quieter",
+     "Life in my town is quieter than in the capital.",
+     "A vida na minha cidade é mais tranquila que na capital."
+    ],
+    [
+     "friendlier",
+     "People here are friendlier than in big cities.",
+     "As pessoas aqui são mais simpáticas que nas cidades grandes."
+    ],
+    [
+     "also",
+     "It is also cheaper to live here.",
+     "Também é mais barato morar aqui."
+    ],
+    [
+     "because",
+     "I prefer my city because the weather is better.",
+     "Prefiro minha cidade porque o clima é melhor."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ava",
+     "Tell me about your city. Is it big?",
+     "Me conte da sua cidade. Ela é grande?"
+    ],
+    [
+     "Tom",
+     "Not really. It's smaller than the capital, but life is quieter.",
+     "Não muito. É menor que a capital, mas a vida é mais tranquila."
+    ],
+    [
+     "Ava",
+     "And the weather?",
+     "E o clima?"
+    ],
+    [
+     "Tom",
+     "Hotter in summer, but the beaches are the best in the region.",
+     "Mais quente no verão, mas as praias são as melhores da região."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Escrever uma descrição comparada é montar um parágrafo com arquitetura: <b>frase-tópico</b> que anuncia a comparação, <b>três comparações</b> com exemplos, e <b>conclusão</b> com sua opinião. Modelo completo: <i>'My old neighborhood and my new one are very different. The new one is quieter and safer than the old one, and the streets are cleaner. However, it is farther from my work, and the shops are more expensive. The old neighborhood was noisier, but it was closer to everything. For my family, the new one is better, because the children can play outside.'</i> Note que cada comparação traz o <b>than</b> ou deixa o outro lado claro pelo contexto — nunca um comparativo solto sem referência.</p><p>Os conectores são a cola do parágrafo: <b>however</b> (no entanto) abre o lado negativo, <b>but</b> faz o contraste rápido, <b>also</b> soma vantagem e <b>because</b> justifica a conclusão. Antes de entregar, faça a revisão de três perguntas: 1) Todo comparativo tem o segundo lado (than + algo)? 2) Misturei more com -er em alguma palavra? 3) O superlativo tem the? Esses três erros são 90% dos problemas neste nível. E varie os adjetivos: repetir <i>better, better, better</i> empobrece o texto — <i>quieter, safer, cleaner, cheaper</i> mostram vocabulário. Escreva de 6 a 8 frases sobre dois lugares que você conhece de verdade; experiência real sempre rende texto melhor que invenção.</p>",
+   "examples": [
+    [
+     "My new neighborhood is quieter and safer than the old one.",
+     "Meu bairro novo é mais tranquilo e mais seguro que o antigo."
+    ],
+    [
+     "However, it is farther from my work.",
+     "No entanto, é mais longe do meu trabalho."
+    ],
+    [
+     "The shops here are more expensive, but the streets are cleaner.",
+     "As lojas aqui são mais caras, mas as ruas são mais limpas."
+    ],
+    [
+     "For my family, the new neighborhood is better.",
+     "Para minha família, o bairro novo é melhor."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual é a estrutura de um bom parágrafo comparativo?",
+     [
+      "Frase-tópico, comparações, conclusão com opinião",
+      "Conclusão, depois exemplos soltos",
+      "Só uma lista de adjetivos"
+     ],
+     0,
+     "Anuncie, compare com exemplos e feche com sua opinião."
+    ],
+    [
+     "Complete: The new house is bigger. ___, it is farther from school.",
+     [
+      "Than",
+      "However",
+      "As"
+     ],
+     1,
+     "However abre o lado negativo depois de uma vantagem."
+    ],
+    [
+     "Qual frase precisa de correção?",
+     [
+      "It is quieter than my old street.",
+      "It is more quieter than my old street.",
+      "It is the quietest street here."
+     ],
+     1,
+     "More + quieter mistura os dois sistemas; o certo é só quieter."
+    ],
+    [
+     "Na revisão, o que você confere num superlativo?",
+     [
+      "Se ele tem the antes",
+      "Se ele tem than",
+      "Se ele termina em -er"
+     ],
+     0,
+     "Superlativo pede the: the quietest, the best."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "safer",
+     "This street is safer at night than that one.",
+     "Esta rua é mais segura à noite que aquela."
+    ],
+    [
+     "cleaner",
+     "The park is cleaner now than last year.",
+     "O parque está mais limpo agora que no ano passado."
+    ],
+    [
+     "however",
+     "The house is beautiful. However, it is too expensive.",
+     "A casa é linda. No entanto, é cara demais."
+    ],
+    [
+     "neighborhood",
+     "My neighborhood is quieter than the center.",
+     "Meu bairro é mais tranquilo que o centro."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "Are you writing about your old neighborhood?",
+     "Você está escrevendo sobre seu bairro antigo?"
+    ],
+    [
+     "Mia",
+     "Yes. It was noisier, but closer to everything.",
+     "Sim. Era mais barulhento, mas mais perto de tudo."
+    ],
+    [
+     "Ben",
+     "And the new one?",
+     "E o novo?"
+    ],
+    [
+     "Mia",
+     "Quieter and safer. However, the shops are more expensive.",
+     "Mais tranquilo e seguro. No entanto, as lojas são mais caras."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Sua missão: você precisa escolher entre <b>dois celulares</b> e defender a escolha em inglês, como faria com um amigo que vai comprar junto. Celular A: <i>bigger screen, better camera, more expensive</i>. Celular B: <i>smaller, cheaper, faster battery charge</i> — bateria que carrega mais rápido, mas câmera pior. Não existe resposta certa; existe <b>justificativa bem montada</b>. A fórmula da missão tem três movimentos: anuncie a escolha (<i>I choose phone B</i>), dê duas comparações a favor (<i>It is cheaper and smaller than phone A</i>) e reconheça um ponto contra antes de fechar (<i>The camera is worse, but for me the price is more important</i>). Reconhecer o ponto fraco torna seu argumento mais forte, não mais fraco.</p><p>As peças de linguagem da missão são as da unidade inteira trabalhando juntas: comparativo curto (<i>cheaper, smaller</i>), comparativo longo (<i>more expensive, more important</i>), irregular (<i>better, worse</i>) e, se quiser fechar com chave de ouro, um superlativo (<i>It is the best choice for me</i>) ou um as...as (<i>The screen is not as big as phone A's, but it is big enough</i>). Cuidado com a armadilha do possessivo: <i>phone A's screen</i> é a tela do celular A. Entregue de 5 a 7 frases, faladas ou escritas, e termine com a frase de decisão. Quem ouve precisa conseguir responder: qual você escolheu, por quê, e qual é o ponto fraco aceito.</p>",
+   "examples": [
+    [
+     "I choose phone B because it is cheaper than phone A.",
+     "Escolho o celular B porque é mais barato que o celular A."
+    ],
+    [
+     "It is smaller, and the battery charges faster.",
+     "Ele é menor e a bateria carrega mais rápido."
+    ],
+    [
+     "The camera is worse, but the price is more important for me.",
+     "A câmera é pior, mas o preço é mais importante para mim."
+    ],
+    [
+     "For me, phone B is the best choice.",
+     "Para mim, o celular B é a melhor escolha."
+    ]
+   ],
+   "questions": [
+    [
+     "Na missão, qual é o primeiro movimento do argumento?",
+     [
+      "Reconhecer o ponto fraco",
+      "Falar do preço",
+      "Anunciar a escolha"
+     ],
+     2,
+     "Primeiro anuncie: I choose phone B. Depois justifique."
+    ],
+    [
+     "Complete a justificativa: Phone B is ___ than phone A, so I can save money.",
+     [
+      "cheaper",
+      "cheapest",
+      "more cheap"
+     ],
+     0,
+     "Comparando dois celulares: cheaper than."
+    ],
+    [
+     "Por que reconhecer um ponto contra fortalece o argumento?",
+     [
+      "Porque encerra a conversa",
+      "Porque mostra que você comparou os dois lados de verdade",
+      "Porque usa superlativo"
+     ],
+     1,
+     "Quem admite o ponto fraco e mesmo assim escolhe soa convincente."
+    ],
+    [
+     "Qual frase fecha a missão com superlativo correto?",
+     [
+      "It is best choice for me.",
+      "It is the most best choice for me.",
+      "It is the best choice for me."
+     ],
+     2,
+     "Superlativo irregular com the: the best choice."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "choose",
+     "I choose the smaller apartment.",
+     "Escolho o apartamento menor."
+    ],
+    [
+     "battery",
+     "This phone has a better battery than mine.",
+     "Este celular tem uma bateria melhor que o meu."
+    ],
+    [
+     "important",
+     "Price is more important than size for me.",
+     "Preço é mais importante que tamanho para mim."
+    ],
+    [
+     "save money",
+     "I take the bus to save money.",
+     "Pego ônibus para economizar dinheiro."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "Phone A or phone B? Which one do you choose?",
+     "Celular A ou B? Qual você escolhe?"
+    ],
+    [
+     "Maya",
+     "Phone B. It's cheaper and smaller than A.",
+     "O B. É mais barato e menor que o A."
+    ],
+    [
+     "Rafael",
+     "But the camera is worse.",
+     "Mas a câmera é pior."
+    ],
+    [
+     "Maya",
+     "True, but the battery is better. For me, it's the best choice.",
+     "Verdade, mas a bateria é melhor. Para mim, é a melhor escolha."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Hora de amarrar a unidade numa <b>árvore de decisão</b> que você usa em segundos. Pergunta 1: estou comparando <b>dois</b> ou destacando <b>um num grupo</b>? Dois → comparativo com than; grupo → superlativo com the. Pergunta 2: o adjetivo é <b>curto ou longo</b>? Curto → -er/-est (<i>bigger, the biggest</i>); longo → more/most (<i>more interesting, the most interesting</i>). Pergunta 3: é <b>igualdade ou limite</b>? Igualdade → as...as; excesso com problema → too; suficiente → adjetivo + enough. E os dois irregulares que atravessam tudo: <b>good → better → the best</b> e <b>bad → worse → the worst</b>.</p><p>Clínica de erros — os cinco que você agora sabe caçar: ✗ <i>more bigger</i> (dois sistemas) ✓ <i>bigger</i>; ✗ <i>bigger then</i> ✓ <i>bigger than</i>; ✗ <i>the most biggest</i> ✓ <i>the biggest</i>; ✗ <i>as bigger as</i> ✓ <i>as big as</i>; ✗ <i>enough big</i> ✓ <i>big enough</i>. Se você corrige esses cinco sem pensar, a unidade está dominada. Teste final de produção: descreva sua cidade em 5 frases usando um comparativo curto, um longo, um superlativo, um as...as e um too ou enough. Exemplo de gabarito: <i>My city is smaller than the capital. Life here is less expensive. The beach is the best in the region. It is not as noisy as São Paulo. In summer, it is sometimes too hot, but the sea is warm enough for a swim.</i></p>",
+   "examples": [
+    [
+     "My city is smaller and less expensive than the capital.",
+     "Minha cidade é menor e menos cara que a capital."
+    ],
+    [
+     "The beach here is the best in the region.",
+     "A praia daqui é a melhor da região."
+    ],
+    [
+     "It is not as noisy as São Paulo.",
+     "Não é tão barulhenta quanto São Paulo."
+    ],
+    [
+     "In summer it is too hot, but the sea is warm enough.",
+     "No verão é quente demais, mas o mar é quente o suficiente."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: This is ___ film of the year. (good)",
+     [
+      "the best",
+      "the better",
+      "more good"
+     ],
+     0,
+     "Um num grupo + irregular: the best."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "She is as taller as her sister.",
+      "She is taller as her sister.",
+      "She is as tall as her sister."
+     ],
+     2,
+     "Dentro do as...as o adjetivo fica puro: as tall as."
+    ],
+    [
+     "Complete: The soup is ___ hot to eat now.",
+     [
+      "enough",
+      "too",
+      "as"
+     ],
+     1,
+     "Excesso com problema: too hot."
+    ],
+    [
+     "Qual frase está errada?",
+     [
+      "He is the fastest runner in the school.",
+      "This book is more interesting than that one.",
+      "My bag is more bigger than yours."
+     ],
+     2,
+     "More bigger mistura os dois sistemas; o certo é só bigger."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "the worst",
+     "That was the worst traffic of the week.",
+     "Aquele foi o pior trânsito da semana."
+    ],
+    [
+     "less expensive",
+     "Life here is less expensive than in the capital.",
+     "A vida aqui é menos cara que na capital."
+    ],
+    [
+     "too hot",
+     "It is too hot to walk at noon.",
+     "Está quente demais para andar ao meio-dia."
+    ],
+    [
+     "warm enough",
+     "The water is warm enough for the children.",
+     "A água está quente o suficiente para as crianças."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "So, is your city the best place in Brazil?",
+     "Então, sua cidade é o melhor lugar do Brasil?"
+    ],
+    [
+     "Sara",
+     "For me, yes. It's smaller than the capital, but life is better.",
+     "Para mim, sim. É menor que a capital, mas a vida é melhor."
+    ],
+    [
+     "Leo",
+     "Is it as hot as Salvador?",
+     "É tão quente quanto Salvador?"
+    ],
+    [
+     "Sara",
+     "Not as hot. In summer it's warm enough, never too hot.",
+     "Não tão quente. No verão é quente o suficiente, nunca quente demais."
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "explain": "<p>Para dizer o que você está sentindo no corpo, o inglês usa principalmente o verbo <b>have</b> com o nome do problema — e quase sempre com o artigo <b>a</b> na frente: <i>I have a headache</i> (estou com dor de cabeça), <i>a toothache</i> (dor de dente), <i>a backache</i> (dor nas costas), <i>a stomachache</i> (dor de barriga/estômago), <i>a cold</i> (resfriado), <i>a cough</i> (tosse), <i>a fever</i> (febre) e <i>a sore throat</i> (garganta inflamada/dolorida). Repare no padrão das dores: parte do corpo + <b>ache</b> (pronuncia-se 'eik'): <i>head+ache, tooth+ache, back+ache, stomach+ache</i>. Quem monta a palavra entende qualquer dor nova. Para sensações gerais, troque o have por <b>feel</b>: <i>I feel sick</i> (estou enjoado/passando mal), <i>I feel dizzy</i> (tonto), <i>I feel tired</i> (cansado).</p><p>Os contrastes que entregam o brasileiro: ✗ <i>I am with headache</i> (tradução literal de 'estou com') — o inglês <b>tem</b> a dor, não 'está com' ela: ✓ <i>I have a headache</i>. ✗ <i>I have headache</i> sem o a também soa cortado; o artigo faz parte do bloco. E quando a dor é num lugar específico sem nome próprio, use <b>hurt</b>: <i>My leg hurts</i> (minha perna dói), <i>My eyes hurt</i>. Para perguntar a alguém, a frase de bolso é <i>What's wrong?</i> (O que houve?/O que você tem?) ou <i>Are you okay?</i> — e a resposta vem no mesmo molde: <i>I have a sore throat and I feel tired.</i> Some a duração com <i>since yesterday</i> (desde ontem) e você já soa como paciente de verdade.</p>",
+   "examples": [
+    [
+     "I have a headache and I feel dizzy.",
+     "Estou com dor de cabeça e me sinto tonto."
+    ],
+    [
+     "She has a sore throat and a cough.",
+     "Ela está com a garganta inflamada e tosse."
+    ],
+    [
+     "My back hurts today.",
+     "Minhas costas doem hoje."
+    ],
+    [
+     "He has a fever since yesterday.",
+     "Ele está com febre desde ontem."
+    ]
+   ],
+   "questions": [
+    [
+     "Como se diz 'Estou com dor de cabeça'?",
+     [
+      "I have a headache.",
+      "I am with headache.",
+      "I have headache in head."
+     ],
+     0,
+     "O inglês usa have + a + dor: I have a headache."
+    ],
+    [
+     "Complete: She ___ a toothache.",
+     [
+      "have",
+      "has",
+      "is"
+     ],
+     1,
+     "Com she, have vira has: she has a toothache."
+    ],
+    [
+     "'I feel dizzy' significa…",
+     [
+      "Estou com febre.",
+      "Estou tonto.",
+      "Estou com tosse."
+     ],
+     1,
+     "Dizzy é tonto; feel descreve a sensação geral."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "My leg hurts.",
+      "My leg hurt me yesterday in pain.",
+      "I have a leg hurt."
+     ],
+     0,
+     "Dor num lugar específico: parte do corpo + hurts."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "a headache",
+     "I have a headache, so I need to rest.",
+     "Estou com dor de cabeça, então preciso descansar."
+    ],
+    [
+     "a sore throat",
+     "He has a sore throat and can't sing today.",
+     "Ele está com a garganta inflamada e não pode cantar hoje."
+    ],
+    [
+     "a fever",
+     "The baby has a fever since last night.",
+     "O bebê está com febre desde ontem à noite."
+    ],
+    [
+     "feel sick",
+     "I feel sick after the long bus trip.",
+     "Estou enjoado depois da longa viagem de ônibus."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Mia",
+     "Are you okay? You look tired.",
+     "Você está bem? Parece cansada."
+    ],
+    [
+     "Sara",
+     "I have a headache and a sore throat.",
+     "Estou com dor de cabeça e garganta inflamada."
+    ],
+    [
+     "Mia",
+     "Oh no. Since when?",
+     "Ah, não. Desde quando?"
+    ],
+    [
+     "Sara",
+     "Since yesterday. I think I have a cold.",
+     "Desde ontem. Acho que estou resfriada."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Conselho em inglês tem uma palavra central: <b>should</b> (deveria). A montagem é enxuta e não muda nunca: <b>pessoa + should + verbo na forma pura</b> — sem to, sem -s, sem passado. <i>You should rest. She should drink water. They should sleep early.</i> A negativa cola o not e contrai: <b>shouldn't</b> (<i>You shouldn't work today</i>). A pergunta inverte: <i>Should I stay home?</i> (Devo ficar em casa?) — perfeita para pedir conselho. Repare que should não é ordem: é sugestão de quem se importa. Compare a força: <i>Rest!</i> é comando seco; <i>You should rest</i> é cuidado; <i>I think you should rest</i> é ainda mais suave, porque o 'eu acho' tira o peso da imposição.</p><p>Os erros clássicos vêm do português 'deveria de' e da conjugação: ✗ <i>You should to rest</i> (should nunca leva to), ✗ <i>She shoulds rest</i> (should não ganha -s nem com she), ✗ <i>You should resting</i> (depois de should, verbo puro). Outro cuidado é de tom: shouldn't aponta o que evitar, mas sem brigar — <i>You shouldn't drink coffee at night</i> é conselho, não bronca. Monte o kit completo de conselhos de saúde: <i>You should drink a lot of water. You should take this medicine. You shouldn't go to work today. You should see a doctor.</i> Quatro frases, um molde só — é assim que o A2 começa a fluir.</p>",
+   "examples": [
+    [
+     "You should rest and drink a lot of water.",
+     "Você deveria descansar e beber muita água."
+    ],
+    [
+     "She shouldn't go to work with a fever.",
+     "Ela não deveria ir trabalhar com febre."
+    ],
+    [
+     "Should I see a doctor?",
+     "Devo procurar um médico?"
+    ],
+    [
+     "I think you should sleep early tonight.",
+     "Acho que você deveria dormir cedo hoje à noite."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: You ___ take this medicine twice a day.",
+     [
+      "should to",
+      "shoulds",
+      "should"
+     ],
+     2,
+     "Should + verbo puro, sem to e sem -s."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "He shouldn't eat so much sugar.",
+      "He shouldn't to eat so much sugar.",
+      "He doesn't should eat sugar."
+     ],
+     0,
+     "Shouldn't + verbo puro: shouldn't eat."
+    ],
+    [
+     "Como pedir conselho sobre ficar em casa?",
+     [
+      "I should stay home?",
+      "Should I stay home?",
+      "Do I should stay home?"
+     ],
+     1,
+     "Pergunta com should inverte: Should I + verbo?"
+    ],
+    [
+     "'You should rest' é…",
+     [
+      "uma ordem seca",
+      "uma proibição",
+      "um conselho, uma sugestão de cuidado"
+     ],
+     2,
+     "Should sugere; não manda nem proíbe."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "should rest",
+     "You look sick. You should rest today.",
+     "Você parece doente. Deveria descansar hoje."
+    ],
+    [
+     "shouldn't work",
+     "He has a fever, so he shouldn't work.",
+     "Ele está com febre, então não deveria trabalhar."
+    ],
+    [
+     "see a doctor",
+     "If the pain continues, you should see a doctor.",
+     "Se a dor continuar, você deveria procurar um médico."
+    ],
+    [
+     "drink water",
+     "You should drink water before the run.",
+     "Você deveria beber água antes da corrida."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "I have a backache. What should I do?",
+     "Estou com dor nas costas. O que devo fazer?"
+    ],
+    [
+     "Ava",
+     "You should rest, and you shouldn't carry heavy bags.",
+     "Você deveria descansar e não deveria carregar bolsas pesadas."
+    ],
+    [
+     "Tom",
+     "Should I see a doctor?",
+     "Devo procurar um médico?"
+    ],
+    [
+     "Ava",
+     "If it hurts tomorrow, yes, I think you should.",
+     "Se doer amanhã, sim, acho que deveria."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Se should é conselho, <b>have to</b> e <b>must</b> são obrigação — mas de origens diferentes. <b>Have to</b> é a obrigação que vem de fora: regra da escola, do trabalho, da vida. <i>I have to work on Saturday. Students have to wear a uniform.</i> Ele conjuga como verbo normal: <i>she has to</i>, pergunta com <i>Do you have to...?</i>, passado <i>had to</i> (<i>Yesterday I had to stay home</i>). Já <b>must</b> é a obrigação que vem de quem fala ou de uma regra escrita e forte: <i>You must stop at the red light. I must call my mother today</i> (eu mesmo me imponho). Must não conjuga: <i>she must</i>, nunca <i>musts</i>, e o verbo depois vem puro, sem to.</p><p>A peça mais importante desta aula é a negativa de have to: <b>don't have to</b> significa <b>não precisa</b> — é ausência de obrigação, uma notícia boa: <i>You don't have to come early tomorrow</i> (não precisa vir cedo, mas pode se quiser). Guarde esse significado com carinho, porque na próxima aula ele vai contrastar com mustn't, que é o oposto. Erros típicos: ✗ <i>I must to go</i> (must sem to), ✗ <i>She have to work</i> (she pede has), ✗ <i>I have go</i> (have to precisa do to — aqui sim!). Repare na ironia: <i>have <b>to</b> go</i> com to, <i>must go</i> sem. Na fala rápida, have to soa 'hafta' e has to soa 'hasta' — reconhecer isso no listening destrava muita frase.</p>",
+   "examples": [
+    [
+     "I have to work on Saturday this week.",
+     "Tenho que trabalhar no sábado esta semana."
+    ],
+    [
+     "She has to take the bus to school.",
+     "Ela tem que pegar ônibus para a escola."
+    ],
+    [
+     "You must stop when the light is red.",
+     "Você deve parar quando o sinal está vermelho."
+    ],
+    [
+     "We don't have to hurry. The film starts at eight.",
+     "Não precisamos nos apressar. O filme começa às oito."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: She ___ to get up early every day.",
+     [
+      "has",
+      "have",
+      "musts"
+     ],
+     0,
+     "Com she, have to vira has to."
+    ],
+    [
+     "'You don't have to come' significa…",
+     [
+      "Você está proibido de vir.",
+      "Você deve vir.",
+      "Você não precisa vir (mas pode)."
+     ],
+     2,
+     "Don't have to é ausência de obrigação: não precisa."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "I must to call her today.",
+      "I must call her today.",
+      "I musts call her today."
+     ],
+     1,
+     "Must + verbo puro, sem to e sem -s."
+    ],
+    [
+     "O passado de 'I have to stay home' é…",
+     [
+      "I musted stay home.",
+      "I have to stayed home.",
+      "I had to stay home."
+     ],
+     2,
+     "Have to tem passado: had to. Must não tem passado próprio."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "have to work",
+     "I have to work late tonight.",
+     "Tenho que trabalhar até tarde hoje à noite."
+    ],
+    [
+     "has to study",
+     "She has to study for the test tomorrow.",
+     "Ela tem que estudar para a prova de amanhã."
+    ],
+    [
+     "must stop",
+     "Drivers must stop at the red light.",
+     "Motoristas devem parar no sinal vermelho."
+    ],
+    [
+     "don't have to",
+     "You don't have to cook today. Let's order pizza.",
+     "Você não precisa cozinhar hoje. Vamos pedir pizza."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Do you have to work this weekend?",
+     "Você tem que trabalhar neste fim de semana?"
+    ],
+    [
+     "Ben",
+     "Yes, I have to work on Saturday. My boss needs me.",
+     "Sim, tenho que trabalhar no sábado. Meu chefe precisa de mim."
+    ],
+    [
+     "Leo",
+     "And on Sunday?",
+     "E no domingo?"
+    ],
+    [
+     "Ben",
+     "On Sunday I don't have to do anything. I must rest!",
+     "No domingo não preciso fazer nada. Preciso descansar!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p><b>Mustn't</b> é a palavra da proibição: <i>You mustn't smoke here</i> (é proibido fumar aqui), <i>Students mustn't use phones in the test</i>. É a linguagem das placas, das regras da escola e dos avisos de segurança — forte, direta, sem negociação. A montagem segue o must: <b>mustn't + verbo puro</b>, sem to, sem conjugação. E aqui mora o contraste mais perigoso do A2, porque as duas frases parecem irmãs e significam coisas opostas: <b>mustn't</b> = proibido, não faça; <b>don't have to</b> = não precisa, faça se quiser. <i>You mustn't park here</i> (proibido estacionar) contra <i>You don't have to park here</i> (não precisa estacionar aqui, pode ir a outro lugar).</p><p>Por que essa confusão acontece? Porque em português 'não deve' cobre os dois sentidos, e o aluno traduz palavra por palavra. Em inglês, cada forma tem um emprego fixo: proibição mora no mustn't, liberdade mora no don't have to. Teste rápido de situação: placa na biblioteca <i>You mustn't talk loudly</i> — proibição. Professor liberando a turma: <i>You don't have to do exercise 5</i> — liberdade. Erros a evitar: ✗ <i>You mustn't to smoke</i> (sem to), ✗ usar mustn't para conselho leve (para isso existe shouldn't: <i>You shouldn't smoke</i> é conselho de saúde; <i>You mustn't smoke here</i> é regra do lugar). Escolher entre shouldn't e mustn't é escolher entre 'eu te aconselho' e 'a regra proíbe' — o ouvinte sente a diferença na hora.</p>",
+   "examples": [
+    [
+     "You mustn't smoke inside the hospital.",
+     "É proibido fumar dentro do hospital."
+    ],
+    [
+     "Students mustn't use phones during the test.",
+     "Os alunos não podem usar celular durante a prova."
+    ],
+    [
+     "You don't have to wait here. You can go home.",
+     "Você não precisa esperar aqui. Pode ir para casa."
+    ],
+    [
+     "We mustn't be late for the flight.",
+     "Não podemos nos atrasar para o voo."
+    ]
+   ],
+   "questions": [
+    [
+     "'You mustn't park here' significa…",
+     [
+      "É proibido estacionar aqui.",
+      "Não precisa estacionar aqui.",
+      "Estacione aqui, por favor."
+     ],
+     0,
+     "Mustn't é proibição: não faça."
+    ],
+    [
+     "Complete com liberdade (não precisa): You ___ do this exercise. It's optional.",
+     [
+      "mustn't",
+      "don't have to",
+      "shouldn't to"
+     ],
+     1,
+     "Don't have to = não precisa, é opcional. Mustn't seria proibição."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "You mustn't to talk in the library.",
+      "You mustn't talk in the library.",
+      "You mustn't talking in the library."
+     ],
+     1,
+     "Mustn't + verbo puro, sem to e sem -ing."
+    ],
+    [
+     "Conselho de saúde para um amigo que fuma. O mais adequado é…",
+     [
+      "You shouldn't smoke. It's bad for your health.",
+      "You mustn't smoke, it's the rule of my house.",
+      "You don't have to smoke here."
+     ],
+     0,
+     "Conselho leve pede shouldn't; mustn't é proibição de regra."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "mustn't smoke",
+     "You mustn't smoke on the bus.",
+     "É proibido fumar no ônibus."
+    ],
+    [
+     "mustn't be late",
+     "We mustn't be late for work tomorrow.",
+     "Não podemos nos atrasar para o trabalho amanhã."
+    ],
+    [
+     "don't have to wait",
+     "You don't have to wait for me.",
+     "Você não precisa me esperar."
+    ],
+    [
+     "mustn't touch",
+     "Children mustn't touch the medicine.",
+     "Crianças não podem tocar no remédio."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "Can I use my phone in the exam room?",
+     "Posso usar meu celular na sala de prova?"
+    ],
+    [
+     "Rafael",
+     "No, you mustn't. It's against the rules.",
+     "Não, é proibido. É contra as regras."
+    ],
+    [
+     "Maya",
+     "And do I have to bring a dictionary?",
+     "E preciso trazer dicionário?"
+    ],
+    [
+     "Rafael",
+     "No, you don't have to. The teacher gives us one.",
+     "Não, não precisa. A professora nos dá um."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Consulta médica em inglês segue um roteiro previsível — e isso é ótima notícia para o listening, porque você já sabe o que vem. O médico abre com <i>What's wrong?</i> ou <i>How can I help you?</i>; você descreve o sintoma (<i>I have a sore throat</i>); ele pergunta a duração (<i>How long have you felt like this?</i> — há quanto tempo você está assim?); e fecha com conselho e remédio (<i>You should rest. Take this medicine twice a day.</i>). As palavras-sinal para pescar: os sintomas da primeira aula, os números de frequência (<i>once a day</i> uma vez ao dia, <i>twice a day</i> duas vezes, <i>every eight hours</i> de oito em oito horas) e o should do conselho.</p><p>No diálogo, Sara está com <b>garganta inflamada e febre desde ontem</b>; o médico manda descansar, beber água e tomar o remédio <b>duas vezes ao dia</b>, e avisa que ela <b>não deve ir trabalhar</b> amanhã. Estratégia: na primeira escuta, responda só três perguntas — qual é o problema, desde quando, qual é o conselho? Se pegou essas três, você entendeu a consulta. Detalhe de ouvido: <i>twice</i> soa parecido com <i>two</i>, mas vem grudado em <i>a day</i>; e <i>shouldn't</i> na fala rápida quase perde o 't' final — o contexto (febre + trabalho) entrega o sentido. Anote frequência e duração como números, não como frases: <i>fever / since yesterday / medicine 2x day</i>.</p>",
+   "examples": [
+    [
+     "What's wrong? How can I help you?",
+     "O que houve? Como posso ajudar?"
+    ],
+    [
+     "I have a sore throat and a fever since yesterday.",
+     "Estou com a garganta inflamada e febre desde ontem."
+    ],
+    [
+     "Take this medicine twice a day.",
+     "Tome este remédio duas vezes ao dia."
+    ],
+    [
+     "You shouldn't go to work tomorrow.",
+     "Você não deveria ir trabalhar amanhã."
+    ]
+   ],
+   "questions": [
+    [
+     "No diálogo, qual é o problema de Sara?",
+     [
+      "Dor nas costas",
+      "Dor de dente",
+      "Garganta inflamada e febre"
+     ],
+     2,
+     "Ela diz: a sore throat and a fever."
+    ],
+    [
+     "Desde quando ela está assim?",
+     [
+      "Desde ontem",
+      "Desde a semana passada",
+      "Desde hoje de manhã"
+     ],
+     0,
+     "Ela responde since yesterday."
+    ],
+    [
+     "Com que frequência ela deve tomar o remédio?",
+     [
+      "Uma vez ao dia",
+      "Duas vezes ao dia",
+      "De hora em hora"
+     ],
+     1,
+     "O médico diz twice a day."
+    ],
+    [
+     "Qual conselho o médico dá sobre o trabalho?",
+     [
+      "Ela deve ir trabalhar normalmente.",
+      "Ela tem que trabalhar dobrado.",
+      "Ela não deveria ir trabalhar amanhã."
+     ],
+     2,
+     "You shouldn't go to work tomorrow."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "What's wrong?",
+     "What's wrong? You look pale.",
+     "O que houve? Você parece pálida."
+    ],
+    [
+     "twice a day",
+     "Take one pill twice a day.",
+     "Tome um comprimido duas vezes ao dia."
+    ],
+    [
+     "since yesterday",
+     "I have a cough since yesterday.",
+     "Estou com tosse desde ontem."
+    ],
+    [
+     "medicine",
+     "This medicine helps with the fever.",
+     "Este remédio ajuda com a febre."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "Good morning. What's wrong?",
+     "Bom dia. O que houve?"
+    ],
+    [
+     "Sara",
+     "I have a sore throat and a fever since yesterday.",
+     "Estou com a garganta inflamada e febre desde ontem."
+    ],
+    [
+     "Ben",
+     "You should rest and drink water. Take this medicine twice a day, and you shouldn't go to work tomorrow.",
+     "Você deveria descansar e beber água. Tome este remédio duas vezes ao dia e não deveria ir trabalhar amanhã."
+    ],
+    [
+     "Sara",
+     "Okay, doctor. Thank you very much.",
+     "Certo, doutor. Muito obrigada."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Textos de dicas de saúde têm formato próprio: título chamativo, frases curtas e muitos verbos de conselho. Leia este: <i>'Five tips for a healthy life. First, sleep seven or eight hours every night. You should go to bed early and you shouldn't use your phone in bed. Second, drink water during the day. Third, walk for thirty minutes every day — you don't have to run. Fourth, eat fruit and vegetables, and don't eat too much sugar. Finally, if you feel sick for more than three days, you should see a doctor.'</i> Repare na mistura de formas: imperativo direto (<i>sleep, drink, walk</i>), should para conselho e don't have to para tirar a pressão (<i>you don't have to run</i> — andar já basta).</p><p>Para ler esse tipo de texto rápido, use os <b>marcadores de ordem</b> como mapa: <i>first, second, third, finally</i> mostram onde cada dica começa. Números são âncoras de prova: <i>seven or eight hours, thirty minutes, three days</i> — questões de reading adoram perguntar exatamente esses detalhes, e a resposta está escrita, é só voltar e achar. Cuidado com a pegadinha clássica: o texto diz <i>you don't have to run</i> (não precisa correr); a alternativa errada troca para <i>you mustn't run</i> (proibido correr) — é o contraste da aula passada trabalhando dentro da leitura. Quem domina mustn't × don't have to não cai nessa.</p>",
+   "examples": [
+    [
+     "You should sleep seven or eight hours every night.",
+     "Você deveria dormir sete ou oito horas toda noite."
+    ],
+    [
+     "Walk for thirty minutes every day. You don't have to run.",
+     "Ande por trinta minutos todo dia. Você não precisa correr."
+    ],
+    [
+     "Don't eat too much sugar.",
+     "Não coma açúcar demais."
+    ],
+    [
+     "If you feel sick for more than three days, see a doctor.",
+     "Se você se sentir doente por mais de três dias, procure um médico."
+    ]
+   ],
+   "questions": [
+    [
+     "Segundo o texto, quantas horas devemos dormir?",
+     [
+      "Sete ou oito",
+      "Cinco ou seis",
+      "Dez"
+     ],
+     0,
+     "O texto diz seven or eight hours every night."
+    ],
+    [
+     "O que o texto diz sobre correr?",
+     [
+      "É proibido correr.",
+      "Você tem que correr todo dia.",
+      "Não precisa correr; andar basta."
+     ],
+     2,
+     "You don't have to run: liberdade, não proibição."
+    ],
+    [
+     "Quando o texto recomenda procurar um médico?",
+     [
+      "Depois de um dia doente",
+      "Se estiver doente por mais de três dias",
+      "Nunca"
+     ],
+     1,
+     "More than three days é o limite citado."
+    ],
+    [
+     "As palavras first, second e finally servem para…",
+     [
+      "fazer perguntas",
+      "negar as dicas",
+      "marcar a ordem das dicas no texto"
+     ],
+     2,
+     "São marcadores de ordem: o mapa do texto."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "healthy",
+     "Fruit and vegetables are part of a healthy life.",
+     "Frutas e vegetais fazem parte de uma vida saudável."
+    ],
+    [
+     "go to bed early",
+     "You should go to bed early tonight.",
+     "Você deveria ir para a cama cedo hoje à noite."
+    ],
+    [
+     "too much sugar",
+     "Don't eat too much sugar before bed.",
+     "Não coma açúcar demais antes de dormir."
+    ],
+    [
+     "feel sick",
+     "If you feel sick, stay home and rest.",
+     "Se você se sentir doente, fique em casa e descanse."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ava",
+     "I read some health tips today. Very simple.",
+     "Li umas dicas de saúde hoje. Bem simples."
+    ],
+    [
+     "Tom",
+     "What do they say?",
+     "O que elas dizem?"
+    ],
+    [
+     "Ava",
+     "Sleep eight hours, walk every day, and don't eat too much sugar.",
+     "Dormir oito horas, andar todo dia e não comer açúcar demais."
+    ],
+    [
+     "Tom",
+     "And you don't have to run. Walking is enough!",
+     "E não precisa correr. Andar já basta!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Dar conselho falando é uma dança de três passos: <b>acolher, aconselhar, oferecer</b>. Primeiro acolha, porque conselho sem empatia soa como bronca: <i>Oh no, I'm sorry to hear that</i> (sinto muito ouvir isso) ou <i>Poor you!</i> (coitado de você!). Depois aconselhe com o molde da unidade: <i>You should rest. You shouldn't work today.</i> Por fim, ofereça ajuda concreta, que é o que separa o conselho bonito do amigo de verdade: <i>Do you want me to buy your medicine?</i> (Quer que eu compre seu remédio?) ou <i>I can cook for you tonight.</i> Quem faz os três passos soa fluente mesmo com vocabulário simples.</p><p>Suavizadores que mudam o tom sem mudar o conteúdo: <b>maybe</b> no começo (<i>Maybe you should see a doctor</i> — talvez você devesse...), <b>why don't you...?</b> como sugestão leve (<i>Why don't you stay home today?</i>) e <b>I think</b> antes do should. E um limite importante de bom senso: conselho de amigo não é diagnóstico. Para sintomas fortes ou longos, a frase certa é sempre <i>You should see a doctor</i> — não invente remédio para os outros. Treine em voz alta com três situações: amigo com dor de cabeça, amigo cansado antes da prova, amigo com tosse. Para cada uma: uma frase de acolhimento, um should, um shouldn't e uma oferta. Doze frases e você domina a conversa.</p>",
+   "examples": [
+    [
+     "Oh no, I'm sorry to hear that. You should rest.",
+     "Ah, não, sinto muito. Você deveria descansar."
+    ],
+    [
+     "Why don't you stay home today?",
+     "Por que você não fica em casa hoje?"
+    ],
+    [
+     "Maybe you should see a doctor.",
+     "Talvez você devesse procurar um médico."
+    ],
+    [
+     "Do you want me to buy your medicine?",
+     "Quer que eu compre seu remédio?"
+    ]
+   ],
+   "questions": [
+    [
+     "Qual é a ordem natural ao dar um conselho falando?",
+     [
+      "Acolher, aconselhar, oferecer ajuda",
+      "Aconselhar, acolher, oferecer",
+      "Oferecer, mandar, acolher"
+     ],
+     0,
+     "Empatia primeiro, conselho depois, oferta de ajuda por fim."
+    ],
+    [
+     "Complete a sugestão leve: ___ stay home today?",
+     [
+      "You mustn't to",
+      "Why don't you",
+      "Should you to"
+     ],
+     1,
+     "Why don't you + verbo é a sugestão suave clássica."
+    ],
+    [
+     "Qual frase suaviza um conselho?",
+     [
+      "You should rest now!",
+      "Maybe you should rest a little.",
+      "Rest. Now."
+     ],
+     1,
+     "Maybe tira o peso de imposição do conselho."
+    ],
+    [
+     "Amigo com febre há quatro dias. O conselho certo é…",
+     [
+      "You should see a doctor.",
+      "inventar um remédio para ele",
+      "You mustn't be sick."
+     ],
+     0,
+     "Sintoma longo pede médico, não diagnóstico de amigo."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "I'm sorry to hear that",
+     "I'm sorry to hear that. Rest well.",
+     "Sinto muito ouvir isso. Descanse bem."
+    ],
+    [
+     "why don't you",
+     "Why don't you drink some tea?",
+     "Por que você não toma um chá?"
+    ],
+    [
+     "maybe",
+     "Maybe you should sleep early tonight.",
+     "Talvez você devesse dormir cedo hoje à noite."
+    ],
+    [
+     "I can help",
+     "I can help you with the shopping today.",
+     "Posso te ajudar com as compras hoje."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "I have a terrible headache today.",
+     "Estou com uma dor de cabeça terrível hoje."
+    ],
+    [
+     "Mia",
+     "Oh no, I'm sorry to hear that. You should rest.",
+     "Ah, não, sinto muito. Você deveria descansar."
+    ],
+    [
+     "Rafael",
+     "But I have to finish this work.",
+     "Mas tenho que terminar este trabalho."
+    ],
+    [
+     "Mia",
+     "Why don't you rest for an hour? I can help you after.",
+     "Por que você não descansa por uma hora? Posso te ajudar depois."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Mensagem para amigo doente é curta, quente e tem estrutura fixa de quatro movimentos: <b>saudação + reação, conselho, oferta, desejo de melhora</b>. Modelo pronto para adaptar: <i>'Hi, Leo! I heard you have a fever. I'm sorry to hear that. You should rest a lot and drink water. You shouldn't worry about work — I can help you with the report. Do you need anything from the pharmacy? Get well soon!'</i> Repare nas contrações (<i>I'm, shouldn't, don't</i>): em mensagem informal elas são o normal, e escrever tudo por extenso soa como documento oficial. E note o <i>I heard</i> (soube que...), abertura perfeita quando a notícia veio de outra pessoa.</p><p>As peças que você pode trocar sem quebrar a estrutura: o sintoma (<i>you have a cold / a headache / a sore throat</i>), o conselho (<i>sleep early / take your medicine / see a doctor</i>), a oferta (<i>I can buy food for you / help with your homework / walk your dog</i>) e o fechamento (<i>Get well soon!</i> é o clássico 'melhoras!'; <i>Take care!</i> é 'se cuida!'). Erros a revisar antes de enviar: should sem to, shouldn't com apóstrofo, e nada de mustn't para amigo — proibição soa como bronca; conselho carinhoso é shouldn't. Escreva sua versão com 5 a 7 frases para um amigo de verdade; mensagem real fixa melhor que exercício inventado.</p>",
+   "examples": [
+    [
+     "Hi! I heard you have a fever. I'm sorry to hear that.",
+     "Oi! Soube que você está com febre. Sinto muito."
+    ],
+    [
+     "You should rest a lot and drink water.",
+     "Você deveria descansar bastante e beber água."
+    ],
+    [
+     "Don't worry about work. I can help you.",
+     "Não se preocupe com o trabalho. Posso te ajudar."
+    ],
+    [
+     "Get well soon! Take care!",
+     "Melhoras! Se cuida!"
+    ]
+   ],
+   "questions": [
+    [
+     "Qual é a abertura ideal quando você soube da doença por outra pessoa?",
+     [
+      "You mustn't be sick.",
+      "Why are you sick?",
+      "I heard you have a fever."
+     ],
+     2,
+     "I heard (soube que) abre a mensagem com naturalidade."
+    ],
+    [
+     "Como se diz 'Melhoras!' em inglês?",
+     [
+      "Get well soon!",
+      "Be healthy now!",
+      "Good sick!"
+     ],
+     0,
+     "Get well soon é a expressão fixa para desejar melhora."
+    ],
+    [
+     "Numa mensagem carinhosa, o conselho negativo certo é…",
+     [
+      "You mustn't work.",
+      "You shouldn't worry about work.",
+      "You don't have to well."
+     ],
+     1,
+     "Shouldn't aconselha com carinho; mustn't soa como bronca."
+    ],
+    [
+     "Em mensagem informal, o mais natural é…",
+     [
+      "escrever tudo sem contrações",
+      "usar só letras maiúsculas",
+      "usar contrações como I'm e shouldn't"
+     ],
+     2,
+     "Contrações são o normal da escrita informal."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "I heard",
+     "I heard you have a cold. Rest well!",
+     "Soube que você está resfriado. Descanse bem!"
+    ],
+    [
+     "get well soon",
+     "Get well soon, my friend!",
+     "Melhoras, meu amigo!"
+    ],
+    [
+     "take care",
+     "Take care and sleep early tonight.",
+     "Se cuida e durma cedo hoje à noite."
+    ],
+    [
+     "pharmacy",
+     "Do you need anything from the pharmacy?",
+     "Você precisa de alguma coisa da farmácia?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Hi, Sara. I have a bad cold today.",
+     "Oi, Sara. Estou com um resfriado forte hoje."
+    ],
+    [
+     "Sara",
+     "Oh no! You should rest and drink hot tea.",
+     "Ah, não! Você deveria descansar e tomar chá quente."
+    ],
+    [
+     "Leo",
+     "I have to work, unfortunately.",
+     "Tenho que trabalhar, infelizmente."
+    ],
+    [
+     "Sara",
+     "You shouldn't work like that. I can help you. Get well soon!",
+     "Você não deveria trabalhar assim. Posso te ajudar. Melhoras!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Sua missão junta a unidade inteira num caso real: seu amigo <b>Ben tem prova amanhã, está com dor de cabeça, não dormiu bem e quer tomar café a noite toda para estudar</b>. Sua tarefa é ajudá-lo em inglês, falando ou escrevendo, usando as quatro ferramentas da unidade no lugar certo: <b>sintoma</b> reconhecido (<i>You have a headache because you didn't sleep</i>), <b>conselho</b> com should/shouldn't (<i>You should sleep early. You shouldn't drink coffee at night</i>), <b>obrigação</b> realista (<i>You have to study, but only for one hour</i>) e <b>liberdade</b> que alivia (<i>You don't have to study everything tonight</i>). Mustn't aqui só caberia como regra de verdade — e amigo não impõe regra, então provavelmente ele fica de fora. Saber onde cada forma <b>não</b> entra também é domínio.</p><p>Monte a ajuda em cinco movimentos: acolha (<i>Oh no, poor you!</i>), nomeie o problema, dê dois conselhos (um should, um shouldn't), alivie uma obrigação com don't have to e ofereça ajuda concreta (<i>I can study with you for an hour</i>). Feche com encorajamento: <i>You're going to be fine</i> (vai ficar tudo bem). Critério de sucesso da missão: quem ouve consegue listar o que Ben deveria fazer, o que deveria evitar e o que não precisa fazer. Se as três listas estão claras, você usou a gramática como ferramenta de verdade — que é exatamente o ponto do nível A2.</p>",
+   "examples": [
+    [
+     "You have a headache because you didn't sleep well.",
+     "Você está com dor de cabeça porque não dormiu bem."
+    ],
+    [
+     "You should sleep early and you shouldn't drink coffee at night.",
+     "Você deveria dormir cedo e não deveria tomar café à noite."
+    ],
+    [
+     "You don't have to study everything tonight.",
+     "Você não precisa estudar tudo hoje à noite."
+    ],
+    [
+     "I can study with you for an hour. You're going to be fine.",
+     "Posso estudar com você por uma hora. Vai ficar tudo bem."
+    ]
+   ],
+   "questions": [
+    [
+     "Na missão, qual frase alivia a pressão sobre Ben?",
+     [
+      "You don't have to study everything tonight.",
+      "You mustn't sleep tonight.",
+      "You have to study all night."
+     ],
+     0,
+     "Don't have to tira a obrigação e alivia."
+    ],
+    [
+     "Qual conselho combina com a situação?",
+     [
+      "You mustn't have a headache.",
+      "You should work all night.",
+      "You shouldn't drink coffee at night."
+     ],
+     2,
+     "Shouldn't + hábito ruim é o conselho certo aqui."
+    ],
+    [
+     "Por que mustn't provavelmente fica fora da missão?",
+     [
+      "Porque é difícil de pronunciar",
+      "Porque amigo aconselha, não impõe regra",
+      "Porque não existe em inglês"
+     ],
+     1,
+     "Mustn't é proibição de regra; entre amigos, shouldn't aconselha."
+    ],
+    [
+     "Qual é o fechamento encorajador da missão?",
+     [
+      "Good luck, goodbye forever.",
+      "You are sick.",
+      "You're going to be fine."
+     ],
+     2,
+     "You're going to be fine fecha com encorajamento."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "poor you",
+     "Oh no, poor you! Rest a little.",
+     "Ah, não, coitado de você! Descanse um pouco."
+    ],
+    [
+     "sleep early",
+     "You should sleep early before the test.",
+     "Você deveria dormir cedo antes da prova."
+    ],
+    [
+     "don't have to study",
+     "You don't have to study everything tonight.",
+     "Você não precisa estudar tudo hoje à noite."
+    ],
+    [
+     "be fine",
+     "Rest well and you're going to be fine.",
+     "Descanse bem e vai ficar tudo bem."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "I have a headache and a test tomorrow. I need coffee all night!",
+     "Estou com dor de cabeça e tenho prova amanhã. Preciso de café a noite toda!"
+    ],
+    [
+     "Ava",
+     "Oh no, poor you! You shouldn't drink coffee at night.",
+     "Ah, não, coitado! Você não deveria tomar café à noite."
+    ],
+    [
+     "Ben",
+     "But I have to study everything!",
+     "Mas tenho que estudar tudo!"
+    ],
+    [
+     "Ava",
+     "You don't have to study everything. Study one hour with me, then sleep early.",
+     "Você não precisa estudar tudo. Estude uma hora comigo e depois durma cedo."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>A unidade inteira cabe num mapa de <b>quatro forças</b>, e revisar é saber qual força cada situação pede. <b>Sintoma</b>: have a + dor (<i>I have a headache</i>), feel + sensação (<i>I feel dizzy</i>). <b>Conselho</b>: should/shouldn't + verbo puro — sugestão de quem se importa. <b>Obrigação</b>: have to (de fora, conjuga: has to, had to) e must (de quem fala ou da regra escrita, não conjuga). <b>Proibição × liberdade</b>: mustn't proíbe, don't have to libera — o par que mais confunde e mais importa. Antes de falar, pergunte: estou descrevendo, aconselhando, obrigando ou proibindo? A resposta escolhe a forma.</p><p>Clínica de erros final: ✗ <i>I am with headache</i> ✓ <i>I have a headache</i>; ✗ <i>You should to rest</i> ✓ <i>You should rest</i>; ✗ <i>She have to work</i> ✓ <i>She has to work</i>; ✗ <i>You mustn't to smoke</i> ✓ <i>You mustn't smoke</i>; e o campeão: trocar mustn't por don't have to muda proibição em liberdade. Teste de produção para fechar: imagine um amigo doente e produza 5 frases — um sintoma dele, um should, um shouldn't, um don't have to aliviando e uma oferta de ajuda com <i>I can...</i>. Se sair sem travar, você não decorou a unidade: você sabe usá-la.</p>",
+   "examples": [
+    [
+     "I have a sore throat and I feel tired.",
+     "Estou com a garganta inflamada e me sinto cansado."
+    ],
+    [
+     "You should rest and you shouldn't go to work.",
+     "Você deveria descansar e não deveria ir trabalhar."
+    ],
+    [
+     "You don't have to cook today. I can help you.",
+     "Você não precisa cozinhar hoje. Posso te ajudar."
+    ],
+    [
+     "Children mustn't touch this medicine.",
+     "Crianças não podem tocar neste remédio."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: She ___ to take the medicine twice a day.",
+     [
+      "has",
+      "have",
+      "musts"
+     ],
+     0,
+     "She pede has to; must nunca ganha -s."
+    ],
+    [
+     "Qual frase está correta?",
+     [
+      "You should to sleep early.",
+      "You should sleep early.",
+      "You shoulds sleep early."
+     ],
+     1,
+     "Should + verbo puro, sem to e sem -s."
+    ],
+    [
+     "Placa no hospital: 'You ___ smoke here.' (proibido)",
+     [
+      "don't have to",
+      "mustn't",
+      "shouldn't to"
+     ],
+     1,
+     "Proibição de regra pede mustn't."
+    ],
+    [
+     "'You don't have to come tomorrow' quer dizer…",
+     [
+      "Não precisa vir amanhã, mas pode.",
+      "É proibido vir amanhã.",
+      "Você deve vir amanhã."
+     ],
+     0,
+     "Don't have to é liberdade: não precisa."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "feel dizzy",
+     "I feel dizzy when I stand up fast.",
+     "Fico tonto quando levanto rápido."
+    ],
+    [
+     "shouldn't go",
+     "You shouldn't go to work with a fever.",
+     "Você não deveria ir trabalhar com febre."
+    ],
+    [
+     "has to",
+     "She has to rest for two days.",
+     "Ela tem que descansar por dois dias."
+    ],
+    [
+     "mustn't touch",
+     "You mustn't touch the hot pan.",
+     "Você não pode tocar na panela quente."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "I feel sick and I have a fever.",
+     "Estou passando mal e com febre."
+    ],
+    [
+     "Mia",
+     "You should stay home. You don't have to work today.",
+     "Você deveria ficar em casa. Não precisa trabalhar hoje."
+    ],
+    [
+     "Tom",
+     "But I have to finish the report.",
+     "Mas tenho que terminar o relatório."
+    ],
+    [
+     "Mia",
+     "I can finish it for you. Rest and get well soon!",
+     "Posso terminar para você. Descanse e melhoras!"
+    ]
+   ]
+  }
+ ]
+];
+
+// A2 aprofundado — Unidades 7 e 8 (índices 6 e 7): Viagens e serviços / Trabalho
+// Cada aula: explain (2 parágrafos, peça a peça + contraste certo x errado),
+// examples[4] = [inglês, português, porquê/nota], questions[4] = [pergunta, opções, índice da correta, gabarito comentado],
+// vocabUse[4] = [termo, significado, frase de uso, tradução], dialogue[4] = [personagem, inglês, português]
+const A2_DEEP_67 = [
+ [
+  {
+   "explain": "<p>Chegar a um hotel é montar uma frase com quatro peças, nesta ordem: <b>saudação + reserva + nome + duração</b>. <i>Hello, I have a reservation under Rafael.</i> = Olá, tenho uma reserva no nome de Rafael. Repare em <b>under + nome</b>: em inglês a reserva fica 'embaixo' do nome de quem reservou, não 'in the name'. Depois vem o quarto e o tempo: <i>I'd like a single room for two nights.</i> <b>A single room</b> é quarto individual, <b>a double room</b> é de casal; <b>for + duração</b> (<i>for two nights, for tonight</i>) responde 'por quanto tempo?', enquanto <b>at + hora</b> (<i>at seven</i>) responde 'a que horas?'. Misturar os dois é o erro clássico: <i>for seven o'clock</i> não faz sentido, porque sete horas é um ponto no relógio, não uma duração.</p><p>As perguntas que salvam a chegada são três moldes fixos: <i>Is breakfast included?</i> (o café está incluído? — <b>included</b> vem depois do substantivo, como um carimbo no preço), <i>What time is check-out?</i> e <i>Could I have the key, please?</i> Contraste: certo <i>I have a reservation for tonight</i>; errado <i>I have reserve for tonight</i> — <b>reserve</b> é o verbo 'reservar', e depois de <i>have</i> você precisa do substantivo <b>a reservation</b>. E certo <i>a room for two nights</i>; errado <i>a room by two nights</i> — duração de hospedagem sempre pede <b>for</b>.</p>",
+   "examples": [
+    [
+     "Hello, I have a reservation under Maya.",
+     "Olá, tenho uma reserva no nome de Maya.",
+     "Molde da chegada: have a reservation under + nome."
+    ],
+    [
+     "I'd like a double room for three nights.",
+     "Gostaria de um quarto de casal por três noites.",
+     "for + duração: for three nights, nunca at three nights."
+    ],
+    [
+     "Is breakfast included in the price?",
+     "O café da manhã está incluído no preço?",
+     "included depois do substantivo; in the price = no preço."
+    ],
+    [
+     "Check-out is at eleven, and your room is on the second floor.",
+     "O check-out é às onze, e seu quarto fica no segundo andar.",
+     "at + hora para check-out; on the second floor para andar."
+    ]
+   ],
+   "questions": [
+    [
+     "Você chega ao hotel. Qual frase abre o check-in do jeito certo?",
+     [
+      "Hello, I have reserve in my name.",
+      "Hello, I have a reservation under Leo.",
+      "Hello, I am reservation Leo."
+     ],
+     1,
+     "have a reservation under + nome. Reserve é verbo, não cabe depois de have."
+    ],
+    [
+     "Complete: I'd like a single room ___ two nights.",
+     [
+      "for",
+      "at",
+      "by"
+     ],
+     0,
+     "Duração pede for. At é para hora marcada: at seven."
+    ],
+    [
+     "A recepcionista pergunta o nome da reserva. Você responde:",
+     [
+      "In Sara.",
+      "On Sara name.",
+      "Under Sara."
+     ],
+     2,
+     "Under + nome é a fórmula fixa da reserva."
+    ],
+    [
+     "Você quer saber se precisa pagar o café à parte. Pergunta:",
+     [
+      "Breakfast is include?",
+      "Is breakfast included?",
+      "Has breakfast included it?"
+     ],
+     1,
+     "Is + substantivo + included? é o molde; include sem -d quebra a frase."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "a reservation",
+     "uma reserva",
+     "I have a reservation for tonight.",
+     "Tenho uma reserva para esta noite."
+    ],
+    [
+     "a single room",
+     "um quarto individual",
+     "A single room is cheaper than a double room.",
+     "Um quarto individual é mais barato que um de casal."
+    ],
+    [
+     "breakfast included",
+     "café da manhã incluído",
+     "Breakfast is included, so we don't pay extra.",
+     "O café está incluído, então não pagamos extra."
+    ],
+    [
+     "the key card",
+     "o cartão-chave",
+     "Your key card opens the door and the lift.",
+     "Seu cartão-chave abre a porta e o elevador."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "Hello, I have a reservation under Rafael, for two nights.",
+     "Olá, tenho uma reserva no nome de Rafael, por duas noites."
+    ],
+    [
+     "Ava",
+     "Welcome! A single room, is that right?",
+     "Bem-vindo! Um quarto individual, certo?"
+    ],
+    [
+     "Rafael",
+     "Yes. Is breakfast included?",
+     "Isso. O café da manhã está incluído?"
+    ],
+    [
+     "Ava",
+     "It is. Here's your key card — room 204, on the second floor.",
+     "Está sim. Aqui está seu cartão-chave — quarto 204, no segundo andar."
+    ]
+   ]
+  },
+  {
+   "explain": "<p><b>Would like</b> não é 'gostaria' de dicionário: é a ferramenta de pedir sem soar mandão. Ele tem dois moldes e só dois. Molde 1, pedir uma coisa: <b>I'd like + substantivo</b> — <i>I'd like a coffee / some water / the bill, please.</i> Molde 2, pedir para fazer algo: <b>I'd like to + verbo na base</b> — <i>I'd like to book a room / to pay by card.</i> A diferença é o <b>to</b>: ele só aparece antes de verbo. Por isso <i>I'd like to a coffee</i> está errado (coffee não é verbo) e <i>I'd like book a room</i> também (book é verbo e pede o to). Pense assim: coisa = sem to; ação = com to.</p><p>Não confunda com <b>I like</b>: <i>I like coffee</i> é gosto geral, verdade sobre você; <i>I'd like a coffee</i> é pedido de agora, neste balcão. E para oferecer, inverta: <i>Would you like some tea?</i> — responder <i>Yes, please</i> ou <i>No, thank you</i>. O parceiro do would like é <b>Could you + verbo na base...?</b> para pedir ação de outra pessoa: <i>Could you help me / repeat that / open the window, please?</i> Depois de could o verbo nunca ganha -s: certo <i>Could you help me?</i>, errado <i>Could you helps me?</i> — quem carrega a educação é o could, o verbo fica pelado.</p>",
+   "examples": [
+    [
+     "I'd like a ticket to the airport, please.",
+     "Gostaria de uma passagem para o aeroporto, por favor.",
+     "Coisa pedida: I'd like + substantivo, sem to."
+    ],
+    [
+     "I'd like to pay by card, please.",
+     "Gostaria de pagar no cartão, por favor.",
+     "Ação: I'd like to + verbo na base (pay)."
+    ],
+    [
+     "Would you like some water? — Yes, please.",
+     "Você gostaria de um pouco de água? — Sim, por favor.",
+     "Oferecer: Would you like...? some com incontável."
+    ],
+    [
+     "Could you repeat that slowly, please?",
+     "Você poderia repetir isso devagar, por favor?",
+     "Could you + verbo na base: repeat, sem -s."
+    ]
+   ],
+   "questions": [
+    [
+     "No balcão, você quer um quarto. O pedido educado e correto é:",
+     [
+      "I want room now.",
+      "I'd like to a room, please.",
+      "I'd like a room, please."
+     ],
+     2,
+     "I'd like + substantivo (a room). O to só entra antes de verbo."
+    ],
+    [
+     "Complete: I'd like ___ the bill by card.",
+     [
+      "pay",
+      "to pay",
+      "pays"
+     ],
+     1,
+     "Pay é ação, então I'd like to pay."
+    ],
+    [
+     "Alguém oferece: Would you like some tea? Você aceita com educação:",
+     [
+      "Yes, please.",
+      "Yes, I like tea in general.",
+      "I would tea."
+     ],
+     0,
+     "Yes, please aceita a oferta. I like tea fala de gosto geral, não responde ao pedido."
+    ],
+    [
+     "Qual pedido de ajuda está certo?",
+     [
+      "Could you helps me?",
+      "Could you to help me?",
+      "Could you help me, please?"
+     ],
+     2,
+     "Depois de could, verbo na base: help, sem -s e sem to."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "I'd like...",
+     "eu gostaria de... (pedido educado)",
+     "I'd like the menu, please.",
+     "Gostaria do cardápio, por favor."
+    ],
+    [
+     "Could you...?",
+     "você poderia...?",
+     "Could you call a taxi for me?",
+     "Você poderia chamar um táxi para mim?"
+    ],
+    [
+     "Excuse me",
+     "com licença",
+     "Excuse me, where is the station?",
+     "Com licença, onde fica a estação?"
+    ],
+    [
+     "How much is it?",
+     "quanto custa?",
+     "How much is it for two nights?",
+     "Quanto custa por duas noites?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Mia",
+     "Excuse me, I'd like a coffee, please.",
+     "Com licença, gostaria de um café, por favor."
+    ],
+    [
+     "Ben",
+     "Of course. Would you like some milk with it?",
+     "Claro. Gostaria de um pouco de leite junto?"
+    ],
+    [
+     "Mia",
+     "Yes, please. And could I pay by card?",
+     "Sim, por favor. E posso pagar no cartão?"
+    ],
+    [
+     "Ben",
+     "Sure. That's four dollars.",
+     "Claro. São quatro dólares."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Comprar passagem é responder a três perguntas: <b>para onde, quando, quanto</b>. Para onde: <i>a ticket <b>to</b> the city center / to the airport</i> — destino sempre com <b>to</b>. Quando: <i>the train <b>at</b> six thirty</i> ou <i>a ticket <b>for</b> the six thirty train</i>. Quanto: <i>How much is a ticket to the airport?</i> Note <b>how much</b> para preço (dinheiro não se conta em unidades na pergunta) contra <b>how many</b> para quantidade contável: <i>How many tickets do you need? — Two.</i> Trocar os dois — <i>How many is the ticket?</i> — é erro que denuncia tradução palavra por palavra.</p><p>Horário de transporte usa presente simples porque é tabela oficial, não opinião: <i>The train <b>leaves</b> at 6:30 and <b>arrives</b> at 8:15.</i> Para perguntar, entra o <b>does</b> e o verbo principal volta à base: <i>What time does the bus leave?</i> (nunca <i>does the bus leaves</i> — o -s já mora no does). E guarde o trio de status: <b>on time</b> (no horário), <b>delayed</b> (atrasado, o trem/voo), <b>cancelled</b> (cancelado). Pessoa atrasada é <i>late</i> — <i>I'm late</i>; o trem é <i>delayed</i>. Por fim, <i>How long does it take?</i> pergunta a duração da viagem, diferente de <i>What time...?</i>, que pergunta a hora no relógio.</p>",
+   "examples": [
+    [
+     "I'd like two tickets to the city center, please.",
+     "Gostaria de duas passagens para o centro, por favor.",
+     "ticket to + destino; two tickets no plural."
+    ],
+    [
+     "What time does the next train leave?",
+     "A que horas sai o próximo trem?",
+     "does + sujeito + verbo na base: leave, sem -s."
+    ],
+    [
+     "The train is delayed by twenty minutes.",
+     "O trem está atrasado em vinte minutos.",
+     "delayed by + tempo de atraso."
+    ],
+    [
+     "How long does the trip take? — About an hour.",
+     "Quanto tempo dura a viagem? — Cerca de uma hora.",
+     "How long = duração; what time = hora no relógio."
+    ]
+   ],
+   "questions": [
+    [
+     "Você quer o preço de uma passagem. Pergunta certa:",
+     [
+      "How much is a ticket to the airport?",
+      "How many is a ticket to the airport?",
+      "How much tickets to the airport?"
+     ],
+     0,
+     "Preço pede how much; how many conta itens: how many tickets?"
+    ],
+    [
+     "Complete: What time ___ the bus leave?",
+     [
+      "do leaves",
+      "is leave",
+      "does"
+     ],
+     2,
+     "Does carrega o -s; o verbo fica na base: leave."
+    ],
+    [
+     "O painel diz DELAYED. Isso significa que o trem está:",
+     [
+      "no horário",
+      "atrasado",
+      "cancelado"
+     ],
+     1,
+     "Delayed = atrasado. No horário é on time; cancelado é cancelled."
+    ],
+    [
+     "Você quer saber quanto dura a viagem, não a hora. Pergunta:",
+     [
+      "How long does it take?",
+      "What time does it take?",
+      "How many time takes?"
+     ],
+     0,
+     "How long pergunta duração."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "a ticket",
+     "uma passagem",
+     "A return ticket is cheaper than two singles.",
+     "Uma passagem de ida e volta é mais barata que duas só de ida."
+    ],
+    [
+     "the station",
+     "a estação",
+     "The station is five minutes from the hotel.",
+     "A estação fica a cinco minutos do hotel."
+    ],
+    [
+     "on time",
+     "no horário",
+     "The bus was on time today.",
+     "O ônibus estava no horário hoje."
+    ],
+    [
+     "delayed",
+     "atrasado (transporte)",
+     "Our flight is delayed, so let's have coffee.",
+     "Nosso voo está atrasado, então vamos tomar um café."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "Excuse me, I'd like a ticket to the airport, please.",
+     "Com licença, gostaria de uma passagem para o aeroporto, por favor."
+    ],
+    [
+     "Sara",
+     "The next train leaves at six thirty. Is that OK?",
+     "O próximo trem sai às seis e meia. Tudo bem?"
+    ],
+    [
+     "Tom",
+     "Yes. How much is it, and how long does it take?",
+     "Sim. Quanto custa, e quanto tempo leva?"
+    ],
+    [
+     "Sara",
+     "Twelve dollars. About forty minutes, if it's on time.",
+     "Doze dólares. Cerca de quarenta minutos, se estiver no horário."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Voltar ao restaurante no A2 é sair do 'quero isso' para controlar a refeição inteira. Começo: <i>A table for two, please</i> — <b>for + número de pessoas</b>. Pedido: repare no artigo. <i>I'd like <b>a</b> coffee</i> (um café qualquer) contra <i>I'd like <b>the</b> chicken, please</i> (o frango do cardápio, aquele prato específico que os dois estão vendo). Para acompanhar, <b>with / without</b>: <i>tea with milk, a salad without onion</i> — sem onion, sem artigo depois de without quando é ingrediente em geral. E água, sal, arroz são incontáveis: <i>some water</i>, nunca <i>a water</i> no pedido comum; se quer a garrafa, peça a garrafa: <i>a bottle of water</i>.</p><p>Durante a refeição, o molde é <b>Could we have...?</b> — <i>Could we have some more bread / the menu / a minute, please?</i> Note <b>some more</b> para 'mais um pouco'. No fim: <i>Could we have the bill, please?</i> (no inglês americano, <i>the check</i>). Perguntas de segurança que valem ouro: <i>Is service included?</i> e, se for o seu caso, <i>I'm allergic to nuts</i> — <b>allergic to</b>, sempre to. Contraste final: certo <i>I'd like to order now</i> (ação, com to); errado <i>I'd like order now</i>. E <i>Can I have the bill?</i> também é educado e comum — o que soa mal é o imperativo seco <i>Bring the bill</i>, que em inglês de serviço vira ordem a empregado.</p>",
+   "examples": [
+    [
+     "A table for two by the window, please.",
+     "Uma mesa para dois perto da janela, por favor.",
+     "for + pessoas; by the window = perto da janela."
+    ],
+    [
+     "I'd like the fish with rice, please.",
+     "Gostaria do peixe com arroz, por favor.",
+     "the fish = o prato do cardápio; with rice acompanha."
+    ],
+    [
+     "Could we have some more water, please?",
+     "Poderíamos ter mais um pouco de água, por favor?",
+     "Could we have + some more + incontável."
+    ],
+    [
+     "I'm allergic to nuts. Are there nuts in this?",
+     "Sou alérgico a nozes. Tem nozes nisso?",
+     "allergic to + alimento; pergunta antes de comer."
+    ]
+   ],
+   "questions": [
+    [
+     "Vocês são três. Ao entrar, você diz:",
+     [
+      "A table to three persons, please.",
+      "A table for three, please.",
+      "Three table, please."
+     ],
+     1,
+     "A table for + número de pessoas é o molde."
+    ],
+    [
+     "Pedido certo do prato do cardápio:",
+     [
+      "I'd like chicken the, please.",
+      "I'd like to chicken, please.",
+      "I'd like the chicken, please."
+     ],
+     2,
+     "The + prato específico; sem to antes de substantivo."
+    ],
+    [
+     "Você quer mais água na mesa. Frase educada:",
+     [
+      "Could we have some more water, please?",
+      "More water now.",
+      "Give waters."
+     ],
+     0,
+     "Could we have some more + incontável (water, sem -s)."
+    ],
+    [
+     "Para fechar a conta com educação:",
+     [
+      "Bring bill.",
+      "Could we have the bill, please?",
+      "Bill me now."
+     ],
+     1,
+     "Could we have the bill, please? é o molde; imperativo seco soa como ordem."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "a table for two",
+     "uma mesa para dois",
+     "We booked a table for two at eight.",
+     "Reservamos uma mesa para dois às oito."
+    ],
+    [
+     "the menu",
+     "o cardápio",
+     "Could I see the menu, please?",
+     "Posso ver o cardápio, por favor?"
+    ],
+    [
+     "without",
+     "sem",
+     "A coffee without sugar, please.",
+     "Um café sem açúcar, por favor."
+    ],
+    [
+     "the bill",
+     "a conta",
+     "The bill, please — and can I pay by card?",
+     "A conta, por favor — e posso pagar no cartão?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Good evening. A table for two, please.",
+     "Boa noite. Uma mesa para dois, por favor."
+    ],
+    [
+     "Ava",
+     "Of course. Here's the menu. Would you like some water?",
+     "Claro. Aqui está o cardápio. Gostariam de um pouco de água?"
+    ],
+    [
+     "Leo",
+     "Yes, please. And I'd like the chicken with rice.",
+     "Sim, por favor. E eu gostaria do frango com arroz."
+    ],
+    [
+     "Mia",
+     "The fish for me, without onion, please.",
+     "O peixe para mim, sem cebola, por favor."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Ouvir anúncio de estação não é entender cada palavra: é caçar <b>três números e um lugar</b> — hora, plataforma, atraso e destino. O anúncio segue sempre o mesmo esqueleto: <i>The train <b>to</b> [destino] will depart <b>from platform</b> [número] <b>at</b> [hora].</i> Se você já espera esse esqueleto, o ouvido só precisa preencher as lacunas. Treine ouvir os blocos: <i>platform nine</i>, <i>delayed by twenty minutes</i>, <i>the next train to...</i>. O resto — 'we are sorry for...' — é enchimento educado que você pode ignorar sem perder nada.</p><p>Os pares que confundem: <b>fifteen</b> (15) contra <b>fifty</b> (50) — o -teen tem a força no fim e um 'n' audível; na dúvida, confirme: <i>Sorry, fifteen or fifty?</i> <b>Depart</b> é sair (o trem parte), <b>arrive</b> é chegar; <i>departure</i> no painel é 'partidas'. E atenção ao <b>by</b> do atraso: <i>delayed <b>by</b> twenty minutes</i> diz quanto atrasou; <i>delayed <b>until</b> seven</i> diz até que horas empurrou. Contraste de uso real: certo <i>Our train is delayed, so we have time for coffee</i>; errado dizer <i>our train is late by platform</i> misturando as peças. Quando perder um pedaço, a frase de resgate é <i>Excuse me, which platform for the train to the airport?</i> — <b>which platform</b> pergunta qual, entre várias.</p>",
+   "examples": [
+    [
+     "The train to the airport will depart from platform nine.",
+     "O trem para o aeroporto partirá da plataforma nove.",
+     "Esqueleto do anúncio: to destino + from platform número."
+    ],
+    [
+     "We're sorry, the next train is delayed by fifteen minutes.",
+     "Pedimos desculpas, o próximo trem está atrasado em quinze minutos.",
+     "delayed by + quanto atrasou."
+    ],
+    [
+     "Excuse me, which platform for the city center?",
+     "Com licença, qual plataforma para o centro?",
+     "which platform = qual plataforma, entre várias."
+    ],
+    [
+     "Sorry, fifteen or fifty?",
+     "Desculpe, quinze ou cinquenta?",
+     "Confirmar número parecido é estratégia, não fraqueza."
+    ]
+   ],
+   "questions": [
+    [
+     "Você ouve: '...depart from platform nine at six thirty.' O que você captou?",
+     [
+      "Plataforma 6, saída às 9:30",
+      "Trem cancelado às 6:30",
+      "Plataforma 9, saída às 6:30"
+     ],
+     2,
+     "from platform nine = plataforma 9; at six thirty = hora."
+    ],
+    [
+     "'Delayed by twenty minutes' quer dizer:",
+     [
+      "atrasado em 20 minutos",
+      "sai da plataforma 20",
+      "chega às 20h"
+     ],
+     0,
+     "By depois de delayed mede o tamanho do atraso."
+    ],
+    [
+     "Você não entendeu se é 15 ou 50. Melhor reação:",
+     [
+      "Ficar quieto e torcer.",
+      "Sorry, fifteen or fifty?",
+      "Repetir fifty bem alto."
+     ],
+     1,
+     "Confirmar o número é a estratégia certa de listening."
+    ],
+    [
+     "Para perguntar a plataforma do seu trem:",
+     [
+      "What platform is airport train go?",
+      "Where platform train airport?",
+      "Which platform for the train to the airport?"
+     ],
+     2,
+     "Which platform for...? é o molde curto e claro."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "platform",
+     "plataforma",
+     "Wait on platform two, near the stairs.",
+     "Espere na plataforma dois, perto das escadas."
+    ],
+    [
+     "depart",
+     "partir, sair (transporte)",
+     "The bus departs at seven from gate five.",
+     "O ônibus parte às sete do portão cinco."
+    ],
+    [
+     "the next train",
+     "o próximo trem",
+     "We missed it, so let's take the next train.",
+     "Perdemos esse, então vamos pegar o próximo trem."
+    ],
+    [
+     "announcement",
+     "anúncio, aviso sonoro",
+     "Listen to the announcement — it's about our train.",
+     "Ouça o anúncio — é sobre o nosso trem."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "Listen — that's our train. Platform nine, right?",
+     "Ouça — é o nosso trem. Plataforma nove, certo?"
+    ],
+    [
+     "Tom",
+     "Wait, delayed by fifteen minutes. Fifteen, not fifty.",
+     "Espera, atrasado em quinze minutos. Quinze, não cinquenta."
+    ],
+    [
+     "Sara",
+     "Good, we have time for coffee, then.",
+     "Ótimo, temos tempo para um café, então."
+    ],
+    [
+     "Tom",
+     "Yes, but let's stay near platform nine.",
+     "Sim, mas vamos ficar perto da plataforma nove."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>E-mail de reserva se lê <b>escaneando</b>, não traduzindo linha a linha. Caçe nesta ordem: <b>datas</b> (check-in / check-out), <b>quarto</b> (single/double), <b>preço total</b> (total) e <b>o que está incluído</b> (included / not included). O esqueleto típico: <i>Dear Rafael, Thank you for your reservation. We are pleased to confirm a double room <b>from</b> Friday, June 5 <b>to</b> Sunday, June 7. Breakfast is included. Total: 180 dollars, pay at the hotel.</i> O par <b>from... to...</b> amarra o período inteiro; se você ler só uma coisa, leia esse par e confira se bate com a sua viagem.</p><p>As armadilhas de leitura: <b>pay at the hotel</b> (paga lá) contra <b>paid</b> (já pago) — uma letra muda quem deve quem. <b>Cancellation</b> com <i>free cancellation until June 3</i> diz até quando cancela sem custo; <i>until</i> é o limite. E <b>check-in from 2 p.m.</b> não é 'check-in às 14h em ponto', é 'a partir das 14h' — chegar às 15h está ótimo, às 11h talvez espere. Contraste de compreensão: se o e-mail diz <i>Breakfast is not included</i>, o certo é entender 'café à parte'; o <b>not</b> pequeno no meio inverte tudo, e é ele que o olho apressado pula. Estratégia: circule mentalmente todo <b>not, from, to, until, total</b> antes de decidir qualquer coisa.</p>",
+   "examples": [
+    [
+     "We are pleased to confirm your reservation.",
+     "Temos o prazer de confirmar sua reserva.",
+     "Frase-padrão de confirmação; pleased = satisfeitos."
+    ],
+    [
+     "A double room from Friday to Sunday.",
+     "Um quarto de casal de sexta a domingo.",
+     "from... to... amarra o período da estadia."
+    ],
+    [
+     "Free cancellation until June 3.",
+     "Cancelamento gratuito até 3 de junho.",
+     "until marca o limite do prazo."
+    ],
+    [
+     "Total: 180 dollars. Please pay at the hotel.",
+     "Total: 180 dólares. Por favor, pague no hotel.",
+     "pay at the hotel = ainda não pagou; paid = já pago."
+    ]
+   ],
+   "questions": [
+    [
+     "O e-mail diz: 'from Friday, June 5 to Sunday, June 7'. Você fica:",
+     [
+      "só na sexta",
+      "de sexta a domingo, duas noites",
+      "uma semana"
+     ],
+     1,
+     "From Friday to Sunday = sexta a domingo."
+    ],
+    [
+     "'Breakfast is not included' significa:",
+     [
+      "café não incluído, paga à parte",
+      "café incluído",
+      "café só no domingo"
+     ],
+     0,
+     "O not inverte: não incluído."
+    ],
+    [
+     "'Check-in from 2 p.m.' quer dizer que você pode chegar:",
+     [
+      "só exatamente às 14h",
+      "antes das 14h com certeza",
+      "a partir das 14h"
+     ],
+     2,
+     "From + hora = a partir de."
+    ],
+    [
+     "'Pay at the hotel' no e-mail indica que:",
+     [
+      "já está pago",
+      "você paga na chegada",
+      "é grátis"
+     ],
+     1,
+     "Pay at the hotel = pagar lá; paid seria já pago."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "to confirm",
+     "confirmar",
+     "Please confirm your arrival time.",
+     "Por favor, confirme seu horário de chegada."
+    ],
+    [
+     "total",
+     "total (valor final)",
+     "The total for three nights is 240 dollars.",
+     "O total por três noites é 240 dólares."
+    ],
+    [
+     "cancellation",
+     "cancelamento",
+     "Free cancellation is a big plus.",
+     "Cancelamento gratuito é uma grande vantagem."
+    ],
+    [
+     "until",
+     "até (limite)",
+     "You can cancel for free until Thursday.",
+     "Você pode cancelar grátis até quinta."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "The e-mail confirms a double room from Friday to Sunday.",
+     "O e-mail confirma um quarto de casal de sexta a domingo."
+    ],
+    [
+     "Leo",
+     "Is breakfast included?",
+     "O café da manhã está incluído?"
+    ],
+    [
+     "Maya",
+     "Yes, and we pay at the hotel — 180 dollars total.",
+     "Sim, e pagamos no hotel — 180 dólares no total."
+    ],
+    [
+     "Leo",
+     "Perfect. Free cancellation until Wednesday, too.",
+     "Perfeito. Cancelamento gratuito até quarta também."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Speaking de check-in é uma <b>sequência ensaiada</b>, e isso é boa notícia: você pode decorar a sua metade. A sua metade tem cinco falas: 1) <i>Hello, I have a reservation under [nome].</i> 2) Se pedirem documento: <i>Here's my passport.</i> — <b>here's</b> ao entregar algo na mão da pessoa. 3) Soletrar quando pedirem: <i>Could you spell your name, please?</i> é a pergunta deles; a sua resposta é letra por letra, devagar. 4) Perguntas práticas: <i>What time is breakfast? Is there Wi-Fi in the room?</i> 5) Fechar: <i>Thank you very much.</i> Quem domina essas cinco não trava, mesmo entendendo só metade do que o outro diz.</p><p>Dois detalhes de pronúncia que mudam a compreensão: <b>reservation</b> tem a força no meio (re-ser-VA-tion) e <b>included</b> termina com som de 'id' curto. E a frase de resgate universal: <i>Sorry, could you say that again slowly, please?</i> — pedir repetição devagar é normal até para nativo em saguão barulhento. Contraste: certo <i>Can I have a room on a quiet floor?</i> (posso ter um quarto num andar silencioso?); errado <i>I want quiet floor room</i> — sem artigo e sem molde, soa como lista de compras. Pedido com <b>Can I have...?</b> ou <b>I'd like...</b> sempre; imperativo puro, nunca, com quem está te atendendo.</p>",
+   "examples": [
+    [
+     "Hello, I have a reservation under Mia.",
+     "Olá, tenho uma reserva no nome de Mia.",
+     "Fala 1 da sequência: sempre igual, só muda o nome."
+    ],
+    [
+     "Here's my passport.",
+     "Aqui está meu passaporte.",
+     "Here's ao entregar algo na mão da pessoa."
+    ],
+    [
+     "Sorry, could you say that again slowly, please?",
+     "Desculpe, poderia dizer de novo devagar, por favor?",
+     "Frase de resgate quando não entendeu."
+    ],
+    [
+     "What time is breakfast, and is there Wi-Fi in the room?",
+     "A que horas é o café, e tem Wi-Fi no quarto?",
+     "Duas perguntas práticas numa fala só."
+    ]
+   ],
+   "questions": [
+    [
+     "A recepcionista pede seu documento. Você entrega dizendo:",
+     [
+      "Take passport.",
+      "Passport is here you.",
+      "Here's my passport."
+     ],
+     2,
+     "Here's + objeto é o molde de entregar."
+    ],
+    [
+     "Você não entendeu a resposta. Melhor fala:",
+     [
+      "Ficar em silêncio e sorrir.",
+      "Sorry, could you say that again slowly, please?",
+      "Repeat! Now!"
+     ],
+     1,
+     "Pedir repetição devagar é educado e funciona."
+    ],
+    [
+     "Você quer um andar silencioso. Pedido certo:",
+     [
+      "Can I have a room on a quiet floor, please?",
+      "I want quiet floor.",
+      "Give me silence room."
+     ],
+     0,
+     "Can I have...? + please mantém a educação."
+    ],
+    [
+     "'Could you spell your name?' pede para você:",
+     [
+      "mostrar o passaporte",
+      "pagar agora",
+      "soletrar seu nome"
+     ],
+     2,
+     "Spell = soletrar, letra por letra."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "check-in",
+     "entrada no hotel",
+     "Check-in starts at two in the afternoon.",
+     "O check-in começa às duas da tarde."
+    ],
+    [
+     "passport",
+     "passaporte",
+     "Keep your passport in your bag, not in the car.",
+     "Guarde seu passaporte na bolsa, não no carro."
+    ],
+    [
+     "quiet",
+     "silencioso, tranquilo",
+     "A quiet room helps me sleep well.",
+     "Um quarto silencioso me ajuda a dormir bem."
+    ],
+    [
+     "again slowly",
+     "de novo, devagar",
+     "Please say the number again slowly.",
+     "Por favor, diga o número de novo, devagar."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Mia",
+     "Hello, I have a reservation under Mia, for two nights.",
+     "Olá, tenho uma reserva no nome de Mia, por duas noites."
+    ],
+    [
+     "Ben",
+     "Welcome, Mia. Could I see your passport, please?",
+     "Bem-vinda, Mia. Posso ver seu passaporte, por favor?"
+    ],
+    [
+     "Mia",
+     "Here's my passport. What time is breakfast?",
+     "Aqui está meu passaporte. A que horas é o café?"
+    ],
+    [
+     "Ben",
+     "From seven to ten. Your room is on a quiet floor.",
+     "Das sete às dez. Seu quarto fica num andar silencioso."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Mensagem de reserva boa é curta e responde tudo antes de perguntarem. Esqueleto de quatro linhas: <b>saudação</b> (<i>Hello,</i>), <b>pedido com datas e pessoas</b> (<i>I'd like to book a double room <b>for two people</b>, <b>from</b> Friday, June 5 <b>to</b> Sunday, June 7.</i>), <b>uma ou duas perguntas</b> (<i>Is breakfast included? Is there parking near the hotel?</i>) e <b>fecho</b> (<i>Please let me know the total price. Thank you, Rafael</i>). Note as peças: <b>book</b> é o verbo reservar, então entra o <b>to</b>: <i>I'd like <b>to book</b></i>; <b>for two people</b> diz quantas pessoas (people é o plural natural; <i>persons</i> soa jurídico); e <b>let me know</b> é 'me avise/me diga', a frase que pede resposta sem mandar.</p><p>Contrastes que derrubam a mensagem: certo <i>from June 5 to June 7</i>; errado <i>between June 5 and 7 for sleep</i> — between serve para 'entre', não para período de reserva. Certo <i>for two nights</i>; errado <i>for two night</i> — depois de número maior que um, substantivo no plural, sempre. E datas: escreva o mês por extenso (<i>June 5</i>) porque 05/06 é 5 de junho para um e 6 de maio para outro. Por fim, tom: mensagem de reserva não precisa de 'Dear Sir or Madam' de carta antiga; <i>Hello,</i> + frases claras + <i>Thank you</i> é educado e moderno. Uma pergunta por frase, e quem lê responde tudo de uma vez.</p>",
+   "examples": [
+    [
+     "I'd like to book a double room for two people.",
+     "Gostaria de reservar um quarto de casal para duas pessoas.",
+     "to book (ação) + for two people (quantas pessoas)."
+    ],
+    [
+     "From Friday, June 5 to Sunday, June 7.",
+     "De sexta, 5 de junho, a domingo, 7 de junho.",
+     "Mês por extenso evita confusão de data."
+    ],
+    [
+     "Is there parking near the hotel?",
+     "Tem estacionamento perto do hotel?",
+     "Is there...? pergunta se existe."
+    ],
+    [
+     "Please let me know the total price.",
+     "Por favor, me diga o preço total.",
+     "let me know = me avise, pede resposta com educação."
+    ]
+   ],
+   "questions": [
+    [
+     "Abertura de mensagem de reserva correta:",
+     [
+      "Hello, I'd like to book a room for two nights.",
+      "I want room sleep two night.",
+      "Book me room please now."
+     ],
+     0,
+     "I'd like to book + for two nights (plural)."
+    ],
+    [
+     "Como escrever o período sem ambiguidade?",
+     [
+      "05/06 - 07/06",
+      "between 5 and 7 sleep",
+      "from June 5 to June 7"
+     ],
+     2,
+     "Mês por extenso + from... to..."
+    ],
+    [
+     "Complete: a double room for two ___.",
+     [
+      "person",
+      "people",
+      "peoples"
+     ],
+     1,
+     "People é o plural natural de pessoa."
+    ],
+    [
+     "Para pedir a resposta com o preço:",
+     [
+      "Please let me know the total price.",
+      "Answer price now.",
+      "Tell price me."
+     ],
+     0,
+     "Please let me know... é o molde educado."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "to book",
+     "reservar",
+     "I'd like to book a table for tonight.",
+     "Gostaria de reservar uma mesa para esta noite."
+    ],
+    [
+     "parking",
+     "estacionamento",
+     "Parking is free for guests.",
+     "O estacionamento é gratuito para hóspedes."
+    ],
+    [
+     "let me know",
+     "me avise, me diga",
+     "Let me know if you need a taxi.",
+     "Me avise se precisar de um táxi."
+    ],
+    [
+     "near",
+     "perto de",
+     "Is there a station near the hotel?",
+     "Tem uma estação perto do hotel?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "I wrote to the hotel: a double room from June 5 to June 7.",
+     "Escrevi para o hotel: um quarto de casal de 5 a 7 de junho."
+    ],
+    [
+     "Tom",
+     "Did you ask about breakfast and parking?",
+     "Você perguntou sobre café e estacionamento?"
+    ],
+    [
+     "Sara",
+     "Yes, and I asked them to let me know the total.",
+     "Sim, e pedi para me dizerem o total."
+    ],
+    [
+     "Tom",
+     "Perfect. Short and clear.",
+     "Perfeito. Curto e claro."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>A missão junta a unidade inteira numa viagem só, e o que costura as cenas são os <b>conectores de sequência</b>: <i><b>First</b>, I take the train to the city. <b>Then</b> I check in at the hotel. <b>After that</b>, we have dinner. <b>Finally</b>, we go back to the room.</i> Sem eles, você tem frases soltas; com eles, tem história. Repare que depois de <i>first/then/finally</i> vem vírgula e a frase normal, sujeito + verbo. E os horários continuam no presente simples de tabela: <i>The train leaves at six</i>, mesmo falando do plano de amanhã — horário oficial não muda de tempo verbal.</p><p>A parte que separa turista perdido de turista resolvido é o <b>plano B em inglês</b>: quando algo atrasa, você precisa de três frases — o problema (<i>My train is delayed.</i>), o pedido (<i>Could you help me, please?</i>) e a alternativa (<i>Is there a later train / a bus to the airport?</i>). <b>Later</b> é 'mais tarde' comparando com o horário original. Contraste: certo <i>Is there another train tonight?</i>; errado <i>Has another train tonight?</i> — existência se pergunta com <b>is there / are there</b>, não com have. Monte sua viagem completa falando em voz alta: transporte, hotel, restaurante, um problema e a solução. Se travar numa cena, é exatamente aquela frase que volta para a revisão.</p>",
+   "examples": [
+    [
+     "First, I take the train. Then I check in at the hotel.",
+     "Primeiro, pego o trem. Depois faço check-in no hotel.",
+     "First/then costuram a sequência da viagem."
+    ],
+    [
+     "After dinner, we go back to the hotel.",
+     "Depois do jantar, voltamos para o hotel.",
+     "After + substantivo; go back = voltar."
+    ],
+    [
+     "My train is delayed. Is there a later train?",
+     "Meu trem está atrasado. Tem um trem mais tarde?",
+     "Problema + alternativa: o plano B em duas frases."
+    ],
+    [
+     "Finally, we have breakfast and check out at eleven.",
+     "Por fim, tomamos café e fazemos check-out às onze.",
+     "Finally fecha a sequência."
+    ]
+   ],
+   "questions": [
+    [
+     "Ordem certa para contar a viagem:",
+     [
+      "Finally I take the train. First I sleep.",
+      "First I take the train. Then I check in. Finally, dinner.",
+      "Then first finally train hotel."
+     ],
+     1,
+     "First → then → finally, nessa ordem."
+    ],
+    [
+     "Seu trem atrasou e você quer alternativa. Pergunta certa:",
+     [
+      "Has another train tonight?",
+      "Another train is have?",
+      "Is there another train tonight?"
+     ],
+     2,
+     "Existência: Is there...?"
+    ],
+    [
+     "'A later train' é um trem:",
+     [
+      "mais tarde",
+      "mais cedo",
+      "mais rápido com certeza"
+     ],
+     0,
+     "Later = mais tarde que o horário original."
+    ],
+    [
+     "Horário oficial de amanhã se diz:",
+     [
+      "The train will leaves at six tomorrow.",
+      "The train leaves at six tomorrow.",
+      "The train leave at six tomorrow."
+     ],
+     1,
+     "Tabela usa presente simples: leaves, com -s."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "first / then / finally",
+     "primeiro / depois / por fim",
+     "First coffee, then work, finally rest.",
+     "Primeiro café, depois trabalho, por fim descanso."
+    ],
+    [
+     "check in / check out",
+     "fazer entrada / saída do hotel",
+     "We check in at two and check out at eleven.",
+     "Fazemos check-in às duas e check-out às onze."
+    ],
+    [
+     "another",
+     "outro, mais um",
+     "Is there another bus tonight?",
+     "Tem outro ônibus esta noite?"
+    ],
+    [
+     "go back",
+     "voltar",
+     "After the film, we go back home.",
+     "Depois do filme, voltamos para casa."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "First, the train to the city. Then check-in at the hotel.",
+     "Primeiro, o trem para a cidade. Depois, check-in no hotel."
+    ],
+    [
+     "Maya",
+     "And dinner? I'd like a table for two near the hotel.",
+     "E o jantar? Gostaria de uma mesa para dois perto do hotel."
+    ],
+    [
+     "Rafael",
+     "Good. If the train is delayed, we take a later one.",
+     "Bom. Se o trem atrasar, pegamos um mais tarde."
+    ],
+    [
+     "Maya",
+     "Finally, breakfast included and check-out at eleven.",
+     "Por fim, café incluído e check-out às onze."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Revisão boa não é reler: é <b>testar os moldes sem olhar</b>. A unidade inteira cabe em seis moldes. 1) <i>I have a reservation under [nome].</i> 2) <i>I'd like + coisa / I'd like to + ação.</i> 3) <i>Could you + verbo na base...?</i> 4) <i>How much is...? / How long does it take?</i> 5) <i>Is breakfast / service included?</i> 6) <i>Is there...?</i> para existência. Cubra as respostas, monte cada molde com um exemplo seu — seu nome, sua cidade, seu prato — e fale em voz alta. O que sair sem travar está aprendido; o que travar é o seu mapa de estudo, não um fracasso.</p><p>Clínica dos erros que mais aparecem: <i>I'd like to a coffee</i> (to antes de coisa — tire o to), <i>Could you helps me?</i> (-s depois de could — verbo na base), <i>How many is the ticket?</i> (preço é how much), <i>a room at two nights</i> (duração é for), <i>Has a station near here?</i> (existência é is there). Repare no padrão: quase todo erro é uma peça certa no lugar errado, não falta de vocabulário. Por isso a correção é mover a peça, não decorar palavra nova. Feche simulando a viagem inteira em um minuto: balcão do hotel, bilheteria, restaurante e um atraso. Um minuto sem português é a sua avaliação real da unidade.</p>",
+   "examples": [
+    [
+     "I'd like a room for tonight, please.",
+     "Gostaria de um quarto para esta noite, por favor.",
+     "Molde 2: I'd like + coisa, for + duração."
+    ],
+    [
+     "Could you help me with my bag?",
+     "Você poderia me ajudar com minha mala?",
+     "Molde 3: could you + verbo na base."
+    ],
+    [
+     "How much is a ticket, and how long does it take?",
+     "Quanto custa uma passagem, e quanto tempo leva?",
+     "Molde 4: preço e duração, duas perguntas diferentes."
+    ],
+    [
+     "Is there a station near the hotel?",
+     "Tem uma estação perto do hotel?",
+     "Molde 6: is there para existência."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual frase está totalmente certa?",
+     [
+      "I'd like to a coffee, please.",
+      "I like would a coffee.",
+      "I'd like a coffee, please."
+     ],
+     2,
+     "Coisa pedida não leva to."
+    ],
+    [
+     "Corrija mentalmente: 'Could you helps me?' O erro é:",
+     [
+      "helps devia ser help, verbo na base",
+      "could está errado",
+      "falta o please"
+     ],
+     0,
+     "Depois de could, verbo sem -s."
+    ],
+    [
+     "Complete a chegada: I have a reservation ___ Ben, for ___ nights.",
+     [
+      "in / at two",
+      "under / two",
+      "on / at two"
+     ],
+     1,
+     "Under + nome; for two nights seria a duração — aqui two completa o número."
+    ],
+    [
+     "Você quer saber se existe farmácia perto. Pergunta:",
+     [
+      "Has a pharmacy near here?",
+      "Pharmacy is near here have?",
+      "Is there a pharmacy near here?"
+     ],
+     2,
+     "Existência se pergunta com is there."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "under (a name)",
+     "no nome de",
+     "The table is under Sara.",
+     "A mesa está no nome de Sara."
+    ],
+    [
+     "included",
+     "incluído",
+     "Is parking included in the price?",
+     "O estacionamento está incluído no preço?"
+    ],
+    [
+     "on time / delayed",
+     "no horário / atrasado",
+     "The train was delayed, but the bus was on time.",
+     "O trem atrasou, mas o ônibus estava no horário."
+    ],
+    [
+     "the bill",
+     "a conta",
+     "Could we have the bill, please?",
+     "Poderíamos ter a conta, por favor?"
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Quick test: I'd like a ticket to the airport. How much is it?",
+     "Teste rápido: gostaria de uma passagem para o aeroporto. Quanto custa?"
+    ],
+    [
+     "Sara",
+     "Good. And at the hotel?",
+     "Bom. E no hotel?"
+    ],
+    [
+     "Leo",
+     "I have a reservation under Leo. Is breakfast included?",
+     "Tenho uma reserva no nome de Leo. O café está incluído?"
+    ],
+    [
+     "Sara",
+     "Perfect — no mistakes. You're ready to travel.",
+     "Perfeito — sem erros. Você está pronto para viajar."
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "explain": "<p>Falar do trabalho começa separando duas palavras que o português mistura: <b>job</b> é o cargo, contável (<i>a job, my job</i>); <b>work</b> é o trabalho em geral e o verbo trabalhar, incontável — nunca <i>a work</i>. Daí os moldes: <i>I work <b>as</b> a nurse</i> (como enfermeiro — as + profissão, com artigo), <i>I work <b>at</b> a hospital</i> (no lugar), <i>I work <b>for</b> a small company</i> (para a empresa que paga). Três preposições, três perguntas: as = fazendo o quê, at = onde, for = para quem. E profissão depois de <i>be</i> sempre com artigo: <i>She is <b>a</b> teacher</i>, nunca <i>she is teacher</i> — em inglês, cargo é uma coisa que você é 'um' dela.</p><p>Para as tarefas, presente simples de rotina com verbos de ação: <i>I answer e-mails, I help customers, I write reports.</i> E a frase que resume responsabilidade: <i>I'm responsible <b>for</b> the schedule / for answering e-mails.</i> Note: depois de <b>responsible for</b>, se vier verbo, ele ganha <b>-ing</b> — <i>responsible for answering</i>, nunca <i>for answer</i>. Contraste completo: certo <i>He works as a driver for a delivery company</i>; errado <i>He works like driver in a company of delivery</i> — <b>like</b> compara ('parecido com'), quem diz a função é <b>as</b>. Monte a sua apresentação em três frases: cargo com as, lugar com at/for, e uma tarefa com responsible for.</p>",
+   "examples": [
+    [
+     "I work as a nurse at a hospital.",
+     "Trabalho como enfermeira em um hospital.",
+     "as + profissão; at + lugar."
+    ],
+    [
+     "She works for a small company in the city center.",
+     "Ela trabalha para uma empresa pequena no centro.",
+     "for + empresa; works com -s para she."
+    ],
+    [
+     "I'm responsible for answering customer e-mails.",
+     "Sou responsável por responder e-mails de clientes.",
+     "responsible for + verbo-ing."
+    ],
+    [
+     "I am busy at work, but I like my job.",
+     "Estou ocupado no trabalho, mas gosto do meu cargo.",
+     "job contável (my job); work geral, sem artigo."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: He works ___ a driver.",
+     [
+      "like",
+      "as",
+      "for a"
+     ],
+     1,
+     "Função/cargo pede as: work as a driver."
+    ],
+    [
+     "Qual está certa?",
+     [
+      "She is a teacher.",
+      "She is teacher.",
+      "She is the teacher job."
+     ],
+     0,
+     "Profissão depois de be leva a/an."
+    ],
+    [
+     "Complete: I'm responsible ___ the schedule.",
+     [
+      "of",
+      "to",
+      "for"
+     ],
+     2,
+     "Responsible for é a combinação fixa."
+    ],
+    [
+     "Complete: I work ___ a bank in my town. (lugar)",
+     [
+      "as",
+      "at",
+      "like"
+     ],
+     1,
+     "Lugar de trabalho: at a bank. As seria o cargo."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "a meeting",
+     "uma reunião",
+     "We have a meeting at ten every Monday.",
+     "Temos uma reunião às dez toda segunda."
+    ],
+    [
+     "a task",
+     "uma tarefa",
+     "This task is small, but important.",
+     "Esta tarefa é pequena, mas importante."
+    ],
+    [
+     "responsible for",
+     "responsável por",
+     "Who is responsible for the keys?",
+     "Quem é responsável pelas chaves?"
+    ],
+    [
+     "a deadline",
+     "um prazo (final)",
+     "The deadline is Friday, so let's start today.",
+     "O prazo é sexta, então vamos começar hoje."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "What do you do, Ava?",
+     "O que você faz, Ava?"
+    ],
+    [
+     "Ava",
+     "I work as a designer for a small company.",
+     "Trabalho como designer para uma empresa pequena."
+    ],
+    [
+     "Tom",
+     "What are your tasks?",
+     "Quais são suas tarefas?"
+    ],
+    [
+     "Ava",
+     "I design pages and I'm responsible for the weekly report.",
+     "Desenho páginas e sou responsável pelo relatório semanal."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Advérbio de modo responde <b>como</b> a ação acontece, e a regra de formação é quase sempre <b>adjetivo + -ly</b>: <i>careful → carefully, quick → quickly, slow → slowly, quiet → quietly</i>. Dois ajustes de escrita: adjetivo terminado em <b>-y</b> troca para <b>-ily</b> (<i>easy → easily, happy → happily</i>) e <i>good</i> vira <b>well</b> — <i>She speaks English <b>well</b></i>, nunca <i>goodly</i> nem <i>speaks good</i> no inglês cuidado. E três rebeldes que não ganham -ly: <b>fast</b> (<i>drive fast</i>), <b>hard</b> (<i>work hard</i> = trabalhar muito) e <b>late</b>. Cuidado com a armadilha: <b>hardly</b> não é 'duramente', é 'quase não' — <i>I hardly sleep</i> = quase não durmo. Trocar hard por hardly inverte o elogio.</p><p>A posição: o advérbio vai <b>depois do verbo</b> ou <b>depois do objeto</b>, nunca entre verbo e objeto. Certo: <i>She speaks English <b>well</b>. Please drive <b>carefully</b>. He finished the task <b>quickly</b>.</i> Errado: <i>She speaks well English</i> — o objeto (English) fica colado no verbo, o modo vem depois. E não confunda adjetivo com advérbio: <i>She is <b>careful</b></i> descreve ela (depois de be, adjetivo); <i>She works <b>carefully</b></i> descreve o jeito de trabalhar. Teste rápido: se a palavra descreve a pessoa ou coisa, adjetivo; se descreve a ação, advérbio com -ly.</p>",
+   "examples": [
+    [
+     "Please speak slowly — I'm learning English.",
+     "Por favor, fale devagar — estou aprendendo inglês.",
+     "slow → slowly; depois do verbo speak."
+    ],
+    [
+     "She answers e-mails quickly and carefully.",
+     "Ela responde e-mails rápida e cuidadosamente.",
+     "Dois advérbios depois do objeto e-mails."
+    ],
+    [
+     "He works hard every day.",
+     "Ele trabalha muito todos os dias.",
+     "hard sem -ly significa 'muito, com esforço'."
+    ],
+    [
+     "You speak English very well!",
+     "Você fala inglês muito bem!",
+     "good → well; well depois do objeto English."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: Please listen ___.",
+     [
+      "careful",
+      "carefulness",
+      "carefully"
+     ],
+     2,
+     "Modo da ação listen pede advérbio: carefully."
+    ],
+    [
+     "Qual está certa?",
+     [
+      "She speaks well English.",
+      "She speaks English well.",
+      "She speaks English goodly."
+     ],
+     1,
+     "Objeto colado no verbo; well depois. Goodly não existe nesse uso."
+    ],
+    [
+     "'He works hard' significa que ele:",
+     [
+      "trabalha muito",
+      "quase não trabalha",
+      "trabalha devagar"
+     ],
+     0,
+     "Hard = com esforço. Quase não seria hardly."
+    ],
+    [
+     "Advérbio de easy:",
+     [
+      "easyly",
+      "easiness",
+      "easily"
+     ],
+     2,
+     "Terminado em -y vira -ily: easily."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "carefully",
+     "cuidadosamente, com cuidado",
+     "Read the e-mail carefully before you answer.",
+     "Leia o e-mail com cuidado antes de responder."
+    ],
+    [
+     "quickly",
+     "rapidamente",
+     "She finished the report quickly.",
+     "Ela terminou o relatório rapidamente."
+    ],
+    [
+     "well",
+     "bem",
+     "Sleep well and work well tomorrow.",
+     "Durma bem e trabalhe bem amanhã."
+    ],
+    [
+     "hard",
+     "muito, com esforço",
+     "They study hard for the test.",
+     "Eles estudam muito para a prova."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "Please check this report carefully.",
+     "Por favor, confira este relatório com cuidado."
+    ],
+    [
+     "Mia",
+     "OK. I can finish it quickly, but checking carefully is better.",
+     "OK. Posso terminar rápido, mas conferir com cuidado é melhor."
+    ],
+    [
+     "Ben",
+     "Exactly. Quality first — you always work well.",
+     "Exatamente. Qualidade primeiro — você sempre trabalha bem."
+    ],
+    [
+     "Mia",
+     "Thanks! I'll send it before five.",
+     "Obrigada! Vou enviar antes das cinco."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Pronome objeto é a palavra que recebe a ação, e ele só aparece <b>depois do verbo ou depois de preposição</b>. O mapa completo, sujeito → objeto: <i>I → <b>me</b>, you → <b>you</b>, he → <b>him</b>, she → <b>her</b>, it → <b>it</b>, we → <b>us</b>, they → <b>them</b></i>. A frase-modelo: <i>She helps <b>them</b> every day</i> — them são as pessoas ajudadas. Se trocar pela forma de sujeito, quebra: <i>She helps they</i> é impossível em inglês, porque depois do verbo não cabe sujeito. Pense em duas cadeiras: antes do verbo senta o sujeito (I, he, she, they); depois do verbo, o objeto (me, him, her, them). Quem senta na cadeira errada é detectado na hora.</p><p>Depois de preposição, mesma regra: <i>for <b>him</b>, with <b>her</b>, to <b>us</b>, about <b>them</b></i> — <i>This e-mail is for her</i>, nunca <i>for she</i>. Duas confusões clássicas do brasileiro: <b>her</b> é 'ela' objeto (<i>I know her</i>) e também 'dela' antes de substantivo (<i>her job</i>) — o que decide é o que vem depois: verbo antes = objeto; substantivo depois = posse. E <b>it</b> serve para coisa e animal em geral: <i>I like the report. I sent <b>it</b> yesterday.</i> Contraste final: certo <i>Tom helps Mia, and Mia helps <b>him</b></i>; errado <i>Mia helps he</i>. Se a pessoa faz a ação, forma de sujeito; se recebe, forma de objeto.</p>",
+   "examples": [
+    [
+     "She helps them every day.",
+     "Ela ajuda eles todos os dias.",
+     "them depois do verbo helps: quem recebe a ajuda."
+    ],
+    [
+     "Please send the file to me.",
+     "Por favor, envie o arquivo para mim.",
+     "to + me: depois de preposição, objeto."
+    ],
+    [
+     "I know him — he works with us.",
+     "Eu conheço ele — ele trabalha conosco.",
+     "him objeto de know; us depois de with."
+    ],
+    [
+     "The report is ready. I sent it this morning.",
+     "O relatório está pronto. Enviei ele esta manhã.",
+     "it para coisa já mencionada."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: Tom is busy. Please help ___.",
+     [
+      "him",
+      "he",
+      "his"
+     ],
+     0,
+     "Depois do verbo help, objeto: him."
+    ],
+    [
+     "Complete: This message is for ___. (ela)",
+     [
+      "she",
+      "hers job",
+      "her"
+     ],
+     2,
+     "Depois de for, objeto: her."
+    ],
+    [
+     "Qual está certa?",
+     [
+      "They help we.",
+      "They help us.",
+      "Them help us."
+     ],
+     1,
+     "They sujeito antes do verbo; us objeto depois."
+    ],
+    [
+     "Complete: The e-mails are here. Please read ___.",
+     [
+      "them",
+      "they",
+      "their"
+     ],
+     0,
+     "E-mails recebem a ação: them."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "help me",
+     "me ajude / ajudar-me",
+     "Can you help me with this task?",
+     "Você pode me ajudar com esta tarefa?"
+    ],
+    [
+     "for him / for her",
+     "para ele / para ela",
+     "This key is for her, not for him.",
+     "Esta chave é para ela, não para ele."
+    ],
+    [
+     "with us",
+     "conosco",
+     "Come with us to the meeting.",
+     "Venha conosco para a reunião."
+    ],
+    [
+     "tell them",
+     "diga a eles / conte para eles",
+     "Tell them the meeting is at ten.",
+     "Diga a eles que a reunião é às dez."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Sara",
+     "Where is Leo? I need to talk to him.",
+     "Onde está o Leo? Preciso falar com ele."
+    ],
+    [
+     "Ava",
+     "He's with Mia. She is helping him with the report.",
+     "Ele está com a Mia. Ela está ajudando ele com o relatório."
+    ],
+    [
+     "Sara",
+     "Please tell them the meeting is at ten.",
+     "Por favor, diga a eles que a reunião é às dez."
+    ],
+    [
+     "Ava",
+     "OK, I'll send a message to them now.",
+     "OK, vou mandar uma mensagem para eles agora."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Depois de um verbo, o próximo verbo precisa de uma 'roupa', e cada verbo principal exige a sua. Grupo do <b>to</b>: <b>want, need, would like, plan, hope</b> + <b>to + verbo na base</b> — <i>I want <b>to learn</b>, I need <b>to finish</b> today.</i> Grupo do <b>-ing</b>: <b>enjoy, finish, keep, stop</b> + <b>verbo-ing</b> — <i>I enjoy <b>reading</b>, she finished <b>writing</b> the report.</i> Não há lógica profunda para decorar: é combinação fixa de cada verbo, como regência em português. O erro <i>I enjoy to read</i> e <i>I want learn</i> são os dois lados da mesma moeda — roupa trocada. Monte pares com a sua vida: <i>I want to..., I need to..., I enjoy ...ing</i> e repita até a combinação sair automática.</p><p>Escrita do -ing em três regras rápidas: verbo comum só soma (<i>read → reading</i>); terminado em <b>-e</b> mudo perde o e (<i>make → making, write → writing</i>); e consoante curta depois de vogal curta dobra (<i>run → running, stop → stopping</i>). Na negativa, o not entra antes da roupa: <i>I don't want to go. She doesn't enjoy working late.</i> E um contraste de sentido: <b>need to</b> é necessidade prática sua (<i>I need to sleep</i>); <b>have to</b> é obrigação de fora, regra ou chefe (<i>I have to be there at eight</i>). No dia a dia os dois se cruzam, mas saber a diferença deixa sua frase mais precisa. Por fim, <i>would like to</i> é o want educado: <i>I'd like to speak to Sara</i> soa melhor que <i>I want to speak to Sara</i> num pedido.</p>",
+   "examples": [
+    [
+     "I want to learn English for my job.",
+     "Quero aprender inglês para o meu trabalho.",
+     "want to + verbo na base."
+    ],
+    [
+     "I need to finish this report today.",
+     "Preciso terminar este relatório hoje.",
+     "need to + base; today fecha o prazo."
+    ],
+    [
+     "She enjoys helping customers.",
+     "Ela gosta de ajudar clientes.",
+     "enjoy + verbo-ing: helping."
+    ],
+    [
+     "He finished writing the e-mail at five.",
+     "Ele terminou de escrever o e-mail às cinco.",
+     "finish + -ing; write perde o e: writing."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: I enjoy ___ in the morning.",
+     [
+      "to read",
+      "reading",
+      "read to"
+     ],
+     1,
+     "Enjoy pede -ing: reading."
+    ],
+    [
+     "Complete: We need ___ early tomorrow.",
+     [
+      "leave",
+      "leaving to",
+      "to leave"
+     ],
+     2,
+     "Need to + verbo na base."
+    ],
+    [
+     "Qual está certa?",
+     [
+      "I want to study English.",
+      "I want study English.",
+      "I want studying English always."
+     ],
+     0,
+     "Want exige to antes do segundo verbo."
+    ],
+    [
+     "Forma -ing de make:",
+     [
+      "makeing",
+      "making",
+      "makking"
+     ],
+     1,
+     "Terminado em -e mudo perde o e: making."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "I want to learn",
+     "quero aprender",
+     "I want to learn to drive this year.",
+     "Quero aprender a dirigir este ano."
+    ],
+    [
+     "I need to finish",
+     "preciso terminar",
+     "I need to finish before the deadline.",
+     "Preciso terminar antes do prazo."
+    ],
+    [
+     "I enjoy reading",
+     "gosto de ler",
+     "I enjoy reading before bed.",
+     "Gosto de ler antes de dormir."
+    ],
+    [
+     "have to",
+     "ter que (obrigação)",
+     "I have to be at work at eight.",
+     "Tenho que estar no trabalho às oito."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "I want to learn English to help customers at work.",
+     "Quero aprender inglês para ajudar clientes no trabalho."
+    ],
+    [
+     "Sara",
+     "Good plan. What do you need to do first?",
+     "Bom plano. O que você precisa fazer primeiro?"
+    ],
+    [
+     "Leo",
+     "I need to practice speaking. I enjoy listening to songs.",
+     "Preciso praticar a fala. Gosto de ouvir músicas."
+    ],
+    [
+     "Sara",
+     "Then keep listening — and speak a little every day.",
+     "Então continue ouvindo — e fale um pouco todo dia."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Ouvir um dia de trabalho é caçar <b>horas ligadas a tarefas</b>: <i>At nine, I check my e-mails. At ten, we have a meeting. After lunch, I write reports.</i> O ouvido deve esperar o padrão <b>hora + tarefa</b> ou <b>conector + tarefa</b> (<i>first, then, after that, in the afternoon</i>). Se você perder uma tarefa, não trave: a próxima hora vem em seguida e te recoloca na linha do tempo. Anote só palavras-chave — <i>9 e-mails, 10 meeting, lunch, reports</i> — porque quem tenta escrever a frase inteira perde a frase seguinte.</p><p>Dois pares que mudam o sentido no ouvido: <b>by Friday</b> (até sexta, prazo-limite — pode entregar quinta) contra <b>on Friday</b> (na sexta, o dia do evento). <i>Send it <b>by</b> Friday</i> é ordem com limite; <i>the meeting is <b>on</b> Friday</i> é agenda. E <b>finish</b> contra <b>start</b> no meio de frase rápida: preste atenção na primeira sílaba. Também ouça os advérbios de modo como termômetro: <i>she works <b>quickly</b> in the morning but <b>carefully</b> with reports</i> diz o estilo dela, não só a agenda. Estratégia final: na primeira escuta, só a linha do tempo; na segunda, os detalhes. Duas passadas curtas vencem uma passada tentando pegar tudo.</p>",
+   "examples": [
+    [
+     "At nine, I check my e-mails. Then we have a meeting.",
+     "Às nove, confiro meus e-mails. Depois temos uma reunião.",
+     "Hora + tarefa, depois conector + tarefa."
+    ],
+    [
+     "Please send the report by Friday.",
+     "Por favor, envie o relatório até sexta.",
+     "by Friday = prazo-limite, pode ser antes."
+    ],
+    [
+     "The meeting is on Friday at ten.",
+     "A reunião é na sexta às dez.",
+     "on Friday = o dia do evento."
+    ],
+    [
+     "In the afternoon, she writes reports carefully.",
+     "À tarde, ela escreve relatórios com cuidado.",
+     "in the afternoon abre o bloco; carefully diz o modo."
+    ]
+   ],
+   "questions": [
+    [
+     "Você ouve: 'Send it by Friday.' Isso quer dizer:",
+     [
+      "envie na sexta, nem antes nem depois",
+      "envie depois de sexta",
+      "envie até sexta, no máximo"
+     ],
+     2,
+     "By + dia é prazo-limite."
+    ],
+    [
+     "'At ten we have a meeting, then lunch.' A ordem é:",
+     [
+      "reunião às dez, depois almoço",
+      "almoço, depois reunião às dez",
+      "reunião durante o almoço"
+     ],
+     0,
+     "Then coloca o almoço depois da reunião."
+    ],
+    [
+     "Melhor estratégia na primeira escuta de um dia de trabalho:",
+     [
+      "escrever cada frase inteira",
+      "anotar hora + palavra-chave da tarefa",
+      "traduzir tudo mentalmente"
+     ],
+     1,
+     "Palavra-chave mantém você na linha do tempo."
+    ],
+    [
+     "'She works quickly but carefully' descreve:",
+     [
+      "só o horário dela",
+      "o salário dela",
+      "o jeito dela trabalhar"
+     ],
+     2,
+     "Advérbios de modo dizem como ela trabalha."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "check e-mails",
+     "conferir e-mails",
+     "I check my e-mails first thing in the morning.",
+     "Confiro meus e-mails logo de manhã."
+    ],
+    [
+     "after lunch",
+     "depois do almoço",
+     "After lunch, we plan the next day.",
+     "Depois do almoço, planejamos o dia seguinte."
+    ],
+    [
+     "by Friday",
+     "até sexta (prazo)",
+     "Finish the task by Friday, please.",
+     "Termine a tarefa até sexta, por favor."
+    ],
+    [
+     "in the afternoon",
+     "à tarde",
+     "Meetings are usually in the afternoon.",
+     "As reuniões costumam ser à tarde."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Maya",
+     "Tell me about your day, Ben.",
+     "Me conta do seu dia, Ben."
+    ],
+    [
+     "Ben",
+     "At nine I check e-mails, and at ten we have a meeting.",
+     "Às nove confiro e-mails, e às dez temos uma reunião."
+    ],
+    [
+     "Maya",
+     "And after lunch?",
+     "E depois do almoço?"
+    ],
+    [
+     "Ben",
+     "I write reports carefully. I need to finish by Friday.",
+     "Escrevo relatórios com cuidado. Preciso terminar até sexta."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Anúncio de vaga se lê em blocos, e cada bloco tem título previsível: <b>the job</b> (o cargo), <b>responsibilities</b> (o que você fará), <b>requirements</b> (o que pedem de você) e <b>how to apply</b> (como se candidatar). Escaneie primeiro cargo, tipo (<b>full-time</b> período integral, <b>part-time</b> meio período), lugar e prazo: <i>Apply <b>by</b> June 10</i> — de novo o by de limite. Depois leia as responsabilidades procurando verbos conhecidos: <i>You will answer e-mails, help customers and write short reports.</i> Se você reconhece os verbos, já sabe se o trabalho combina com você.</p><p>Nos requisitos, três moldes se repetem: <i>Experience with computers</i> (experiência com), <i>good <b>at</b> working in a team</i> — <b>good at + verbo-ing</b>, nunca <i>good in work</i> — e <i>You <b>must</b> speak English</i> (must = obrigação, requisito duro) contra <i>Spanish is a plus</i> (é um diferencial, não obrigação). Separar must de plus evita desistir de vaga para a qual você serve. Contraste de leitura: <i>responsible <b>for</b> the schedule</i> no anúncio é a mesma peça da aula 1 — o anúncio usa a gramática que você já estudou. E <b>salary</b> é o salário mensal/anual de cargo; <b>wage</b>, pagamento por hora. Se o anúncio não traz número, não invente: anote a pergunta para a entrevista.</p>",
+   "examples": [
+    [
+     "We are looking for a part-time assistant.",
+     "Estamos procurando um assistente de meio período.",
+     "looking for = procurando; part-time = meio período."
+    ],
+    [
+     "You will be responsible for answering e-mails.",
+     "Você será responsável por responder e-mails.",
+     "responsible for + -ing, igual à aula 1."
+    ],
+    [
+     "You must speak English. Spanish is a plus.",
+     "Você precisa falar inglês. Espanhol é um diferencial.",
+     "must = obrigação; a plus = diferencial."
+    ],
+    [
+     "Please apply by June 10.",
+     "Por favor, candidate-se até 10 de junho.",
+     "apply by + data-limite."
+    ]
+   ],
+   "questions": [
+    [
+     "'Apply by June 10' significa candidatar-se:",
+     [
+      "depois de 10 de junho",
+      "até 10 de junho, no máximo",
+      "só no dia 10"
+     ],
+     1,
+     "By marca o limite do prazo."
+    ],
+    [
+     "Complete o requisito: good ___ working in a team.",
+     [
+      "at",
+      "in",
+      "for work"
+     ],
+     0,
+     "Good at + verbo-ing é o molde."
+    ],
+    [
+     "'Spanish is a plus' quer dizer que espanhol é:",
+     [
+      "obrigatório",
+      "proibido",
+      "um diferencial, não obrigação"
+     ],
+     2,
+     "A plus soma pontos, não elimina."
+    ],
+    [
+     "Part-time é:",
+     [
+      "período integral",
+      "meio período",
+      "trabalho noturno"
+     ],
+     1,
+     "Part-time = meio período; full-time = integral."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "a job ad",
+     "um anúncio de vaga",
+     "This job ad is for a hotel receptionist.",
+     "Este anúncio de vaga é para recepcionista de hotel."
+    ],
+    [
+     "requirements",
+     "requisitos",
+     "The requirements are simple: English and a computer.",
+     "Os requisitos são simples: inglês e um computador."
+    ],
+    [
+     "to apply",
+     "candidatar-se",
+     "I want to apply for this job.",
+     "Quero me candidatar a esta vaga."
+    ],
+    [
+     "full-time",
+     "período integral",
+     "She works full-time at the bank.",
+     "Ela trabalha em período integral no banco."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Rafael",
+     "Look at this job ad — part-time assistant at a hotel.",
+     "Olha este anúncio de vaga — assistente de meio período num hotel."
+    ],
+    [
+     "Mia",
+     "What are the requirements?",
+     "Quais são os requisitos?"
+    ],
+    [
+     "Rafael",
+     "English and good at working in a team. Apply by June 10.",
+     "Inglês e ser bom trabalhando em equipe. Candidatar-se até 10 de junho."
+    ],
+    [
+     "Mia",
+     "You enjoy helping people. You should apply!",
+     "Você gosta de ajudar pessoas. Devia se candidatar!"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Falar das suas responsabilidades é empilhar três moldes que você já tem: <b>rotina</b> (<i>I usually answer e-mails in the morning</i>), <b>responsabilidade</b> (<i>I'm responsible for the schedule</i>) e <b>necessidade</b> (<i>I need to finish reports by Friday</i>). O detalhe novo é a posição do advérbio de frequência (<b>usually, always, often, sometimes</b>): ele vai <b>antes do verbo comum</b> — <i>I <b>usually</b> start at nine</i> — mas <b>depois do be</b>: <i>I <b>am usually</b> busy on Mondays</i>. Trocar essa posição (<i>I start usually at nine</i>) é erro pequeno que soa muito estrangeiro; acertar é sinal de A2 sólido.</p><p>Para não soar lista seca, conecte com <b>because</b> e <b>so</b>: <i>I check e-mails first <b>because</b> customers write early, <b>so</b> my mornings are busy.</i> Because traz o motivo, so traz a consequência — e os dois ligam frases completas, com sujeito e verbo dos dois lados. Contraste: certo <i>I'm responsible for helping new workers</i>; errado <i>I'm responsible to help new workers</i> — responsible pede <b>for + -ing</b>, sempre. Ensaie sua fala em 30 segundos: cargo, duas tarefas com usually, uma responsabilidade com responsible for e um prazo com need to... by. Se sair sem ler, você já consegue se apresentar numa entrevista simples.</p>",
+   "examples": [
+    [
+     "I usually start work at nine.",
+     "Costumo começar a trabalhar às nove.",
+     "usually antes do verbo comum start."
+    ],
+    [
+     "I'm usually busy on Mondays.",
+     "Costumo estar ocupado às segundas.",
+     "usually depois do be: am usually."
+    ],
+    [
+     "I'm responsible for helping new workers.",
+     "Sou responsável por ajudar os trabalhadores novos.",
+     "responsible for + -ing."
+    ],
+    [
+     "I check e-mails first because customers write early.",
+     "Confiro e-mails primeiro porque os clientes escrevem cedo.",
+     "because liga motivo com frase completa."
+    ]
+   ],
+   "questions": [
+    [
+     "Posição certa do usually:",
+     [
+      "I start usually at nine.",
+      "Usually I start at nine always.",
+      "I usually start at nine."
+     ],
+     2,
+     "Antes do verbo comum: usually start."
+    ],
+    [
+     "Complete: She ___ busy on Fridays.",
+     [
+      "usually is",
+      "is usually",
+      "usually be"
+     ],
+     1,
+     "Com be, o advérbio vem depois: is usually."
+    ],
+    [
+     "Qual está certa?",
+     [
+      "I'm responsible for helping customers.",
+      "I'm responsible to help customers.",
+      "I'm responsible of help customers."
+     ],
+     0,
+     "Responsible for + verbo-ing."
+    ],
+    [
+     "Complete com consequência: The deadline is Friday, ___ I work quickly today.",
+     [
+      "because",
+      "but because",
+      "so"
+     ],
+     2,
+     "So traz o resultado: por isso trabalho rápido hoje."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "usually",
+     "geralmente, costuma",
+     "We usually have lunch at one.",
+     "Costumamos almoçar à uma."
+    ],
+    [
+     "responsibilities",
+     "responsabilidades",
+     "My responsibilities are e-mails and reports.",
+     "Minhas responsabilidades são e-mails e relatórios."
+    ],
+    [
+     "new workers",
+     "trabalhadores novos",
+     "She helps new workers learn the job.",
+     "Ela ajuda trabalhadores novos a aprender o trabalho."
+    ],
+    [
+     "busy",
+     "ocupado, corrido",
+     "Mondays are busy at the hotel.",
+     "As segundas são corridas no hotel."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ava",
+     "What are your responsibilities, Tom?",
+     "Quais são suas responsabilidades, Tom?"
+    ],
+    [
+     "Tom",
+     "I usually answer e-mails first, because customers write early.",
+     "Costumo responder e-mails primeiro, porque os clientes escrevem cedo."
+    ],
+    [
+     "Ava",
+     "And the schedule?",
+     "E a escala?"
+    ],
+    [
+     "Tom",
+     "I'm responsible for it, so I need to finish it by Friday.",
+     "Sou responsável por ela, então preciso terminar até sexta."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>E-mail de trabalho simples tem cinco peças e nenhuma delas é enfeite: <b>assunto claro</b> (<i>Subject: Report for Friday</i>), <b>saudação</b> (<i>Dear Ms. Silva,</i> ou <i>Hello Sara,</i> conforme a intimidade), <b>motivo na primeira frase</b> (<i>I am writing to send the weekly report</i> — <b>I am writing to + verbo</b> anuncia o porquê sem rodeio), <b>pedido educado se houver</b> (<i>Could you please check page two?</i>) e <b>fecho</b> (<i>Thank you for your help. Best regards, Rafael</i>). Note <b>thank you for + substantivo/-ing</b>: <i>thank you for your help / for helping me</i>, nunca <i>thank you by your help</i>.</p><p>Dois moldes de anexo e prazo que aparecem toda semana: <i>Please find the report <b>attached</b></i> (segue em anexo — attached é a palavra-chave) e <i>I need it <b>by</b> Thursday</i> (até quinta, limite). Tom: e-mail de trabalho não usa <i>Hey!</i> nem exclamação em cada linha; uma exclamação no máximo, e <i>please</i> nos pedidos. Contraste: certo <i>Could you please send me the file?</i> — repare <b>send me</b>, objeto me depois do verbo, e <i>send the file to me</i> também certo; errado <i>Could you send for me the file?</i> — send não usa for desse jeito. Antes de enviar, releia só três coisas: assunto, primeira frase e prazo. Se os três estão claros, o e-mail cumpre o trabalho.</p>",
+   "examples": [
+    [
+     "Subject: Weekly report for Friday",
+     "Assunto: Relatório semanal para sexta",
+     "Assunto curto diz o quê e para quando."
+    ],
+    [
+     "I am writing to send the weekly report.",
+     "Estou escrevendo para enviar o relatório semanal.",
+     "I am writing to + verbo anuncia o motivo."
+    ],
+    [
+     "Please find the report attached.",
+     "Segue o relatório em anexo.",
+     "attached é a palavra de anexo."
+    ],
+    [
+     "Could you please check page two by Thursday?",
+     "Você poderia, por favor, conferir a página dois até quinta?",
+     "could you please + verbo; by Thursday = limite."
+    ]
+   ],
+   "questions": [
+    [
+     "Primeira frase de e-mail de trabalho bem montada:",
+     [
+      "I am writing to send the weekly report.",
+      "Hey! Report here!",
+      "Report, report, report."
+     ],
+     0,
+     "I am writing to + verbo diz o motivo direto."
+    ],
+    [
+     "'Please find the file attached' significa:",
+     [
+      "procure o arquivo perdido",
+      "apague o arquivo",
+      "o arquivo segue em anexo"
+     ],
+     2,
+     "Attached = anexado ao e-mail."
+    ],
+    [
+     "Complete: Thank you ___ your help.",
+     [
+      "by",
+      "for",
+      "to"
+     ],
+     1,
+     "Thank you for + substantivo."
+    ],
+    [
+     "Pedido certo por e-mail:",
+     [
+      "Could you please send me the file?",
+      "Send for me the file now.",
+      "You send file me please now."
+     ],
+     0,
+     "Could you please send me... é educado e correto."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "subject",
+     "assunto (do e-mail)",
+     "Write a clear subject, like 'Meeting on Friday'.",
+     "Escreva um assunto claro, como 'Reunião na sexta'."
+    ],
+    [
+     "attached",
+     "em anexo",
+     "The photo is attached to this e-mail.",
+     "A foto está anexada a este e-mail."
+    ],
+    [
+     "best regards",
+     "atenciosamente (fecho)",
+     "Best regards, Mia",
+     "Atenciosamente, Mia"
+    ],
+    [
+     "send me",
+     "envie-me",
+     "Please send me the new schedule.",
+     "Por favor, envie-me a nova escala."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Ben",
+     "I need to write to Sara about the report.",
+     "Preciso escrever para a Sara sobre o relatório."
+    ],
+    [
+     "Maya",
+     "Start with a clear subject: 'Report for Friday'.",
+     "Comece com um assunto claro: 'Relatório para sexta'."
+    ],
+    [
+     "Ben",
+     "Then: I am writing to send the report. It's attached.",
+     "Depois: estou escrevendo para enviar o relatório. Está anexado."
+    ],
+    [
+     "Maya",
+     "And close with thank you and best regards.",
+     "E feche com obrigado e atenciosamente."
+    ]
+   ]
+  },
+  {
+   "explain": "<p>Organizar a semana em inglês é transformar lista solta em <b>prioridade com prazo</b>. O molde central: <i>On Monday, I <b>need to</b> finish the report. On Tuesday, I <b>want to</b> study English. <b>By</b> Friday, I need to send everything.</i> Repare nas três peças de tempo trabalhando juntas: <b>on + dia</b> marca quando acontece, <b>by + dia</b> marca o limite final, e <b>need to</b> contra <b>want to</b> separa obrigação de desejo — uma semana bem contada mostra os dois, porque só obrigação vira lista de sofrimento e só desejo vira fantasia.</p><p>Para dar vida ao plano, some os advérbios de modo e os pronomes objeto das aulas anteriores: <i>I check e-mails <b>carefully</b> on Monday. I help <b>them</b> on Tuesday. I write to <b>her</b> on Wednesday.</i> E ordene com <b>first / then / after that / finally</b> quando contar a semana para alguém. Contraste de precisão: certo <i>I need to send it by Friday</i> (até sexta); errado <i>I need to send it until Friday</i> — <b>until</b> é duração contínua ('trabalhar até sexta'), <b>by</b> é entrega com limite. Quem domina by contra until nunca promete prazo errado. Feche a missão falando sua semana real em seis frases: três need to com dia, um want to, um enjoy -ing para o descanso e um finally.</p>",
+   "examples": [
+    [
+     "On Monday, I need to finish the report.",
+     "Na segunda, preciso terminar o relatório.",
+     "on + dia; need to = obrigação."
+    ],
+    [
+     "By Friday, I need to send everything.",
+     "Até sexta, preciso enviar tudo.",
+     "by + dia = limite final da entrega."
+    ],
+    [
+     "On Wednesday, I want to study English with her.",
+     "Na quarta, quero estudar inglês com ela.",
+     "want to = desejo; with her, objeto depois de preposição."
+    ],
+    [
+     "Finally, on Sunday, I enjoy resting at home.",
+     "Por fim, no domingo, gosto de descansar em casa.",
+     "finally fecha; enjoy + -ing."
+    ]
+   ],
+   "questions": [
+    [
+     "Complete: I need to send the file ___ Friday. (limite)",
+     [
+      "until",
+      "by",
+      "on the"
+     ],
+     1,
+     "Entrega com limite pede by. Until é duração."
+    ],
+    [
+     "Qual frase separa obrigação e desejo?",
+     [
+      "I want to need work rest.",
+      "Need I want Sunday rest to.",
+      "I need to work and I want to rest on Sunday."
+     ],
+     2,
+     "Need to obrigação; want to desejo."
+    ],
+    [
+     "Complete: On Tuesday I help ___. (eles)",
+     [
+      "them",
+      "they",
+      "their"
+     ],
+     0,
+     "Depois do verbo, objeto: them."
+    ],
+    [
+     "'I work until Friday' quer dizer:",
+     [
+      "entrego na sexta",
+      "trabalho continuamente até sexta",
+      "começo na sexta"
+     ],
+     1,
+     "Until marca duração até o ponto final."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "organize my week",
+     "organizar minha semana",
+     "On Sunday, I organize my week.",
+     "No domingo, organizo minha semana."
+    ],
+    [
+     "everything",
+     "tudo",
+     "By Friday, I send everything to Sara.",
+     "Até sexta, envio tudo para a Sara."
+    ],
+    [
+     "rest",
+     "descansar",
+     "I need to rest after a busy week.",
+     "Preciso descansar depois de uma semana corrida."
+    ],
+    [
+     "after that",
+     "depois disso",
+     "First the report, after that the meeting.",
+     "Primeiro o relatório, depois disso a reunião."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Leo",
+     "Let's organize the week. On Monday, I need to finish the report.",
+     "Vamos organizar a semana. Na segunda, preciso terminar o relatório."
+    ],
+    [
+     "Sara",
+     "On Tuesday, can you help them with the schedule?",
+     "Na terça, você pode ajudar eles com a escala?"
+    ],
+    [
+     "Leo",
+     "Yes, carefully. And by Friday I send everything to her.",
+     "Sim, com cuidado. E até sexta envio tudo para ela."
+    ],
+    [
+     "Sara",
+     "Finally, Sunday: rest. You enjoy resting, right?",
+     "Por fim, domingo: descanso. Você gosta de descansar, certo?"
+    ]
+   ]
+  },
+  {
+   "explain": "<p>A revisão do trabalho testa quatro engrenagens: <b>cargo e lugar</b> (<i>work as / at / for</i>), <b>modo</b> (advérbio em -ly, well, hard), <b>objeto</b> (him, her, them depois do verbo) e <b>roupa do segundo verbo</b> (want/need to, enjoy -ing). O teste honesto é montar uma frase com duas engrenagens de uma vez: <i>She works as a nurse and helps <b>them</b> <b>carefully</b>.</i> <i>I <b>need to</b> write to <b>him</b> <b>quickly</b>.</i> Se as combinações saem sem pensar na regra, a unidade virou reflexo — que é exatamente o que o A2 pede.</p><p>Clínica final dos erros: <i>she is teacher</i> (falta o a), <i>works careful</i> (modo pede carefully), <i>speaks well English</i> (objeto colado no verbo: speaks English well), <i>help they</i> (depois do verbo é them), <i>enjoy to read</i> (enjoy pede -ing), <i>responsible of the schedule</i> (é responsible for). Repare que nenhum erro é palavra desconhecida: todos são peça conhecida no encaixe errado. Por isso, ao revisar, não estude lista nova — pegue suas frases do trabalho real e confira encaixe por encaixe. Feche com a apresentação completa em voz alta: cargo, tarefas com usually, responsabilidade, um need to com prazo e um enjoy -ing. Quatro frases, unidade inteira.</p>",
+   "examples": [
+    [
+     "She works as a nurse and helps them carefully.",
+     "Ela trabalha como enfermeira e ajuda eles com cuidado.",
+     "as + cargo; them objeto; carefully modo."
+    ],
+    [
+     "I need to write to him quickly.",
+     "Preciso escrever para ele rapidamente.",
+     "need to + base; to him; quickly no fim."
+    ],
+    [
+     "He enjoys working in a team and speaks English well.",
+     "Ele gosta de trabalhar em equipe e fala inglês bem.",
+     "enjoy + -ing; speaks English well, objeto colado."
+    ],
+    [
+     "I'm usually busy, but I want to learn more.",
+     "Costumo estar ocupado, mas quero aprender mais.",
+     "am usually; want to + base."
+    ]
+   ],
+   "questions": [
+    [
+     "Qual frase está totalmente certa?",
+     [
+      "She works careful and help they.",
+      "She work carefully and helps they.",
+      "She works carefully and helps them."
+     ],
+     2,
+     "Carefully modo; them objeto; works/helps com -s."
+    ],
+    [
+     "Corrija: 'I enjoy to read reports.' O erro é:",
+     [
+      "enjoy pede reading, com -ing",
+      "reports devia ser report",
+      "falta o to depois de enjoy"
+     ],
+     0,
+     "Enjoy + verbo-ing, sempre."
+    ],
+    [
+     "Complete: He is ___ teacher and works ___ a school.",
+     [
+      "— / in job",
+      "a / at",
+      "the job / as"
+     ],
+     1,
+     "A teacher; work at a school (lugar)."
+    ],
+    [
+     "Complete: Please send the file to ___ quickly. (ela)",
+     [
+      "she",
+      "hers",
+      "her"
+     ],
+     2,
+     "Depois de to, objeto: her."
+    ]
+   ],
+   "vocabUse": [
+    [
+     "responsible for",
+     "responsável por",
+     "I'm responsible for the weekly schedule.",
+     "Sou responsável pela escala semanal."
+    ],
+    [
+     "carefully / quickly",
+     "com cuidado / rapidamente",
+     "Work quickly, but check carefully.",
+     "Trabalhe rápido, mas confira com cuidado."
+    ],
+    [
+     "him / her / them",
+     "ele / ela / eles (objeto)",
+     "Help him today, her tomorrow, them on Friday.",
+     "Ajude ele hoje, ela amanhã, eles na sexta."
+    ],
+    [
+     "want to / need to / enjoy -ing",
+     "querer / precisar / gostar de",
+     "I want to learn, I need to practice, I enjoy reading.",
+     "Quero aprender, preciso praticar, gosto de ler."
+    ]
+   ],
+   "dialogue": [
+    [
+     "Tom",
+     "Final test, Ava: tell me about your work.",
+     "Teste final, Ava: me conta do seu trabalho."
+    ],
+    [
+     "Ava",
+     "I work as a designer. I'm usually busy, and I help them carefully.",
+     "Trabalho como designer. Costumo estar ocupada, e ajudo eles com cuidado."
+    ],
+    [
+     "Tom",
+     "And your plans?",
+     "E seus planos?"
+    ],
+    [
+     "Ava",
+     "I need to finish by Friday, and I enjoy learning new things.",
+     "Preciso terminar até sexta, e gosto de aprender coisas novas."
+    ]
+   ]
+  }
+ ]
+];
+
+// Trilha ao Inglês — A2 aprofundado, unidades 9 e 10 (índices 8 e 9)
+// Formato de cada aula: {explain, examples:[[en,pt]x4], questions:[[pergunta,[3 opções],índiceCorreto,explicação]x4],
+// vocabUse:[[termo,fraseEN,traduçãoPT]x4], dialogue:[[personagem,en,pt]x4]}
+const A2_DEEP_89=[
+[
+// ---------- UNIDADE 9 (índice 8): Vida social e comunicação ----------
+{explain:"<p><b>Would you like to...?</b> é o convite educado do inglês, e ele se monta peça a peça: <b>Would + you + like + to + verbo na forma base</b> — <i>Would you like to come to my house on Saturday?</i> O <i>would</i> não significa “iria” aqui: ele cria uma distância gentil, como se você dissesse “se você quiser, sem pressão”. Por isso o convite soa bem mais educado do que o imperativo seco <i>Come to my house!</i> (“Vem pra minha casa!”), que em inglês soa como ordem. Repare que depois de <i>like</i> vem <b>to + verbo</b> quando a ideia é uma ação (<i>to come, to watch, to have coffee</i>), mas <b>não</b> vem <i>to</i> quando depois há uma coisa: <i>Would you like some coffee?</i> (oferta de café) contra <i>Would you like to have coffee with me?</i> (convite para tomar café juntos). Confundir os dois gera o erro clássico <i>Would you like to coffee?</i>, que não existe.</p><p>Não confunda com <b>Do you like...?</b>, que pergunta de gosto geral, hábito: <i>Do you like coffee?</i> = “Você gosta de café (em geral)?”. Já <i>Would you like coffee?</i> pergunta do desejo <b>agora, nesta situação</b>. A resposta curta também muda: para o convite, o natural é <i>Yes, I'd love to!</i> ou <i>Sorry, I can't.</i> — responder só <i>Yes, I would</i> soa robótico, e <i>Yes, I like</i> responde outra pergunta. Para fechar o convite, acrescente os detalhes com as preposições certas: dia da semana com <b>on</b> (<i>on Saturday</i>), horário com <b>at</b> (<i>at four</i>), lugar específico com <b>at</b> (<i>at my house, at the park</i>). Um convite completo e natural é: <i>Would you like to watch a film at my house on Friday at seven?</i> — ação, lugar, dia e hora, nessa ordem.</p>",
+examples:[["Would you like to come to my house on Saturday?","Você gostaria de vir à minha casa no sábado?"],["Would you like some juice?","Você gostaria de um pouco de suco? (oferta de uma coisa, sem to)"],["Do you like coffee? — Yes, but I don't want any now.","Você gosta de café? — Gosto, mas não quero agora. (gosto geral ≠ desejo agora)"],["Would you like to have lunch with us at one?","Você gostaria de almoçar com a gente à uma?"]],
+questions:[["Complete o convite: Would you like ___ to the cinema tonight?",["to go","go","going"],0,"Depois de would you like vem to + verbo na base: to go. Sem o to, a frase quebra."],["Qual frase oferece uma coisa, e não convida para uma ação?",["Would you like to drink tea with me?","Do you like tea?","Would you like some tea?"],2,"Would you like + coisa (some tea), sem to, é oferta. Com to + verbo vira convite para a ação."],["Alguém pergunta: “Would you like to come on Sunday?” Qual resposta é natural e animada?",["Yes, I like.","Yes, I'd love to!","Yes, I would like come."],1,"I'd love to é o aceite animado; o to final representa o verbo do convite (to come)."],["Qual convite está completo e correto?",["Would you like to watch a film in Friday at my house?","Would you like to watch a film at my house on Friday?","Would you like watch a film on Friday at my house?"],1,"To + verbo, at my house (lugar) e on Friday (dia). In Friday e a falta do to são os erros das outras."]],
+vocabUse:[["Would you like to...?","Would you like to study with me tomorrow?","Você gostaria de estudar comigo amanhã?"],["I'd love to","I'd love to! What time?","Adoraria! Que horas?"],["with me / with us","Would you like to have dinner with us?","Você gostaria de jantar com a gente?"],["on + dia / at + hora","Let's meet on Sunday at ten.","Vamos nos encontrar no domingo às dez."]],
+dialogue:[["Sara","Hi, Ben! Would you like to come to my house on Saturday?","Oi, Ben! Você gostaria de vir à minha casa no sábado?"],["Ben","I'd love to! What time?","Adoraria! Que horas?"],["Sara","At four. We can cook together.","Às quatro. A gente pode cozinhar junto."],["Ben","Sounds perfect. See you on Saturday!","Parece perfeito. Te vejo no sábado!"]]},
+{explain:"<p><b>Let's</b> e <b>Why don't we...?</b> servem para sugerir algo que <b>inclui você</b> — é o “vamos / que tal a gente” do português. A montagem é rígida: <b>Let's + verbo na forma base</b>, sem <i>to</i> e sem <i>-s</i>: <i>Let's go!</i>, <i>Let's study together.</i> O erro <i>Let's to go</i> vem de traduzir “vamos a” palavra por palavra; em inglês o <i>let's</i> (contração de <i>let us</i>, “deixe-nos”) já carrega a ideia, e o verbo vem pelado. Para sugerir o contrário, usa-se <b>Let's not + verbo</b>: <i>Let's not stay home today.</i> (“Vamos não ficar em casa hoje / Melhor não ficarmos em casa hoje”).</p><p>A diferença de tom entre as duas formas importa: <b>Let's...</b> soa como decisão já tomada, animada — <i>Let's go to the park!</i> é quase um “bora!”. <b>Why don't we...?</b> (“Por que a gente não...?”) abre a ideia para discussão e espera um sim ou uma contraproposta: <i>Why don't we watch a film?</i> — repare que, apesar do <i>don't</i>, a frase é <b>positiva</b> no sentido; é uma sugestão, não uma pergunta sobre o motivo. Não responda <i>Because...</i> a ela: responda <i>Good idea!</i>, <i>Sounds great!</i> ou <i>Maybe later.</i> Existe ainda a prima <b>How about + verbo com -ing?</b> (<i>How about watching a film?</i>), mas atenção: com <i>how about</i> o verbo leva <i>-ing</i>, enquanto com <i>let's</i> e <i>why don't we</i> ele fica na base. Misturar gera <i>Let's watching</i> e <i>How about watch</i>, os dois errados.</p>",
+examples:[["Let's take a break. I'm tired.","Vamos fazer uma pausa. Estou cansado(a)."],["Why don't we cook together tonight?","Que tal a gente cozinhar junto hoje à noite?"],["Let's not drive. The bus is cheaper.","Vamos não ir de carro. O ônibus é mais barato."],["How about meeting at the park?","Que tal a gente se encontrar no parque? (how about + -ing)"]],
+questions:[["Complete: Let's ___ home now. It's late.",["go","to go","goes"],0,"Let's + verbo na base, sem to e sem -s: Let's go."],["“Why don't we watch a film?” — qual é a melhor resposta?",["Because I'm tired.","Yes, we don't.","Good idea! At seven?"],2,"Why don't we...? é sugestão, não pergunta de motivo. Responda aceitando ou propondo outra coisa."],["Qual sugestão com let's está correta?",["Let's not to stay here.","Let's don't stay here.","Let's not stay here."],2,"A negação de let's é let's not + verbo na base."],["Complete com a forma certa: How about ___ a pizza?",["order","ordering","to order"],1,"How about pede verbo com -ing: How about ordering...? Já let's e why don't we pedem a forma base."]],
+vocabUse:[["Let's + verbo","Let's walk to school today.","Vamos a pé para a escola hoje."],["Why don't we...?","Why don't we visit Ana this weekend?","Que tal a gente visitar a Ana neste fim de semana?"],["Let's not...","Let's not spend money today.","Vamos não gastar dinheiro hoje."],["Good idea!","Why don't we study together? — Good idea!","Que tal a gente estudar junto? — Boa ideia!"]],
+dialogue:[["Leo","It's sunny today. Let's go to the park!","Está ensolarado hoje. Vamos ao parque!"],["Mia","Good idea! Why don't we take some sandwiches?","Boa ideia! Que tal a gente levar uns sanduíches?"],["Leo","Perfect. Let's meet at eleven.","Perfeito. Vamos nos encontrar às onze."],["Mia","OK. See you there!","Beleza. Te vejo lá!"]]},
+{explain:"<p>Aceitar e recusar bem é metade da vida social em inglês, e a regra de ouro é: <b>nunca responda só “No”</b>. Um <i>no</i> seco soa rude, mesmo sem intenção. A recusa educada tem três peças: <b>agradecimento ou elogio + desculpa com motivo + porta aberta</b>. Por exemplo: <i>I'd love to, but I can't today. I have to work. Maybe next time?</i> (“Adoraria, mas hoje não posso. Tenho que trabalhar. Talvez da próxima vez?”). O <i>I'd love to</i> mostra que você queria ir; o <i>but</i> prepara a virada; o motivo com <i>because</i> ou frase curta mostra que não é falta de vontade; e o <i>maybe next time / another day</i> mantém a amizade. Compare com <i>No, I don't want to</i> (“Não, não quero”), que fecha a porta e soa como rejeição à pessoa, não ao plano.</p><p>Para aceitar, varie além do <i>yes</i>: <i>I'd love to!</i> (adoraria), <i>Sounds great!</i> (parece ótimo — repare: <i>sounds</i>, com <i>-s</i>, porque o sujeito escondido é <i>it</i>: <i>It sounds great</i>), <i>That sounds fun!</i>, <i>Perfect, see you then!</i> O <i>then</i> de <i>see you then</i> significa “naquela hora combinada”, não “então”. Dois cuidados: <b>I can't</b> (não posso — impossibilidade) é diferente de <b>I don't want to</b> (não quero — vontade); usar o segundo para recusar convite soa duro. E <i>maybe</i> sozinho, sem explicação, deixa a pessoa no vácuo: se disser <i>maybe</i>, complete com quando você confirma: <i>Maybe. Can I tell you tomorrow?</i> (“Talvez. Posso te falar amanhã?”).</p>",
+examples:[["I'd love to, but I can't today. I have to study.","Adoraria, mas hoje não posso. Tenho que estudar."],["Sounds great! See you then.","Parece ótimo! Te vejo lá então."],["Thanks for asking, but I'm busy on Friday. Maybe Saturday?","Obrigado(a) por convidar, mas estou ocupado(a) na sexta. Talvez sábado?"],["That sounds fun! What time?","Parece divertido! Que horas?"]],
+questions:[["Qual recusa é educada e completa?",["I'd love to, but I can't today. Maybe next time?","No. I don't want to.","No, thanks. Bye."],0,"Elogio (I'd love to) + motivo (I can't today) + porta aberta (maybe next time)."],["Complete: That ___ great! See you at seven.",["sounds","sound","sounding"],0,"O sujeito é it (a ideia): It sounds great, com -s."],["Qual é a diferença entre “I can't” e “I don't want to”?",["Nenhuma, são iguais.","I can't é passado.","I can't = não posso; I don't want to = não quero (soa duro num convite)."],2,"Can't fala de impossibilidade; don't want to fala de vontade e pode soar como rejeição."],["Seu amigo diz só “Maybe” para o seu convite. O que falta na resposta dele?",["Um agradecimento.","Ele não disse quando confirma.","Um verbo no passado."],1,"Maybe sozinho deixa você sem saber; o educado é dizer quando confirma: Can I tell you tomorrow?"]],
+vocabUse:[["I'd love to, but...","I'd love to, but I have to work tonight.","Adoraria, mas tenho que trabalhar hoje à noite."],["Sounds great!","Dinner at eight? — Sounds great!","Jantar às oito? — Parece ótimo!"],["Maybe next time","Sorry, I can't. Maybe next time?","Desculpa, não posso. Talvez da próxima vez?"],["Thanks for asking","Thanks for asking, but I'm busy today.","Obrigado(a) por convidar, mas estou ocupado(a) hoje."]],
+dialogue:[["Tom","Would you like to play football on Sunday?","Você gostaria de jogar futebol no domingo?"],["Ava","I'd love to, but I can't. I have to visit my family.","Adoraria, mas não posso. Tenho que visitar minha família."],["Tom","No problem. Maybe next time?","Sem problema. Talvez da próxima vez?"],["Ava","Yes! Thanks for asking.","Sim! Obrigada por convidar."]]},
+{explain:"<p><b>Because, so</b> e <b>when</b> ligam duas ideias, e cada um aponta numa direção. <b>Because</b> apresenta o <b>motivo</b> e responde a <i>why?</i>: <i>I stayed home because I was tired.</i> (Fiquei em casa porque estava cansado.) <b>So</b> apresenta o <b>resultado</b>, a consequência, e geralmente vem depois de vírgula: <i>I was tired, so I stayed home.</i> Repare que é a <b>mesma história</b> contada de dois lados: causa → resultado. O erro de quem fala português é usar os dois juntos, traduzindo “porque... então”: <i>Because I was tired, so I stayed home</i> está errado em inglês — escolha <b>um</b> conector: ou <i>because</i> na parte do motivo, ou <i>so</i> na parte do resultado. Outro cuidado: depois de <i>because</i> precisa de <b>sujeito + verbo</b>: <i>because I was tired</i>, nunca <i>because tired</i>. Se quiser só o substantivo, a forma é <b>because of</b>: <i>because of the rain</i> (por causa da chuva).</p><p><b>When</b> liga pelo <b>tempo</b>: <i>When I got home, I cooked dinner.</i> (Quando cheguei em casa, fiz o jantar.) A parte com <i>when</i> pode vir no começo (com vírgula depois dela) ou no fim (sem vírgula): <i>I cooked dinner when I got home.</i> A armadilha maior aparece no futuro: em português dizemos “quando eu <b>chegar</b>”, mas em inglês a parte do <i>when</i> fica no <b>presente</b>, mesmo falando do futuro: <i>When I get home, I'll call you.</i> — nunca <i>when I will get home</i>. O futuro (<i>'ll</i>) fica só na outra parte da frase. Pense assim: <i>when</i> marca o momento como um fato no relógio, e o plano vem depois.</p>",
+examples:[["I stayed home because it was raining.","Fiquei em casa porque estava chovendo. (motivo)"],["It was raining, so we stayed home.","Estava chovendo, então ficamos em casa. (resultado)"],["When I got home, I called my mother.","Quando cheguei em casa, liguei para minha mãe."],["When you arrive, I'll meet you at the station.","Quando você chegar, te encontro na estação. (when + presente)"]],
+questions:[["Complete: She was hungry, ___ she made a sandwich.",["so","because","when"],0,"A segunda parte é o resultado da fome: so. Because introduziria o motivo."],["Qual frase com because está correta?",["Because I was tired, so I went home.","I went home because tired.","I went home because I was tired."],2,"Because pede sujeito + verbo (I was tired) e não se combina com so na mesma frase."],["Complete: When I ___ home tonight, I'll cook dinner.",["will get","get","got"],1,"Depois de when, falando do futuro, o verbo fica no presente: when I get home."],["Complete: We didn't go to the beach ___ the rain.",["because","because of","so"],1,"Antes de substantivo (the rain), usa-se because of. Because sozinho pede sujeito + verbo."]],
+vocabUse:[["because + sujeito + verbo","I can't go because I have to work.","Não posso ir porque tenho que trabalhar."],["so (resultado)","The bus was late, so I walked.","O ônibus atrasou, então fui a pé."],["when (tempo)","When the film ended, we went home.","Quando o filme acabou, fomos para casa."],["because of + substantivo","The game stopped because of the rain.","O jogo parou por causa da chuva."]],
+dialogue:[["Mia","Why didn't you come yesterday?","Por que você não veio ontem?"],["Rafael","I stayed home because I was sick.","Fiquei em casa porque estava doente."],["Mia","Oh no. Are you better now?","Ah, não. Você está melhor agora?"],["Rafael","Yes! When I feel strong again, let's play football.","Sim! Quando eu me sentir forte de novo, vamos jogar futebol."]]},
+{explain:"<p>Combinar um encontro ouvindo em inglês é um teste de <b>detalhes</b>: quem, o quê, quando e onde. A estratégia não é entender cada palavra, e sim caçar as <b>peças que mudam o plano</b>. Na primeira ouvida, pegue só a ideia: é um convite? uma mudança de horário? Na segunda, ouça os números e os dias — são eles que você precisa anotar: <i>on Saturday</i>, <i>at four</i>, <i>at the park</i>. Preste atenção especial em palavras de virada: <b>but</b> (mas) geralmente anuncia que o plano mudou — <i>Saturday is fine, but can we meet at five?</i> — e em <b>actually</b> (na verdade), que corrige o que foi dito antes. Quem só ouve o começo da frase fica com o plano velho.</p><p>No fim de toda combinação, os falantes fazem uma <b>confirmação</b>, e você deve aprender a reconhecê-la e a fazê-la: <i>So, Saturday at four at my house. Right?</i> (“Então: sábado, às quatro, na minha casa. Certo?”). Esse <i>so</i> inicial não é “então” de resultado; é o “resumindo”. Se algo não ficou claro, não finja que entendeu: <i>Sorry, at four or at five?</i> ou <i>Can you repeat that, please?</i> salvam o encontro. E atenção aos sons parecidos que derrubam brasileiro: <i>fifteen</i> (15) contra <i>fifty</i> (50) — o acento muda: fif<b>TEEN</b> contra <b>FIF</b>ty. Quando o horário importa, confirme repetindo: <i>At five, right?</i></p>",
+examples:[["So, Saturday at four at my house. Right?","Então: sábado, às quatro, na minha casa. Certo? (confirmação)"],["Saturday is fine, but can we meet at five?","Sábado está bom, mas podemos nos encontrar às cinco? (but = mudança)"],["Sorry, can you repeat that, please?","Desculpa, pode repetir, por favor?"],["Actually, let's meet at the park, not at my house.","Na verdade, vamos nos encontrar no parque, não na minha casa."]],
+questions:[["Você ouve: “Let's meet on Friday — actually, Saturday is better.” Qual é o dia combinado?",["Saturday","Friday","Os dois"],0,"Actually corrige o plano: o dia válido é o segundo, Saturday."],["Para que serve a frase “So, Sunday at ten at the park. Right?”",["Para recusar o convite.","Para pedir desculpa.","Para confirmar o resumo do plano."],2,"É a confirmação final: dia, hora e lugar repetidos para conferir."],["Você não entendeu se é às quatro ou às cinco. O que dizer?",["Yes, thank you.","See you then!","Sorry, at four or at five?"],2,"Perguntar de novo com as duas opções evita o mal-entendido sem travar a conversa."],["Qual palavra geralmente anuncia que o plano vai mudar?",["because","but","when"],1,"But introduz o contraste: “Saturday is fine, but...” — o que vem depois é a mudança."]],
+vocabUse:[["actually","Actually, I can't come on Friday.","Na verdade, não posso ir na sexta."],["Right? (confirmação)","At seven at your house. Right?","Às sete na sua casa. Certo?"],["Can you repeat that?","Sorry, can you repeat that, please?","Desculpa, pode repetir, por favor?"],["meet at + lugar/hora","Let's meet at the station at six.","Vamos nos encontrar na estação às seis."]],
+dialogue:[["Ben","Would you like to study together this weekend?","Você gostaria de estudar junto neste fim de semana?"],["Sara","Yes! Saturday is fine, but can we meet at five?","Sim! Sábado está bom, mas podemos nos encontrar às cinco?"],["Ben","Sure. So, Saturday at five at my house. Right?","Claro. Então: sábado, às cinco, na minha casa. Certo?"],["Sara","Right. See you then!","Certo. Te vejo lá!"]]},
+{explain:"<p>Mensagem de amigo é o inglês mais real que existe: curta, direta e cheia de subentendido. Ao ler, primeiro identifique o <b>tipo</b> de cada mensagem: é convite (<i>Would you like to...?</i>), sugestão (<i>Let's... / Why don't we...?</i>), aceite (<i>Sounds great!</i>), recusa educada (<i>I'd love to, but...</i>) ou só informação (<i>I'm at the park now</i>). Quem lê palavra por palavra se perde; quem lê por <b>função</b> entende a conversa inteira em segundos. Depois, siga os <b>pronomes</b>: em <i>I called Ana. She can't come, so let's invite Tom</i>, o <i>she</i> é a Ana — rastrear quem é quem evita entender o plano ao contrário.</p><p>Repare também nos marcadores de <b>sequência e motivo</b>, que são o esqueleto da mensagem: <i>first</i> (primeiro), <i>then</i> (depois), <i>because</i> (motivo), <i>so</i> (resultado), <i>but</i> (virada). Uma mensagem típica: <i>Hi! I'm cooking tonight. Would you like to come? Come at seven because dinner is early. Let me know!</i> — o <i>let me know</i> (“me avisa”) no fim é o pedido de resposta, e ignorá-lo deixa o amigo esperando. Na hora de responder, espelhe a estrutura: aceite ou recuse com educação, confirme dia e hora, e feche com algo curto e caloroso: <i>Sounds great! See you at seven. Thanks!</i> Mensagem boa em inglês não é longa: é clara, completa e responde ao que foi perguntado.</p>",
+examples:[["Hi! Would you like to come for dinner tonight? Let me know!","Oi! Você gostaria de vir jantar hoje à noite? Me avisa!"],["I called Ana, but she can't come. Let's invite Tom.","Liguei para a Ana, mas ela não pode vir. Vamos convidar o Tom."],["First we eat, then we watch a film.","Primeiro a gente come, depois assiste a um filme."],["Come at seven because dinner is early tonight.","Venha às sete porque o jantar é cedo hoje."]],
+questions:[["Mensagem: “I'm cooking tonight. Would you like to come? Let me know!” O que o amigo quer?",["Uma resposta ao convite.","Uma receita.","Um empréstimo."],0,"Let me know = me avisa. Ele quer saber se você vai."],["Em “I called Ana. She can't come, so let's invite Tom”, quem não pode vir?",["Ana","Tom","Quem escreveu"],0,"She retoma Ana, a pessoa citada na frase anterior."],["Qual resposta completa bem a mensagem “Dinner at my house on Friday at eight. Can you come?”",["Yes.","I like dinner.","Sounds great! Friday at eight. See you then!"],2,"Aceita, confirma dia e hora e fecha com calor — responde ao que foi perguntado."],["Na frase “First we eat, then we watch a film”, then indica...",["motivo","sequência: depois","recusa"],1,"First... then... marca a ordem dos acontecimentos."]],
+vocabUse:[["Let me know!","Can you come on Sunday? Let me know!","Você pode vir no domingo? Me avisa!"],["first / then","First let's eat, then let's study.","Primeiro vamos comer, depois vamos estudar."],["tonight","Would you like to watch a film tonight?","Você gostaria de assistir a um filme hoje à noite?"],["See you then!","Friday at eight. See you then!","Sexta às oito. Te vejo lá!"]],
+dialogue:[["Mia","Hi, Leo! I'm cooking tonight. Would you like to come?","Oi, Leo! Vou cozinhar hoje à noite. Você gostaria de vir?"],["Leo","I'd love to! What time?","Adoraria! Que horas?"],["Mia","Come at seven because dinner is early. Let me know if you can!","Venha às sete porque o jantar é cedo. Me avisa se puder!"],["Leo","Sounds great. See you at seven!","Parece ótimo. Te vejo às sete!"]]},
+{explain:"<p>Fazer um convite falando tem uma fórmula de quatro movimentos que você pode decorar como um bloco: <b>abertura + convite + detalhes + checagem</b>. Exemplo completo: <i>Hi, Sara! Would you like to have coffee with me tomorrow? We can meet at the café at four. What do you think?</i> A abertura cria contato, o convite usa <i>would you like to</i>, os detalhes respondem onde e quando, e o <i>What do you think?</i> (“O que você acha?”) devolve a palavra para a outra pessoa — convite não é monólogo. Se a resposta for uma recusa, tenha o plano B na ponta da língua: <i>No problem. How about Sunday?</i> Quem só decora o convite e trava na resposta perde a conversa no segundo turno.</p><p>Na pronúncia, o segredo é falar em <b>blocos</b>, não palavra por palavra: <i>Would-you-like-to</i> sai quase como um som só, algo como “wudja-láik-tu”, com a força em <i>like</i>. Tentar pronunciar cada palavra separada e perfeita deixa a frase lenta e artificial. A entonação do convite <b>sobe</b> no fim, como pergunta de sim/não: <i>Would you like to come on Saturday?</i> ↗. E não tenha medo do erro pequeno: um convite com um errinho de preposição, dito com sorriso e clareza, funciona infinitamente melhor que o convite perfeito que nunca sai da boca. Treine o bloco inteiro em voz alta, trocando só as peças — dia, hora, atividade — até virar automático.</p>",
+examples:[["Hi, Sara! Would you like to have coffee with me tomorrow?","Oi, Sara! Você gostaria de tomar um café comigo amanhã?"],["We can meet at the café at four. What do you think?","Podemos nos encontrar no café às quatro. O que você acha?"],["No problem. How about Sunday?","Sem problema. Que tal domingo?"],["Would you like to walk in the park this afternoon?","Você gostaria de passear no parque hoje à tarde?"]],
+questions:[["Qual é a ordem natural de um convite falado?",["Abertura, convite, detalhes, checagem","Detalhes, despedida, convite","Convite, recusa, abertura"],0,"Abertura + convite + detalhes + What do you think? mantém a conversa viva."],["A pessoa recusou seu convite para sábado. Qual é um bom plano B?",["OK. Bye.","You don't like me.","No problem. How about Sunday?"],2,"Aceitar a recusa e oferecer outro dia mantém a porta aberta."],["Como soa “Would you like to” na fala natural?",["Cada palavra separada e lenta","Um bloco rápido, com força em like","Sem o would"],1,"Falar em blocos (chunks) soa natural; palavra por palavra soa robótico."],["Para que serve “What do you think?” no fim do convite?",["Para encerrar a conversa.","Para devolver a palavra e ouvir a opinião da pessoa.","Para pedir desculpa."],1,"Convite é conversa: a checagem convida a outra pessoa a responder."]],
+vocabUse:[["What do you think?","Let's meet at five. What do you think?","Vamos nos encontrar às cinco. O que você acha?"],["How about...? (plano B)","No problem. How about Sunday morning?","Sem problema. Que tal domingo de manhã?"],["this afternoon","Would you like to walk this afternoon?","Você gostaria de passear hoje à tarde?"],["meet at","We can meet at the park at ten.","Podemos nos encontrar no parque às dez."]],
+dialogue:[["Ava","Hi, Tom! Would you like to have coffee with me tomorrow?","Oi, Tom! Você gostaria de tomar um café comigo amanhã?"],["Tom","I'd love to, but I have to work tomorrow.","Adoraria, mas tenho que trabalhar amanhã."],["Ava","No problem. How about Sunday?","Sem problema. Que tal domingo?"],["Tom","Sunday is perfect. See you at four!","Domingo é perfeito. Te vejo às quatro!"]]},
+{explain:"<p>Escrever uma mensagem de convite é montar cinco peças curtas: <b>saudação, contexto, convite, detalhes e fechamento com pedido de resposta</b>. Exemplo: <i>Hi, Mia! I'm making pizza on Saturday. Would you like to come to my house? We start at seven. Let me know!</i> O contexto (“vou fazer pizza”) dá o motivo do convite e deixa a mensagem calorosa; sem ele, o convite cai do nada. Repare nos detalhes de escrita que denunciam o brasileiro: dias da semana e <i>I</i> sempre com <b>maiúscula</b> (<i>Saturday</i>, nunca <i>saturday</i>), pergunta termina com <b>?</b>, e <i>let's</i> leva apóstrofo — <i>lets</i> sem apóstrofo é outra palavra (“deixa/permitir”).</p><p>Antes de enviar, faça a revisão de três perguntas: <b>(1)</b> A pessoa sabe <b>o quê, quando e onde</b>? Convite sem hora ou lugar gera dez mensagens de vai-e-vem. <b>(2)</b> Cada verbo está na forma certa depois de <i>would you like to</i> e <i>let's</i> (base, sem <i>-s</i>)? <b>(3)</b> Pedi a resposta (<i>Let me know!</i> / <i>Can you come?</i>)? Compare a versão fraca — <i>come my house saturday</i> — com a versão completa acima: a diferença não é vocabulário difícil, é estrutura. E o registro: com amigos, mensagem curta e informal está perfeita; <i>Dear Sir</i> num convite para pizza soa como piada. Escreva como você falaria, só que revisado.</p>",
+examples:[["Hi, Mia! I'm making pizza on Saturday. Would you like to come?","Oi, Mia! Vou fazer pizza no sábado. Você gostaria de vir?"],["We start at seven at my house. Let me know!","Começamos às sete na minha casa. Me avisa!"],["Let's watch a film at my house on Friday.","Vamos assistir a um filme na minha casa na sexta."],["Can you come? I hope you can!","Você pode vir? Espero que sim!"]],
+questions:[["Qual mensagem de convite está completa (o quê, quando, onde)?",["Would you like to come to my house on Saturday at seven?","Come to my house.","Saturday pizza yes?"],0,"Convite + lugar + dia + hora: a pessoa consegue responder sim ou não sem perguntar mais nada."],["Qual frase está escrita corretamente?",["lets meet on saturday","Let's meets on Saturday.","Let's meet on Saturday."],2,"Let's com apóstrofo, verbo na base e Saturday com maiúscula."],["Para que serve o contexto no começo da mensagem (“I'm making pizza on Saturday”)?",["Para encher espaço.","Para recusar.","Para dar o motivo e deixar o convite caloroso."],2,"O contexto prepara o convite; sem ele, a mensagem cai do nada."],["Qual fechamento pede a resposta da pessoa?",["See you.","Let me know if you can come!","Good night."],1,"Let me know pede confirmação e evita que o convite fique sem resposta."]],
+vocabUse:[["I'm making / cooking...","I'm cooking dinner on Sunday. Would you like to come?","Vou fazer o jantar no domingo. Você gostaria de vir?"],["We start at...","We start at seven. Don't be late!","Começamos às sete. Não se atrase!"],["I hope you can!","The party is on Friday. I hope you can come!","A festa é na sexta. Espero que você possa vir!"],["Let me know if...","Let me know if you can come.","Me avisa se você puder vir."]],
+dialogue:[["Rafael","Hi, Maya! I'm making pizza on Saturday. Would you like to come?","Oi, Maya! Vou fazer pizza no sábado. Você gostaria de vir?"],["Maya","I'd love to! What time do we start?","Adoraria! Que horas começamos?"],["Rafael","We start at seven at my house. Let me know if you can!","Começamos às sete na minha casa. Me avisa se puder!"],["Maya","I can! See you on Saturday.","Posso! Te vejo no sábado."]]},
+{explain:"<p>Organizar um encontro de verdade é juntar tudo da unidade numa negociação: <b>convidar, sugerir, lidar com um “não posso”, ajustar e confirmar</b>. O roteiro natural é: alguém propõe (<i>Why don't we have a picnic on Sunday?</i>), outra pessoa aceita ou aponta um problema (<i>Sunday is difficult for me because I work. How about Saturday?</i>), o grupo ajusta (<i>Saturday works for me. Let's meet at the park at eleven.</i>) e alguém fecha com o resumo (<i>So, Saturday at eleven at the park. See you there!</i>). Repare em <b>works for me</b> (“funciona pra mim / pra mim está bom”) e <b>is difficult for me</b>: são as frases que destravam qualquer combinação, porque falam do horário, não da vontade.</p><p>O erro mais comum na missão é desistir no primeiro <i>can't</i>. Em inglês social, recusa de horário quase sempre vem com <b>contraproposta</b> — e espera-se o mesmo de você. Se a pessoa diz <i>I can't on Sunday</i>, a conversa não acabou: pergunte <i>When is good for you?</i> (“Quando é bom pra você?”) ou ofereça duas opções: <i>Saturday morning or afternoon?</i> Dar opções fechadas facilita o sim. E o passo que brasileiro mais esquece: a <b>confirmação final com resumo</b>. Sem ela, cada um guarda um plano diferente na cabeça. Quem resume — dia, hora, lugar — é quem garante que o encontro aconteça.</p>",
+examples:[["Why don't we have a picnic on Sunday?","Que tal a gente fazer um piquenique no domingo?"],["Sunday is difficult for me because I work. How about Saturday?","Domingo é difícil pra mim porque trabalho. Que tal sábado?"],["Saturday works for me. Let's meet at the park at eleven.","Sábado funciona pra mim. Vamos nos encontrar no parque às onze."],["When is good for you — morning or afternoon?","Quando é bom pra você — de manhã ou à tarde?"]],
+questions:[["Seu amigo diz: “I can't on Sunday.” Qual é a melhor continuação?",["When is good for you?","OK, bye.","You never come."],0,"Recusa de horário pede contraproposta ou a pergunta When is good for you?"],["O que significa “Saturday works for me”?",["Sábado está bom pra mim.","Sábado eu trabalho.","Sábado não funciona."],0,"Works for me = funciona pra mim, o horário serve."],["Qual frase fecha bem a organização de um encontro?",["Maybe Saturday, maybe not.","I like picnics.","So, Saturday at eleven at the park. See you there!"],2,"O resumo com dia, hora e lugar confirma o plano para todo mundo."],["Por que oferecer duas opções (“morning or afternoon?”) ajuda?",["Porque é mais educado que perguntar.","Porque facilita o sim: a pessoa só escolhe.","Porque evita o verbo."],1,"Opções fechadas tiram o peso de inventar um horário do zero."]],
+vocabUse:[["works for me","Friday evening works for me.","Sexta à noite funciona pra mim."],["is difficult for me","Monday is difficult for me because I study.","Segunda é difícil pra mim porque estudo."],["When is good for you?","I can't today. When is good for you?","Hoje não posso. Quando é bom pra você?"],["have a picnic","Why don't we have a picnic in the park?","Que tal a gente fazer um piquenique no parque?"]],
+dialogue:[["Leo","Why don't we have a picnic on Sunday?","Que tal a gente fazer um piquenique no domingo?"],["Mia","Sunday is difficult for me because I work. How about Saturday?","Domingo é difícil pra mim porque trabalho. Que tal sábado?"],["Leo","Saturday works for me. Let's meet at the park at eleven.","Sábado funciona pra mim. Vamos nos encontrar no parque às onze."],["Mia","Perfect. So, Saturday at eleven at the park. See you there!","Perfeito. Então: sábado, às onze, no parque. Te vejo lá!"]]},
+{explain:"<p>Revisão da unidade é montar o <b>mapa de decisões</b>: diante de cada situação social, qual estrutura usar? Para <b>convidar uma pessoa</b> com educação: <i>Would you like to + verbo?</i> Para <b>sugerir algo em grupo, incluindo você</b>: <i>Let's + verbo</i> (decisão animada) ou <i>Why don't we + verbo?</i> (ideia aberta a discussão). Para <b>aceitar</b>: <i>I'd love to! / Sounds great!</i> Para <b>recusar sem machucar</b>: elogio + <i>but I can't</i> + motivo + <i>maybe next time</i>. E para <b>ligar ideias</b>: <i>because</i> aponta para o motivo, <i>so</i> para o resultado, <i>when</i> para o momento. Se você sabe escolher a peça pela situação, você domina a unidade — decorar frase solta não basta.</p><p>As armadilhas que mais derrubam na avaliação são sempre as mesmas, então confira uma a uma: <b>(1)</b> <i>Let's to go</i> — sem <i>to</i> depois de <i>let's</i>; <b>(2)</b> <i>Would you like go?</i> — falta o <i>to</i> antes do verbo; <b>(3)</b> <i>because tired</i> — <i>because</i> pede sujeito + verbo; <b>(4)</b> <i>Because..., so...</i> juntos — escolha um conector; <b>(5)</b> <i>when I will arrive</i> — depois de <i>when</i>, futuro vira presente; <b>(6)</b> responder <i>Yes, I like</i> a um convite — o certo é <i>I'd love to</i>. Na prova, antes de responder, pergunte: “isto é convite, sugestão, aceite, recusa ou ligação de ideias?” A resposta certa quase sempre é a única que combina com a função da frase.</p>",
+examples:[["Would you like to come? — I'd love to!","Você gostaria de vir? — Adoraria! (convite + aceite)"],["Let's study together. Why don't we start now?","Vamos estudar juntos. Que tal a gente começar agora? (sugestões)"],["I can't today because I work, so let's meet tomorrow.","Hoje não posso porque trabalho, então vamos nos encontrar amanhã."],["When you arrive, call me.","Quando você chegar, me liga. (when + presente)"]],
+questions:[["Você quer convidar sua amiga para jantar, com educação. Qual frase?",["Would you like to have dinner with me?","Come to dinner!","Let's you have dinner?"],0,"Would you like to + verbo é o convite educado para uma pessoa."],["Qual frase tem erro?",["Let's go home.","I stayed home because I was tired.","When I will arrive, I'll call you."],2,"Depois de when não vai will: When I arrive, I'll call you."],["Complete: It was late, ___ we went home.",["because","so","when"],1,"A segunda parte é o resultado de estar tarde: so."],["Qual recusa mantém a amizade e abre outra chance?",["No, I don't want to.","I'd love to, but I can't today. Maybe next time?","Maybe."],1,"Elogio + motivo + porta aberta: a fórmula completa da recusa educada."]],
+vocabUse:[["Would you like to...?","Would you like to visit me this weekend?","Você gostaria de me visitar neste fim de semana?"],["Let's / Why don't we","Let's walk. Why don't we take the park road?","Vamos a pé. Que tal a gente ir pela rua do parque?"],["because / so","I was tired, so I slept early because I worked a lot.","Eu estava cansado, então dormi cedo porque trabalhei muito."],["See you then!","Sunday at ten. See you then!","Domingo às dez. Te vejo lá!"]],
+dialogue:[["Sara","Would you like to have lunch with me on Sunday?","Você gostaria de almoçar comigo no domingo?"],["Ben","I'd love to! Why don't we cook together?","Adoraria! Que tal a gente cozinhar junto?"],["Sara","Great idea. Come at twelve because lunch is early.","Ótima ideia. Venha às doze porque o almoço é cedo."],["Ben","Perfect. See you then!","Perfeito. Te vejo lá!"]]}
+],
+[
+// ---------- UNIDADE 10 (índice 9): Inglês da vida real e avaliação A2 ----------
+{explain:"<p>Revisar o passado é enxergar o sistema, não decorar verbos soltos. Há três peças: <b>verbos regulares</b> com <i>-ed</i> (<i>worked, watched, studied</i> — atenção: <i>study → studied</i>, o <i>y</i> vira <i>i</i>), <b>irregulares</b> que mudam de forma (<i>go → went, see → saw, buy → bought, have → had</i>) e o verbo <b>be</b> no passado: <i>I/he/she/it <b>was</b></i>, <i>you/we/they <b>were</b></i>. O ponto que conecta tudo: nas <b>perguntas e negações</b>, quem carrega o passado é o <b>did/didn't</b>, e o verbo principal <b>volta à forma base</b>: <i>Did you <b>go</b>?</i> (nunca <i>Did you went?</i>), <i>I didn't <b>see</b> him.</i> Pense no <i>did</i> como um mensageiro que já avisou “é passado”, então o verbo não precisa avisar de novo.</p><p>Para contar uma história, o passado sozinho não basta: é a <b>cadeia</b> que faz sentido — <i>First, we went to the beach. Then we had lunch. After that, it rained, so we went home. Finally, we watched a film.</i> Os marcadores <i>yesterday, last night, last week, ago</i> (<i>two days ago</i> = há dois dias) ancoram a história no tempo e <b>exigem</b> verbo no passado: <i>Yesterday I go</i> é o erro que mais entrega o brasileiro. E cuidado com a pronúncia do <i>-ed</i>: ele soa /t/ em <i>worked</i>, /d/ em <i>played</i> e só vira sílaba extra /ɪd/ depois de <i>t/d</i>, como em <i>wanted, needed</i>. Falar <i>work-ed</i> com sílaba a mais marca sotaque na hora.</p>",
+examples:[["Yesterday I went to the market and bought fruit.","Ontem fui ao mercado e comprei frutas."],["Did you see the film last night? — No, I didn't.","Você viu o filme ontem à noite? — Não vi."],["They were at home, but she was at work.","Eles estavam em casa, mas ela estava no trabalho."],["First we cooked, then we ate, and finally we rested.","Primeiro cozinhamos, depois comemos e finalmente descansamos."]],
+questions:[["Complete: Did you ___ to school yesterday?",["go","went","goes"],0,"O did já marca o passado; o verbo volta à base: Did you go...?"],["Qual frase sobre planos futuros está correta?",["I didn't went home.","I don't went home yesterday.","I didn't go home."],2,"Didn't + verbo na base. O passado está no didn't, não no verbo."],["Complete: Last night they ___ very tired.",["was","are","were"],2,"They pede were; was é para I/he/she/it. E last night exige passado."],["Como se pronuncia o -ed de “wanted”?",["Sem som nenhum","Como sílaba extra: want-ed","Como /t/ seco"],1,"Depois de t/d, o -ed vira sílaba: wanted, needed. Nos outros casos é /t/ ou /d/."]],
+vocabUse:[["went / saw / bought","I went to the shop and bought bread.","Fui à loja e comprei pão."],["didn't + base","She didn't call me yesterday.","Ela não me ligou ontem."],["was / were","I was busy, but they were free.","Eu estava ocupado(a), mas eles estavam livres."],["two days ago","I saw Ana two days ago.","Vi a Ana há dois dias."]],
+dialogue:[["Maya","How was your weekend, Rafael?","Como foi seu fim de semana, Rafael?"],["Rafael","Great! I went to the beach on Saturday.","Ótimo! Fui à praia no sábado."],["Maya","Did you swim?","Você nadou?"],["Rafael","Yes, but the water was cold, so we didn't stay long.","Sim, mas a água estava fria, então não ficamos muito."]]},
+{explain:"<p>O futuro do A2 tem duas ferramentas com empregos diferentes, e confundi-las é o erro clássico. <b>Be going to + verbo</b> é o <b>plano já decidido</b>, pensado antes da conversa: <i>I'm going to study tonight</i> (já decidi, está na minha agenda). <b>Will ('ll) + verbo</b> é a <b>decisão do momento</b>, a promessa e a oferta espontânea: o telefone toca e você diz <i>I'll get it!</i> (“Deixa que eu atendo!”); alguém está com a sacola pesada e você oferece <i>I'll help you.</i> Se você disser <i>I'm going to help you</i> nesse momento, soa como plano antigo, estranho. A pergunta-teste: “eu já sabia disso antes de abrir a boca?” Se sim, <i>going to</i>; se decidi agora, <i>will</i>.</p><p>A montagem tem armadilhas próprias. Em <i>going to</i>, não esqueça o <b>be</b> conjugado: <i>I <b>am</b> going to, she <b>is</b> going to, they <b>are</b> going to</i> — <i>I going to study</i> está incompleto. E repare que <i>going</i> tem dois empregos: <i>I'm going <b>to school</b></i> (estou indo para a escola — movimento, lugar) contra <i>I'm going <b>to study</b></i> (vou estudar — plano, verbo). O que vem depois do <i>to</i> decide: lugar ou verbo. Com <i>will</i>, o verbo vem pelado, sem <i>to</i>: <i>I'll call you</i>, nunca <i>I'll to call you</i>. Para perguntar de planos: <i>What are you going to do tomorrow?</i> — a pergunta mais útil do fim de semana.</p>",
+examples:[["I'm going to visit my family next week.","Vou visitar minha família na semana que vem. (plano decidido)"],["The phone is ringing. I'll get it!","O telefone está tocando. Deixa que eu atendo! (decisão do momento)"],["She is going to study medicine.","Ela vai estudar medicina. (plano) — repare no is"],["What are you going to do tomorrow?","O que você vai fazer amanhã?"]],
+questions:[["Seu amigo está com sacolas pesadas. Você oferece ajuda na hora. Qual frase?",["I'll help you!","I'm going to help you next week.","I help you yesterday."],0,"Oferta espontânea, decidida no momento, usa will: I'll help you!"],["Complete: They ___ going to travel in July.",["are","is","am"],0,"They pede are: They are going to travel. O be não pode faltar."],["Qual frase fala de um plano, e não de movimento?",["I'm going to school now.","I'm going to the park.","I'm going to study tonight."],2,"Going to + verbo (study) é plano; going to + lugar (school, park) é movimento."],["Qual frase comparativa está correta?",["I'll to call you tonight.","I'll call you tonight.","I will calls you tonight."],1,"Will + verbo na base, sem to e sem -s: I'll call you."]],
+vocabUse:[["be going to + verbo","We are going to cook together on Sunday.","A gente vai cozinhar junto no domingo."],["I'll + verbo (oferta)","I'll open the door for you.","Eu abro a porta pra você."],["next week / tomorrow","I'm going to rest tomorrow.","Vou descansar amanhã."],["What are you going to do?","What are you going to do this weekend?","O que você vai fazer neste fim de semana?"]],
+dialogue:[["Tom","What are you going to do tomorrow, Ava?","O que você vai fazer amanhã, Ava?"],["Ava","I'm going to visit my sister. And you?","Vou visitar minha irmã. E você?"],["Tom","I'm going to study. The test is on Monday.","Vou estudar. A prova é na segunda."],["Ava","Good luck! I'll call you on Sunday.","Boa sorte! Te ligo no domingo."]]},
+{explain:"<p>Comparar em inglês é escolher a ferramenta pelo <b>tamanho do adjetivo</b>. Adjetivos curtos (uma sílaba, ou duas terminadas em <i>-y</i>) ganham <b>-er + than</b>: <i>bigger than, faster than, happier than</i>. Adjetivos longos usam <b>more + adjetivo + than</b>: <i>more expensive than, more interesting than</i>. Nunca os dois juntos: <i>more bigger</i> é o erro número um. A ortografia também muda: consoante final dobra em <i>big → bigger, hot → hotter</i>, e o <i>y</i> vira <i>i</i> em <i>happy → happier, easy → easier</i>. E o <b>than</b> é obrigatório quando você diz com o que está comparando: <i>This city is bigger <b>than</b> mine</i> — sem <i>than</i>, a comparação fica pendurada.</p><p>Quando são <b>três ou mais</b> e um vence todos, entra o superlativo: <b>the + adjetivo-est</b> ou <b>the most + adjetivo</b>: <i>the biggest city, the most expensive restaurant</i>. O <i>the</i> não é opcional. Os irregulares que você precisa ter na ponta da língua: <i>good → better → the best</i> e <i>bad → worse → the worst</i> — <i>more good</i> e <i>the goodest</i> não existem. Para reforçar uma diferença grande, use <b>much</b> antes do comparativo: <i>much bigger, much better</i> (“muito maior/melhor”). E compare coisas da mesma categoria: <i>My house is bigger than yours</i> (a minha contra a sua) — o <i>yours/mine</i> evita repetir o substantivo e deixa a frase elegante.</p>",
+examples:[["This city is bigger than mine, but mine is quieter.","Esta cidade é maior que a minha, mas a minha é mais calma."],["The train is more expensive than the bus.","O trem é mais caro que o ônibus."],["She is the best student in the class.","Ela é a melhor aluna da turma."],["Today is much hotter than yesterday.","Hoje está muito mais quente que ontem."]],
+questions:[["Complete: My bag is ___ than yours.",["bigger","more big","biggest"],0,"Big é curto: bigger than, com o g dobrado. More bigger junta as duas ferramentas."],["Qual é o superlativo correto de “good”?",["the goodest","the most good","the best"],2,"Good é irregular: good → better → the best."],["Complete: This book is ___ interesting than that one.",["most","more","-er"],1,"Adjetivo longo (interesting) usa more + adjetivo + than."],["Qual frase de conselho está correta?",["She is more happy than me.","She is happier than me.","She is happiest than me."],1,"Happy vira happier (y → i + er). Superlativo não combina com than."]],
+vocabUse:[["-er than","My brother is taller than me.","Meu irmão é mais alto que eu."],["more ... than","English is more useful than I thought.","Inglês é mais útil do que eu pensava."],["the best / the worst","That was the best day of my life.","Aquele foi o melhor dia da minha vida."],["much + comparativo","This road is much safer than that one.","Esta estrada é muito mais segura que aquela."]],
+dialogue:[["Leo","Is your city bigger than mine?","Sua cidade é maior que a minha?"],["Mia","Yes, much bigger. But yours is quieter.","Sim, muito maior. Mas a sua é mais calma."],["Leo","And the food? Which city has the best food?","E a comida? Qual cidade tem a melhor comida?"],["Mia","Mine, of course! You should visit me.","A minha, claro! Você deveria me visitar."]]},
+{explain:"<p>Conselho e obrigação moram numa <b>escala de força</b>, e escolher o degrau errado muda o sentido inteiro. <b>Should</b> é conselho, opinião: <i>You should rest</i> (“Você deveria descansar” — eu acho, mas você decide). <b>Have to</b> é obrigação que vem de fora — regra, trabalho, horário: <i>I have to work on Saturday</i> (não é escolha minha). <b>Must</b> é o mais forte, regra séria ou convicção de quem fala: <i>You must stop at a red light.</i> A montagem: <i>should/must + verbo na base</i>, sem <i>to</i> e sem <i>-s</i> (<i>she should rest</i>, nunca <i>she should rests</i>); já <i>have to</i> conjuga como verbo comum: <i>she <b>has to</b> work, <b>Do</b> you have to go?, I <b>didn't have to</b> pay yesterday</i>.</p><p>A armadilha mais perigosa do A2 é o par <b>don't have to</b> contra <b>mustn't</b>, porque em português os dois parecem “não pode/precisa”, mas em inglês são <b>opostos</b>: <i>You <b>don't have to</b> come</i> = “Você <b>não precisa</b> vir” (liberdade, tanto faz); <i>You <b>mustn't</b> come</i> = “Você <b>não pode</b> vir” (proibição). Trocar um pelo outro transforma um convite gentil numa proibição — ou uma regra de segurança numa sugestão. Para conselho negativo, <b>shouldn't</b>: <i>You shouldn't drive when you're tired.</i> E repare na conexão com a unidade anterior: conselho bom vem com motivo — <i>You should sleep early <b>because</b> you have to work tomorrow</i> junta <i>should</i>, <i>because</i> e <i>have to</i> numa frase só, que é exatamente o inglês da vida real.</p>",
+examples:[["You should rest today. You look tired.","Você deveria descansar hoje. Você parece cansado(a). (conselho)"],["I have to work on Saturday.","Tenho que trabalhar no sábado. (obrigação de fora)"],["You don't have to come if you're busy.","Você não precisa vir se estiver ocupado(a). (liberdade)"],["You mustn't drive after drinking.","Você não pode dirigir depois de beber. (proibição)"]],
+questions:[["“You don't have to pay.” O que isso significa?",["Você não precisa pagar.","É proibido pagar.","Você deveria pagar."],0,"Don't have to = não precisa, sem obrigação. Proibição seria mustn't."],["Complete: She ___ to get up early every day.",["have","should","has"],2,"Com she, have to vira has to. Should não aceita o to depois dele."],["Qual frase dá um conselho correto?",["You should to sleep early.","You should sleeps early.","You should sleep early."],2,"Should + verbo na base, sem to e sem -s."],["Um médico diz: “You ___ smoke. It's very bad for you.” Qual palavra é proibição forte?",["don't have to","mustn't","should"],1,"Mustn't proíbe. Don't have to só diria que fumar não é necessário — o oposto do sentido."]],
+vocabUse:[["should + verbo","You should drink more water.","Você deveria beber mais água."],["have to / has to","He has to study tonight.","Ele tem que estudar hoje à noite."],["don't have to","We don't have to hurry. We have time.","A gente não precisa ter pressa. Temos tempo."],["mustn't","You mustn't use your phone in class.","Você não pode usar o celular na aula."]],
+dialogue:[["Sara","I'm so tired today, Ben.","Estou tão cansada hoje, Ben."],["Ben","You should rest. Do you have to work tonight?","Você deveria descansar. Você tem que trabalhar hoje à noite?"],["Sara","No, I don't have to. But I have to cook dinner.","Não, não preciso. Mas tenho que fazer o jantar."],["Ben","Then rest first. You shouldn't cook when you're tired.","Então descanse primeiro. Você não deveria cozinhar cansada."]]},
+{explain:"<p>Listening integrado é ouvir uma conversa que mistura <b>passado, plano, comparação e conselho</b> — como a vida real. A chave é ouvir pelas <b>palavras-sinal de tempo e função</b>, não por cada palavra. Passado se anuncia com <i>yesterday, last week</i> e verbos mudados (<i>went, saw, was</i>); plano, com <i>going to</i> e <i>tomorrow, next week</i>; comparação, com o som de <i>-er than</i> e <i>the best</i>; conselho, com <i>should</i>; obrigação, com <i>have to</i>. Antes de ouvir, <b>preveja</b>: se a pergunta é “o que ela vai fazer amanhã?”, seu ouvido já sabe caçar <i>going to</i>. Quem ouve sem previsão tenta traduzir tudo e se afoga; quem prevê pesca só o que importa.</p><p>Na prática, faça três passagens com missões diferentes: <b>primeira</b>, só a ideia geral — quem fala, sobre o quê, clima bom ou ruim; <b>segunda</b>, os detalhes que as perguntas pedem — dias, horas, lugares, números; <b>terceira</b>, confira as viradas — <i>but</i> e <i>actually</i> costumam trocar o plano no meio, e a resposta certa é quase sempre a <b>segunda</b> versão. Atenção aos sons que o português não tem: o <i>didn't</i> rápido quase some na frase (<i>I didn't go</i> soa “ai-dínt-gôu”), e é ele que inverte o sentido. Se você perdeu uma palavra, não pare: o contexto das frases vizinhas geralmente entrega o sentido — travar numa palavra faz perder as três seguintes.</p>",
+examples:[["Yesterday I was busy, but tomorrow I'm going to rest.","Ontem eu estava ocupado(a), mas amanhã vou descansar. (passado → plano)"],["This hotel is cheaper than that one, so let's stay here.","Este hotel é mais barato que aquele, então vamos ficar aqui."],["You should take the bus because you have to arrive early.","Você deveria pegar o ônibus porque tem que chegar cedo."],["Actually, I didn't go yesterday. I'm going to go today.","Na verdade, não fui ontem. Vou hoje. (actually corrige)"]],
+questions:[["Você ouve: “I wanted to travel last week, but I had to work. I'm going to travel next week.” Quando a pessoa vai viajar?",["Semana que vem","Semana passada","Nunca"],0,"Last week ela teve que trabalhar; o plano com going to é next week."],["Qual palavra-sinal anuncia um conselho?",["should","yesterday","than"],0,"Should marca conselho; yesterday marca passado e than, comparação."],["Você ouve: “Let's meet at five — actually, six is better.” Qual é a hora combinada?",["Five","As duas","Six"],2,"Actually corrige o plano: vale a segunda hora, six."],["Qual é a melhor estratégia se você perder uma palavra ouvindo?",["Parar e tentar lembrar a palavra.","Continuar ouvindo e usar o contexto.","Desistir da conversa."],1,"O contexto entrega o sentido; travar numa palavra faz perder o resto."]],
+vocabUse:[["last week / next week","Last week I worked a lot; next week I'm going to rest.","Semana passada trabalhei muito; semana que vem vou descansar."],["had to (passado de have to)","I had to stay home yesterday.","Tive que ficar em casa ontem."],["cheaper / more expensive than","The bus is cheaper than the train.","O ônibus é mais barato que o trem."],["actually (correção)","Actually, the meeting is on Friday, not Thursday.","Na verdade, a reunião é na sexta, não na quinta."]],
+dialogue:[["Maya","Last week I worked every day. I was so tired!","Semana passada trabalhei todos os dias. Eu estava tão cansada!"],["Rafael","You should rest this weekend.","Você deveria descansar neste fim de semana."],["Maya","I am! I'm going to the beach tomorrow.","Vou descansar! Vou à praia amanhã."],["Rafael","Great. The beach is better than the city in summer.","Ótimo. A praia é melhor que a cidade no verão."]]},
+{explain:"<p>Reading integrado é ler um texto curto — mensagem, post, e-mail simples — e extrair <b>ideia central, detalhes e inferências</b> sem traduzir cada palavra. O método: <b>primeiro</b> leia tudo rápido para saber do que se trata (é um convite? uma história? um plano?); <b>depois</b> volte às perguntas e <b>localize a evidência</b> no texto — a resposta certa está escrita em algum lugar, e você deve conseguir apontar onde. Palavras desconhecidas se resolvem pelo <b>contexto</b>: em <i>The hotel was expensive, so we stayed in a cheaper one</i>, mesmo sem saber <i>expensive</i>, o <i>cheaper</i> e o <i>so</i> entregam que o primeiro custava muito. Pular a palavra difícil e ler a frase inteira é habilidade, não preguiça.</p><p>Siga os fios que costuram o texto: <b>pronomes</b> (<i>she, it, they</i> retomam quem já foi citado), <b>conectores</b> (<i>because</i> = motivo, <i>so</i> = resultado, <i>but</i> = virada, <i>when</i> = tempo) e <b>marcadores de tempo</b> (<i>yesterday</i> puxa passado, <i>tomorrow</i> puxa plano). A inferência — o que o texto sugere sem dizer — nasce desses fios: se alguém escreve <i>I studied a lot last night because the test is today. I'm going to sleep early tonight</i>, você infere cansaço sem a palavra <i>tired</i> aparecer. Na avaliação, desconfie da alternativa que copia palavras do texto mas troca o sentido: ela é a armadilha clássica. A certa geralmente <b>reformula</b> a ideia com outras palavras.</p>",
+examples:[["The hotel was expensive, so we stayed in a cheaper one.","O hotel era caro, então ficamos num mais barato. (contexto entrega expensive)"],["I studied a lot last night because the test is today.","Estudei muito ontem à noite porque a prova é hoje."],["She called me, but I didn't answer because I was busy.","Ela me ligou, mas não atendi porque estava ocupado(a)."],["When I arrived, they were cooking dinner.","Quando cheguei, eles estavam fazendo o jantar."]],
+questions:[["Texto: “The restaurant was full, so we ate at home.” Por que eles comeram em casa?",["Porque o restaurante estava cheio.","Porque a comida de casa é melhor.","Porque era tarde."],0,"O so liga resultado ao motivo: restaurante cheio → comer em casa. É a evidência no texto."],["Texto: “I worked all day yesterday. Today I'm going to rest.” O que dá para inferir?",["A pessoa odeia trabalhar.","A pessoa vai viajar.","A pessoa está cansada."],2,"Trabalhar o dia todo + plano de descansar sugere cansaço, mesmo sem a palavra tired."],["Você encontra uma palavra desconhecida numa frase. Qual é a melhor estratégia?",["Parar de ler.","Ler a frase inteira e usar o contexto.","Traduzir o texto todo palavra por palavra."],1,"O contexto ao redor geralmente entrega o sentido; travar quebra a leitura."],["Numa prova de leitura, qual alternativa merece desconfiança?",["A que reformula a ideia do texto.","A que copia palavras do texto mas troca o sentido.","A mais curta."],1,"Copiar palavras trocando o sentido é a armadilha clássica; a certa reformula."]],
+vocabUse:[["full (cheio/lotado)","The bus was full, so I walked.","O ônibus estava lotado, então fui a pé."],["expensive / cheap","This shop is expensive. That one is cheaper.","Esta loja é cara. Aquela é mais barata."],["answer (atender/responder)","I called you, but you didn't answer.","Te liguei, mas você não atendeu."],["all day","We studied all day yesterday.","Estudamos o dia todo ontem."]],
+dialogue:[["Ben","I read your message. The restaurant was full?","Li sua mensagem. O restaurante estava lotado?"],["Sara","Yes, so we ate at home. It was cheaper, too.","Sim, então comemos em casa. Foi mais barato também."],["Ben","Good idea. Home food is often better.","Boa ideia. Comida de casa geralmente é melhor."],["Sara","True! Next time, you should come and cook with us.","Verdade! Da próxima vez, você deveria vir cozinhar com a gente."]]},
+{explain:"<p>Falar da sua história e dos seus planos é a prova final do A2 falado, e ela tem um <b>arco</b> simples que você pode reutilizar para sempre: <b>passado → sentimento/motivo → plano → convite</b>. Exemplo: <i>Last year I moved to a new city. It was difficult because I didn't know anyone. Now I'm happier here, and next month I'm going to start a new job. Would you like to visit me?</i> Repare como cada estrutura entra no seu lugar: passado para o fato (<i>moved, was, didn't know</i>), <i>because</i> para o motivo, comparativo para a mudança (<i>happier</i>), <i>going to</i> para o plano e <i>would you like to</i> para fechar com convite. Não é uma lista de frases soltas: é uma história com começo, meio e futuro.</p><p>Dois recursos salvam qualquer conversa. O primeiro é a <b>pergunta de volta</b>: depois de contar algo, devolva com <i>And you? What about you?</i> — conversa é pingue-pongue, não palestra. O segundo é o <b>reparo</b>: quando travar ou errar, use <i>Sorry, I mean...</i> (“Desculpa, quero dizer...”) ou <i>How do you say... in English?</i> em vez de silêncio e vergonha. Falante bom não é quem nunca erra; é quem se corrige e continua. E mantenha os tempos verbais fiéis aos marcadores: se começou com <i>last year</i>, os verbos ficam no passado até você sinalizar a virada com <i>now</i> ou <i>next month</i>. Misturar <i>Yesterday I go and tomorrow I went</i> confunde mais que qualquer erro de vocabulário.</p>",
+examples:[["Last year I moved to a new city because I got a new job.","Ano passado me mudei para uma cidade nova porque consegui um emprego novo."],["It was difficult at first, but now I'm happier here.","Foi difícil no começo, mas agora estou mais feliz aqui."],["Next month I'm going to start English classes.","No mês que vem vou começar aulas de inglês."],["And you? What are you going to do this year?","E você? O que você vai fazer este ano?"]],
+questions:[["Qual é o arco natural de “minha história e meus planos”?",["Passado, motivo/sentimento, plano, convite","Plano, convite, passado, motivo","Convite, passado, despedida"],0,"Passado → because → going to → would you like to: começo, meio e futuro."],["Você errou uma palavra falando. Qual recurso mantém a conversa viva?",["Ficar em silêncio.","Recomeçar do zero.","Sorry, I mean... e continuar."],2,"O reparo (Sorry, I mean...) corrige e segue; silêncio mata a conversa."],["Complete mantendo o tempo certo: Yesterday I ___ home late, but tomorrow I'm going to leave early.",["go","going","went"],2,"Yesterday exige passado (went); tomorrow com going to marca o plano."],["Para que serve “And you? What about you?”?",["Para encerrar a conversa.","Para devolver a palavra e manter o pingue-pongue.","Para pedir desculpa."],1,"Pergunta de volta transforma monólogo em conversa."]],
+vocabUse:[["at first","At first it was difficult, but now it's easier.","No começo foi difícil, mas agora está mais fácil."],["move to (mudar-se)","I moved to a bigger city last year.","Me mudei para uma cidade maior ano passado."],["Sorry, I mean...","I went on Friday — sorry, I mean Saturday.","Fui na sexta — desculpa, quero dizer sábado."],["What about you?","I'm going to travel in July. What about you?","Vou viajar em julho. E você?"]],
+dialogue:[["Ava","Last year I moved to this city. At first it was difficult.","Ano passado me mudei para esta cidade. No começo foi difícil."],["Tom","Why was it difficult?","Por que foi difícil?"],["Ava","Because I didn't know anyone. But now I'm happier here.","Porque eu não conhecia ninguém. Mas agora estou mais feliz aqui."],["Tom","That's great. What are you going to do next?","Que ótimo. O que você vai fazer agora?"]]},
+{explain:"<p>Uma mensagem completa de A2 junta, em poucos parágrafos curtos, tudo que você sabe: <b>saudação, notícia do passado, plano futuro, um conselho ou comparação, convite e fechamento</b>. Modelo: <i>Hi, Leo! Last weekend I went to the beach with my family. The water was colder than I thought, but we had fun. Next Saturday I'm going to cook at home. You should come! Would you like to have dinner with us at seven? Let me know. See you soon, Mia.</i> Cada frase tem um trabalho claro, e os conectores (<i>but, because, so</i>) costuram as ideias em vez de deixar frases soltas empilhadas. Repare: não há nenhuma palavra difícil — a qualidade está na <b>organização</b>.</p><p>A revisão final é onde a mensagem sobe de nível, e ela segue os marcadores de tempo: sublinhe cada expressão de tempo (<i>last weekend, next Saturday</i>) e confira se o verbo vizinho combina — passado com <i>last</i>, <i>going to</i> com <i>next</i>. Depois confira os pares perigosos: <i>should</i> sem <i>to</i>, comparativo com <i>than</i>, <i>would you like to</i> com <i>to</i>, <i>let's</i> sem <i>to</i>. Por fim, leia em voz alta: onde você tropeçar, provavelmente falta uma palavra ou a ordem está trocada. Escrever bem no A2 não é escrever longo; é escrever <b>claro, completo e revisado</b> — oito frases certas valem mais que vinte confusas.</p>",
+examples:[["Hi, Leo! Last weekend I went to the beach with my family.","Oi, Leo! No fim de semana passado fui à praia com minha família."],["The water was colder than I thought, but we had fun.","A água estava mais fria do que eu pensava, mas nos divertimos."],["Next Saturday I'm going to cook at home. You should come!","No próximo sábado vou cozinhar em casa. Você deveria vir!"],["Would you like to have dinner with us at seven? Let me know.","Você gostaria de jantar com a gente às sete? Me avisa."]],
+questions:[["Qual ordem organiza bem uma mensagem completa?",["Saudação, notícia do passado, plano, convite, fechamento","Convite, saudação, passado, fechamento","Plano, plano, plano, despedida"],0,"Saudação → passado → plano → convite → fechamento: cada parte com um trabalho."],["Na revisão, o que você confere ao lado de “last weekend”?",["Se o verbo está no passado.","Se há um comparativo.","Se a frase é longa."],0,"Marcador de tempo manda no verbo: last weekend pede passado."],["Qual frase da mensagem tem erro?",["You should come!","Would you like to have dinner with us?","Let's to cook together."],2,"Let's não aceita to: Let's cook together."],["Para que serve ler a mensagem em voz alta na revisão?",["Para decorar.","Onde você tropeça, provavelmente há erro de ordem ou palavra faltando.","Para treinar sotaque apenas."],1,"O ouvido pega o que o olho deixa passar."]],
+vocabUse:[["have fun","We had fun at the beach yesterday.","Nos divertimos na praia ontem."],["colder / hotter than I thought","The water was colder than I thought.","A água estava mais fria do que eu pensava."],["See you soon","Write soon! See you soon.","Escreve logo! Até logo."],["Let me know","Dinner is at seven. Let me know if you can come.","O jantar é às sete. Me avisa se puder vir."]],
+dialogue:[["Mia","Hi, Leo! Last weekend I went to the beach. We had fun!","Oi, Leo! No fim de semana passado fui à praia. Nos divertimos!"],["Leo","Nice! Was the water warm?","Que legal! A água estava quente?"],["Mia","No, colder than I thought! Next Saturday I'm going to cook at home.","Não, mais fria do que eu pensava! No próximo sábado vou cozinhar em casa."],["Leo","Sounds great. I'd love to come!","Parece ótimo. Adoraria ir!"]]},
+{explain:"<p>A missão final simula a situação mais comum da vida social: <b>planejar um fim de semana com amigos</b>, negociando opções até fechar um plano que funcione para todos. O roteiro usa o A2 inteiro em sequência natural: alguém conta o passado (<i>Last weekend I worked a lot</i>), propõe um plano (<i>Why don't we go to the park on Saturday?</i>), o grupo compara opções (<i>The park is cheaper than the cinema, and the weather is going to be better</i>), alguém aponta uma obrigação (<i>I have to work in the morning, but I'm free after two</i>), outro dá um conselho (<i>We should take sandwiches because the café there is expensive</i>) e fecha-se com convite e confirmação (<i>So, Saturday at three at the park. See you there!</i>).</p><p>O que separa uma missão bem feita de uma lista de frases é a <b>reação ao outro</b>: cada fala responde à anterior — aceita, ajusta, contrapropõe. Se alguém diz <i>I have to work in the morning</i>, a resposta não é repetir seu plano; é adaptar: <i>No problem. Let's meet in the afternoon, then.</i> Esse <i>then</i> final (“então / nesse caso”) é ouro na negociação. E quando houver duas opções boas, compare de verdade com <i>-er than / more... than</i> e decida com <i>so</i>: <i>The park is quieter than the mall, so let's go to the park.</i> Comparação + decisão é exatamente como adultos planejam — e é o que a missão avalia.</p>",
+examples:[["Last weekend I worked a lot, so this weekend I'm going to rest.","No fim de semana passado trabalhei muito, então neste vou descansar."],["The park is cheaper than the cinema. Why don't we go there?","O parque é mais barato que o cinema. Que tal a gente ir lá?"],["I have to work in the morning, but I'm free after two.","Tenho que trabalhar de manhã, mas estou livre depois das duas."],["We should take sandwiches because the café is expensive.","A gente deveria levar sanduíches porque o café de lá é caro."]],
+questions:[["Seu amigo diz: “I have to work in the morning.” Qual resposta adapta o plano?",["No problem. Let's meet in the afternoon, then.","Let's meet in the morning.","You should work more."],0,"Adaptar ao limite do outro (afternoon, then) é negociar de verdade."],["Qual frase compara e decide, como num planejamento real?",["The park is nice. The cinema is nice.","I like parks and malls.","The park is quieter than the mall, so let's go to the park."],2,"Comparativo + so + decisão: é assim que se escolhe entre opções."],["Na frase “We should take sandwiches because the café is expensive”, because apresenta...",["o resultado","o motivo do conselho","o horário"],1,"Because explica por que o conselho faz sentido: o motivo."],["Qual fala fecha a missão com o plano confirmado?",["Maybe Saturday.","So, Saturday at three at the park. See you there!","I worked last weekend."],1,"Resumo com dia, hora e lugar confirma o plano para todos."]],
+vocabUse:[["be free (estar livre)","I'm free after two on Saturday.","Estou livre depois das duas no sábado."],["Why don't we...?","Why don't we have lunch in the park?","Que tal a gente almoçar no parque?"],["cheaper than","Cooking at home is cheaper than eating out.","Cozinhar em casa é mais barato que comer fora."],["... , then (nesse caso)","You're busy in the morning? Let's meet later, then.","Você está ocupado de manhã? Vamos nos encontrar mais tarde, então."]],
+dialogue:[["Rafael","Last weekend I worked a lot. This Saturday, why don't we go to the park?","No fim de semana passado trabalhei muito. Neste sábado, que tal a gente ir ao parque?"],["Maya","Good idea! The park is cheaper than the cinema.","Boa ideia! O parque é mais barato que o cinema."],["Rafael","I have to work in the morning, but I'm free after two.","Tenho que trabalhar de manhã, mas estou livre depois das duas."],["Maya","No problem. Let's meet at three, then. We should take sandwiches!","Sem problema. Vamos nos encontrar às três, então. A gente deveria levar sanduíches!"]]},
+{explain:"<p>A avaliação final do A2 não testa palavras raras: testa se você <b>escolhe a estrutura certa pela situação</b>. Cada questão esconde uma pista, e seu trabalho é achá-la antes de olhar as alternativas. Marcador de tempo (<i>yesterday, last night</i>) → passado; <i>tomorrow, next week</i> com plano → <i>going to</i>; decisão na hora ou oferta → <i>will</i>; duas coisas comparadas → <i>-er/more + than</i>; uma vencendo todas → <i>the -est/the most</i>; conselho → <i>should</i>; obrigação de fora → <i>have to</i>; proibição → <i>mustn't</i>; sem obrigação → <i>don't have to</i>; convite educado → <i>would you like to</i>; sugestão em grupo → <i>let's / why don't we</i>; motivo → <i>because</i>; resultado → <i>so</i>. Quem lê a pista primeiro raramente cai na alternativa-armadilha.</p><p>As armadilhas da prova são os erros que você já conhece, então faça a conferência final de cada resposta: depois de <i>did/didn't</i>, o verbo voltou à base? Depois de <i>should/must/will/let's</i>, o verbo está sem <i>to</i> e sem <i>-s</i>? Depois de <i>would you like</i>, tem <i>to</i> antes do verbo? Comparativo tem <i>than</i> e não juntou <i>more</i> com <i>-er</i>? Superlativo tem <i>the</i>? <i>Because</i> tem sujeito + verbo e não veio colado com <i>so</i>? Depois de <i>when</i> falando do futuro, o verbo ficou no presente? Não traduza palavra por palavra do português — pense na <b>função</b> da frase. E se errar alguma, anote a categoria do erro (passado? modal? comparação?): é ela que diz exatamente o que revisar antes do B1. Chegar aqui já é o inglês funcionando na vida real.</p>",
+examples:[["Yesterday I went home early because I was tired.","Ontem fui para casa cedo porque estava cansado(a). (passado + motivo)"],["Tomorrow I'm going to study, so I can't go out tonight.","Amanhã vou estudar, então não posso sair hoje à noite. (plano + resultado)"],["This is the best coffee in town. You should try it!","Este é o melhor café da cidade. Você deveria experimentar!"],["Would you like to come with us? Let's meet at seven.","Você gostaria de vir com a gente? Vamos nos encontrar às sete."]],
+questions:[["Complete: Last night we ___ a great film.",["watched","watch","watching"],0,"Last night é marcador de passado: watched."],["Complete: You ___ smoke here. It's not allowed.",["don't have to","should","mustn't"],2,"Proibição é mustn't. Don't have to significaria apenas “não precisa”."],["Complete: This exercise is ___ than the last one.",["more easy","easiest","easier"],2,"Easy vira easier (y → i + er) e combina com than. Easiest pediria the, sem than."],["Complete: When she ___ tomorrow, I'll give her the book.",["will arrive","arrives","arrived"],1,"Depois de when, mesmo falando do futuro, o verbo fica no presente: when she arrives."]],
+vocabUse:[["went / was / had","Yesterday I went out and had a great time.","Ontem saí e me diverti muito."],["I'm going to / I'll","I'm going to study tonight. I'll call you after.","Vou estudar hoje à noite. Te ligo depois."],["better than / the best","Today is better than yesterday — the best day this week!","Hoje está melhor que ontem — o melhor dia da semana!"],["should / have to / mustn't","You should rest, but you have to finish this. You mustn't give up!","Você deveria descansar, mas tem que terminar isto. Você não pode desistir!"]],
+dialogue:[["Maya","Rafael, how was your week?","Rafael, como foi sua semana?"],["Rafael","Busy! I worked a lot, but I learned new things.","Corrida! Trabalhei muito, mas aprendi coisas novas."],["Maya","And next week? What are you going to do?","E na semana que vem? O que você vai fazer?"],["Rafael","I'm going to rest more. Would you like to have coffee on Sunday?","Vou descansar mais. Você gostaria de tomar um café no domingo?"]]}
+]
+];
+
+const A2_DEEP=[...A2_DEEP_01,...A2_DEEP_23,...A2_DEEP_45,...A2_DEEP_67,...A2_DEEP_89];
 const A2_LESSONS=A2_DATA.map((d,u)=>d.topics.map((t,li)=>a2Lesson(u,li)));
 A2_DATA.forEach(d=>units.push({title:d.title,desc:d.desc,color:d.color,topics:d.topics}));
 
