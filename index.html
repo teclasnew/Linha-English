@@ -7,27 +7,59 @@
 </head>
 <body>
 <div id="onboarding" class="onboarding hidden">
- <div class="welcome-mark"><span class="brand-arara welcome-arara"><span class="arara" aria-hidden="true"><img src="arara.png" alt=""><span class="arara-lid lid-l"></span><span class="arara-lid lid-r"></span></span><span class="brand-text">Trilha ao <em>Inglês</em></span></span></div><img class="onboard-bardou" src="arara.png" alt="Bardou, a arara-azul de touca">
- <div class="onboard-card">
-  <div class="eyebrow">SUA JORNADA COMEÇA AQUI</div><h1>Inglês se constrói<br><em>um passo por vez.</em></h1>
-  <p class="lead">Vamos ajustar sua trilha ao seu momento. Você poderá mudar essas escolhas depois.</p>
-  <form id="setupForm">
-   <fieldset><legend>Como está seu inglês hoje?</legend><p class="field-hint">Escolha o nível que melhor representa o que você já sabe.</p>
-    <div class="level-options">
-     <label><input type="radio" name="level" value="A1" checked><span><b>A1</b><small>Iniciante</small></span></label>
-     <label><input type="radio" name="level" value="A2"><span><b>A2</b><small>Básico</small></span></label>
-     <label><input type="radio" name="level" value="B1"><span><b>B1</b><small>Intermediário</small></span></label>
-     <label><input type="radio" name="level" value="B2"><span><b>B2</b><small>Intermediário alto</small></span></label>
-     <label><input type="radio" name="level" value="C1"><span><b>C1</b><small>Avançado</small></span></label>
-     <label><input type="radio" name="level" value="C2"><span><b>C2</b><small>Proficiente</small></span></label>
+ <div class="welcome-mark"><span class="brand-text">Trilha ao <em>Inglês</em></span></div>
+ <div class="ob-wrap">
+  <img class="onboard-bardou" src="arara.png" alt="Bardou, a arara-azul de touca">
+  <div class="onboard-card ob-card">
+   <div class="ob-progress"><div class="ob-bar-track"><i id="obBar"></i></div><div class="ob-dots" id="obDots"></div></div>
+   <form id="setupForm">
+    <section class="ob-step active">
+     <div class="eyebrow">SUA JORNADA COMEÇA AQUI</div>
+     <h1>Inglês se constrói<br><em>um passo por vez.</em></h1>
+     <p class="lead">Primeiro, o mais importante: como quer que a gente te chame?</p>
+     <label class="ob-name-label">Seu nome<input id="obName" type="text" placeholder="Ex.: Ryu" autocomplete="name" maxlength="40"></label>
+     <p class="field-hint">É assim que a arara vai te cumprimentar. Pode deixar em branco se preferir.</p>
+    </section>
+    <section class="ob-step">
+     <div class="eyebrow">PASSO 2 · SEU MOMENTO</div>
+     <h1 id="obGreet">Prazer em te conhecer!</h1>
+     <p class="lead">Como está seu inglês hoje? Escolha o nível que melhor representa o que você já sabe — dá pra mudar depois.</p>
+     <fieldset><legend class="sr-only">Seu nível</legend>
+      <div class="level-options ob-levels">
+       <label class="ob-choice"><input type="radio" name="level" value="A1" checked><span><b>A1</b><small>Iniciante</small><em>Primeiras palavras e o dia a dia</em></span></label>
+       <label class="ob-choice"><input type="radio" name="level" value="A2"><span><b>A2</b><small>Básico · fase 2</small><em>Passado, planos e viagens</em></span></label>
+       <label class="ob-choice"><input type="radio" name="level" value="B1"><span><b>B1</b><small>Intermediário</small><em>Em breve — um nível de cada vez</em></span></label>
+      </div>
+     </fieldset>
+     <button class="btn btn-soft btn-large onboard-level-test" type="button" id="onboardLevelTest">Não sabe seu nível? Faça o teste animado</button>
+    </section>
+    <section class="ob-step">
+     <div class="eyebrow">PASSO 3 · SEU RITMO</div>
+     <h1>Quanto tempo por dia?</h1>
+     <p class="lead">Uma meta realista vale mais do que uma meta impossível. Constância ganha de intensidade.</p>
+     <fieldset><legend class="sr-only">Minutos por dia</legend>
+      <div class="time-options ob-times">
+       <label class="ob-choice"><input type="radio" name="minutes" value="15"><span><b>15 min</b><small>Leve</small></span></label>
+       <label class="ob-choice"><input type="radio" name="minutes" value="30" checked><span><b>30 min</b><small>Constante</small></span></label>
+       <label class="ob-choice"><input type="radio" name="minutes" value="45"><span><b>45 min</b><small>Intensivo</small></span></label>
+       <label class="ob-choice"><input type="radio" name="minutes" value="60"><span><b>60 min</b><small>Completo</small></span></label>
+      </div>
+     </fieldset>
+    </section>
+    <section class="ob-step">
+     <div class="eyebrow">TUDO PRONTO</div>
+     <h1>Sua trilha está <em>montada.</em></h1>
+     <p class="lead" id="obSummary">Sua trilha monta a partir das suas escolhas.</p>
+     <div class="ob-perks"><span>🦜 A arara te acompanha e reage aos acertos</span><span>🔒 Uma fase libera a próxima, sem pular</span><span>🎯 Missões e jogos do seu nível</span></div>
+    </section>
+    <div class="ob-nav">
+     <button class="btn ob-back" type="button" id="obBack">← Voltar</button>
+     <button class="btn btn-primary ob-next" type="button" id="obNext">Continuar →</button>
+     <button class="btn btn-primary ob-submit" type="submit" id="obSubmit" style="display:none">Montar minha trilha 🚀</button>
     </div>
-   </fieldset>
-   <fieldset><legend>Quanto tempo você quer praticar por dia?</legend><p class="field-hint">Uma meta realista vale mais do que uma meta impossível.</p>
-    <div class="time-options"><label><input type="radio" name="minutes" value="15"><span><b>15 min</b><small>Leve</small></span></label><label><input type="radio" name="minutes" value="30" checked><span><b>30 min</b><small>Constante</small></span></label><label><input type="radio" name="minutes" value="45"><span><b>45 min</b><small>Intensivo</small></span></label><label><input type="radio" name="minutes" value="60"><span><b>60 min</b><small>Completo</small></span></label></div>
-   </fieldset>
-   <button class="btn btn-primary btn-large" type="submit">Montar minha trilha <span></span></button>
-  </form>
-  <button class="btn btn-soft btn-large onboard-level-test" type="button" id="onboardLevelTest">Não sabe seu nível? Faça o teste animado</button><p class="privacy-note">Seu progresso fica salvo neste navegador.</p>
+   </form>
+   <p class="privacy-note">Seu progresso fica salvo neste navegador. Sem conta, sem custo.</p>
+  </div>
  </div>
 </div>
 <div id="app" class="app-shell hidden">
