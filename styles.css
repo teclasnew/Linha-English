@@ -558,3 +558,65 @@ body.no-motion .mini-goal-icon,body.no-motion .mini-goal b,body.no-motion .mini-
 .error-redo{display:grid;gap:2px;margin:8px 0}
 .error-remove{margin-top:4px}
 .onboard-level-test{margin-top:12px}
+
+/* ===== v29 ===== */
+/* 30 min: parado; reloginho gira só no hover */
+.mini-goal{cursor:default}
+.mini-goal-icon{animation:none!important}
+.mini-goal b{background:none;-webkit-background-clip:initial;background-clip:initial;color:inherit;animation:none!important}
+.mini-goal:after{animation:none!important}
+.clock-svg{width:22px;height:22px;fill:none;stroke:var(--accent-dark);stroke-width:2;stroke-linecap:round;transition:transform .6s cubic-bezier(.34,1.3,.64,1)}
+.clock-svg .clock-hand-h,.clock-svg .clock-hand-m{transform-origin:12px 12px}
+.mini-goal:hover .clock-svg{transform:rotate(360deg)}
+.mini-goal:hover .clock-hand-m{animation:clockSpin 1.1s linear infinite}
+.mini-goal:hover .clock-hand-h{animation:clockSpin 3.3s linear infinite}
+@keyframes clockSpin{to{transform:rotate(360deg)}}
+/* termômetro hover */
+.thermo-scale span{cursor:default;border-radius:999px;padding:2px 7px;transition:background .2s,transform .2s}
+.thermo-scale span:hover{background:var(--accent-soft);transform:translateY(-2px) scale(1.08)}
+.thermo-scale span:hover .sketch-face{animation:thermoWiggle .55s ease-in-out infinite}
+@keyframes thermoWiggle{0%,100%{transform:rotate(-7deg) scale(1.12)}50%{transform:rotate(7deg) scale(1.2)}}
+.thermo-track{transition:transform .25s}
+.thermo-track:hover{transform:scaleY(1.22)}
+.thermo-track:hover .thermo-fill{background:linear-gradient(100deg,rgba(255,255,255,.15) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.15) 70%);background-size:200% 100%;animation:thermoShine 1.1s linear infinite}
+@keyframes thermoShine{from{background-position:180% 0}to{background-position:-40% 0}}
+.thermo-track:hover .thermo-dot{animation:thermoBounce .6s ease-in-out infinite}
+@keyframes thermoBounce{0%,100%{transform:translate(-50%,-58%)}50%{transform:translate(-50%,-42%)}}
+/* foguinho pega fogo no hover */
+.streak-card .extra-icon{display:inline-block;transition:transform .25s,filter .25s}
+.streak-card:hover .extra-icon{animation:flameFlicker .38s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(255,122,0,.85)) drop-shadow(0 0 22px rgba(255,60,0,.5))}
+@keyframes flameFlicker{from{transform:scale(1.12) rotate(-4deg)}to{transform:scale(1.34) rotate(4deg) translateY(-2px)}}
+.extra-card,.stat-card,.mission-card{transition:transform .22s,box-shadow .22s}
+.extra-card:hover,.stat-card:hover,.mission-card:hover{transform:translateY(-3px)}
+.nav-item i{display:inline-grid;transition:transform .25s}
+.nav-item:hover i{animation:thermoWiggle .55s ease-in-out infinite}
+.btn{transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.word-card:hover .extra-icon{animation:thermoWiggle .6s ease-in-out infinite}
+.goal-card:hover .extra-icon{animation:clockSpin 1.4s linear infinite;display:inline-block}
+body.no-motion .mini-goal:hover .clock-svg,body.no-motion .thermo-scale span:hover .sketch-face,body.no-motion .streak-card:hover .extra-icon,body.no-motion .nav-item:hover i{animation:none}
+/* perfil unificado */
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap}
+#perfilResumo,#perfilVocabulario,#perfilErros{margin-top:30px}
+/* missões */
+.mission-a1.mission-done{border-color:var(--accent);background:var(--accent-soft)}
+.mission-q{margin:10px 0 4px}
+.mission-write{width:100%}
+.custom-accent-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.custom-accent-row input[type=color]{width:52px;height:38px;border:2px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;padding:2px}
+/* celebração unidade: enche e aguinha desce */
+.unit-celebration{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:rgba(20,35,45,.45);opacity:0;transition:opacity .3s;padding:18px}
+.unit-celebration.show{opacity:1}
+.uc-card{background:var(--paper);color:var(--ink);border-radius:24px;padding:30px 34px;text-align:center;max-width:460px;width:100%;box-shadow:var(--shadow);animation:ltCelebrate .7s cubic-bezier(.34,1.56,.64,1) both}
+.uc-card h2{font:800 30px Manrope;margin:6px 0 18px}
+.uc-vessels{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:8px 0 16px}
+.uc-vessel{position:relative;width:104px;height:128px;border:3px solid var(--ink);border-top:0;border-radius:0 0 22px 22px;overflow:hidden;background:var(--paper2)}
+.uc-vessel span{position:absolute;inset:auto 0 8px;font:800 12px Manrope;z-index:2}
+.uc-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7cc4e8,#2e7fb8);transition:height 1.6s cubic-bezier(.4,0,.2,1)}
+.unit-celebration.show .uc-fill{height:100%}
+.unit-celebration.show .uc-next-fill{height:22%;transition-delay:1.9s}
+.uc-drop{font-size:30px;opacity:0;transform:translateY(-46px)}
+.unit-celebration.show .uc-drop{animation:ucDrop 1.1s ease-in .9s both}
+@keyframes ucDrop{0%{opacity:0;transform:translate(-58px,-70px) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translate(58px,34px) scale(1.1)}}
+.bardou-note{color:var(--accent-dark);font-weight:700;font-size:12px}
+@media(prefers-reduced-motion:reduce){.uc-water,.uc-drop{transition:none;animation:none}.unit-celebration.show .uc-fill{height:100%}}
