@@ -909,6 +909,7 @@
     }
     else if (action === 'srs-grade') {
       var okGrade = b.dataset.ok === '1';
+      try{if(window.rewardSound)window.rewardSound(okGrade)}catch(e){}
       answerCurrent(okGrade, okGrade ? 'Boa, lembrou!' : 'Sem problema: é pra isso que a revisão existe.');
     }
     else if (action === 'srs-option') {
@@ -922,6 +923,7 @@
         if (o.dataset.value === info.correct) o.classList.add('correct');
         else if (o === b) o.classList.add('wrong');
       });
+      try{if(window.rewardSound)window.rewardSound(okOpt)}catch(e){}
       answerCurrent(okOpt, okOpt
         ? 'Correto!' + (info.explain ? ' ' + info.explain : '')
         : 'Ainda não. A certa é: ' + info.correct + (info.explain ? ' — ' + info.explain : ''));

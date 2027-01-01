@@ -335,7 +335,7 @@
         speechSynthesis.removeEventListener('voiceschanged', h); finish();
       });
     }
-    setTimeout(finish, 700);
+    setTimeout(finish, 120);
   }
   function cxSpeakLines(lines, button) {
     if (!('speechSynthesis' in window)) {

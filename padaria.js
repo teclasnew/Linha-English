@@ -151,6 +151,7 @@ function bkScore(skill,pts,entry){
  bk.points+=pts;bk.maxPoints+=1;
  if(pts>=0.5){s.r++;bk.right++}else{s.w++;bk.wrong++}
  if(entry)bk.log.push({skill,...entry});
+ try{if(window.rewardSound)window.rewardSound(pts>=0.5)}catch(e){}
 }
 
 /* ---------- roteiro ---------- */

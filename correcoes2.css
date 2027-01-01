@@ -1,0 +1,40 @@
+/* v41 · regra permanente do Ryu: nada de azul ao apertar */
+*{-webkit-tap-highlight-color:transparent!important}
+button,a,input,textarea,select,label,[role="button"]{-webkit-tap-highlight-color:transparent!important}
+button,a,.btn,.nav-item,.mem-card,.quiz-option,.detailed-question button,.bk-opt,.cx-dot{
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}
+button:active,a:active,.btn:active,.nav-item:active,.quiz-option:active,.bk-opt:active{
+  transform:scale(.975);box-shadow:0 2px 8px rgba(38,54,44,.16)}
+.mem-card:active{transform:scale(.97)}
+:focus{outline:none}
+:focus-visible{outline:3px solid rgba(82,108,88,.55)!important;outline-offset:2px;border-radius:10px}
+::selection{background:#dcead9;color:#24352a}
+
+/* arara clara */
+.arara{background:linear-gradient(145deg,#eef6ee,#dcead9)!important;box-shadow:0 8px 20px rgba(82,108,88,.28),inset 0 0 0 2px rgba(255,255,255,.75)!important}
+.arara img,.arara-clara-img{object-fit:contain!important;filter:brightness(1.08) saturate(1.06)}
+.search-arara{background:#eef6ee}
+.search-arara img{filter:none!important;object-fit:contain!important;opacity:1}
+.cx-scene-arara{background:rgba(244,243,237,.92);border-radius:50%;padding:4px;box-shadow:0 10px 24px rgba(28,43,51,.22)}
+.onboard-bardou,.bardou-img{filter:brightness(1.06) drop-shadow(0 14px 20px rgba(28,43,51,.16))}
+.arara-nod{animation:araraNod .8s ease}
+.arara-shake{animation:araraShake .7s ease}
+@keyframes araraNod{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(5px) rotate(2deg)}65%{transform:translateY(2px) rotate(-1deg)}}
+@keyframes araraShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-2deg)}55%{transform:translateX(5px) rotate(2deg)}80%{transform:translateX(-3px)}}
+
+/* memória: foto real + verso limpo */
+.mem-photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:14px}
+.cx-mem-pic,.cx-mem-mini{overflow:hidden;border-radius:14px;background:#eef2e8}
+.cx-mem-back{background:linear-gradient(150deg,#f7f3e8,#e3ecdc 55%,#cfdfc6)!important;color:#526c58!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mem-back-pattern{display:grid;grid-template-columns:repeat(3,14px);gap:7px}
+.mem-back-pattern i{width:14px;height:14px;border-radius:50%;background:rgba(82,108,88,.22);box-shadow:inset 0 0 0 2px rgba(82,108,88,.35)}
+.mem-back-pattern i:nth-child(2){background:#e9b44c;box-shadow:none}
+.cx-mem-back small{font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#526c58}
+
+/* home foto real */
+.cx-hero-scene{overflow:hidden}
+.cx-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cx-scene-caption{background:rgba(28,43,51,.55);color:#fff;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.word-day-photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:16px}
+.cx-word-draw{overflow:hidden;border-radius:16px;background:#eef2e8}
