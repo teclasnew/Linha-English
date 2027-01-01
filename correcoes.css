@@ -1,0 +1,156 @@
+/* correcoes.css — v39 · vozes/home/memória. Usa as variáveis do design
+   atual (styles.css); prefixo cx- pra não colidir. Carregar depois de
+   carne-c.css. */
+
+/* ---------- desenhos rabiscados ---------- */
+.cx-draw{display:block;width:100%;height:100%}
+
+/* ---------- HOME: cena viva ---------- */
+.cx-hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:320px;overflow:hidden;
+  border:1px solid var(--line);border-radius:28px;background:var(--paper);
+  margin:4px 0 18px;box-shadow:var(--shadow)}
+.cx-hero-copy{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;gap:4px}
+.cx-hero-copy h1{font:800 clamp(27px,3.4vw,42px)/1.14 Manrope,sans-serif;
+  letter-spacing:-.04em;margin:8px 0 6px;color:var(--ink)}
+.cx-hero-copy p{margin:0 0 18px;color:var(--muted);max-width:46ch}
+.cx-hero-copy p b{color:var(--ink)}
+.cx-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cx-hero-meta{font-size:12.5px;font-weight:600;color:var(--muted)}
+.cx-hero-scene{position:relative;min-height:320px;background:#dcebf2;overflow:hidden}
+.cx-scene-bakery{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cx-scene-fallback{display:grid;place-items:center;background:#fdeeda}
+.cx-scene-fallback .cx-draw{width:62%;height:auto}
+.cx-hero-scene:after{content:"";position:absolute;inset:auto 0 0;height:44%;
+  background:linear-gradient(transparent,rgba(20,34,28,.55));pointer-events:none}
+.cx-scene-arara{position:absolute;right:4%;bottom:7%;width:30%;max-width:168px;aspect-ratio:1;
+  object-fit:cover;border-radius:50%;border:3px solid rgba(255,254,250,.92);z-index:2;
+  box-shadow:0 12px 22px rgba(20,34,28,.4)}
+.cx-scene-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;
+  background:rgba(255,254,250,.94);border:1.6px solid var(--ink);border-radius:999px;
+  padding:4px 13px 4px 4px;font:700 13px Manrope,sans-serif;color:#29332e;
+  box-shadow:2.5px 2.5px 0 rgba(41,51,46,.35)}
+.cx-scene-chip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.cx-chip-a{left:5%;top:8%;transform:rotate(-3deg)}
+.cx-chip-b{left:9%;top:31%;transform:rotate(2deg)}
+.cx-scene-caption{position:absolute;left:16px;bottom:13px;z-index:3;color:#fff;
+  font-size:10.5px;font-weight:700;letter-spacing:.13em;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+
+/* ---------- HOME: cards vivos ---------- */
+.cx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.cx-card{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid var(--line);
+  border-radius:18px;background:var(--paper);transition:transform .22s,box-shadow .22s}
+.cx-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cx-card-continue{grid-column:span 2;background:linear-gradient(120deg,var(--accent-soft),var(--paper) 72%)}
+.cx-card-word{grid-column:span 1}
+.cx-card-main{flex:1;min-width:0}
+.cx-card-main b{display:block;font-family:Manrope,Arial,sans-serif;font-size:15.5px;line-height:1.3}
+.cx-card-main small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+.cx-card-main .extra-kicker{margin:0 0 3px}
+.cx-card-ico{flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;
+  border:1.6px solid var(--ink);box-shadow:2px 2px 0 rgba(41,51,46,.25)}
+.cx-word-draw{flex:none;width:74px;height:74px;border-radius:16px;overflow:hidden;
+  border:1.8px solid var(--ink);box-shadow:2.5px 2.5px 0 rgba(41,51,46,.28);transform:rotate(-2deg)}
+.cx-word-name{font-size:21px!important;letter-spacing:.01em}
+.cx-bar{height:8px;border-radius:20px;background:var(--paper2);overflow:hidden;margin:9px 0 6px}
+.cx-bar i{display:block;height:100%;border-radius:20px;background:var(--accent-dark);
+  transition:width .5s cubic-bezier(.22,1,.36,1)}
+.cx-card .btn{flex:none}
+.cx-card .carne-goal-srs{flex-basis:100%}
+
+/* ---------- HOME: trilha de unidades ---------- */
+.cx-trail{border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:20px 22px}
+.cx-trail-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.cx-trail-head h2{font:800 18px Manrope,sans-serif;margin:0;letter-spacing:-.02em}
+.cx-dots{display:flex;align-items:center}
+.cx-dot{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font:800 14px Manrope,sans-serif;border:2px solid var(--line);background:var(--paper2);
+  color:var(--muted);padding:0}
+button.cx-dot{cursor:pointer;transition:transform .2s}
+button.cx-dot:hover{transform:translateY(-2px) scale(1.06)}
+.cx-dot.done{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.cx-dot.started{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+.cx-dot.current{background:var(--paper);border-color:var(--accent-dark);color:var(--accent-dark);
+  box-shadow:0 0 0 4px var(--accent-soft);transform:scale(1.12)}
+.cx-dot-link{flex:1;height:0;border-top:3px dashed var(--line);margin:0 3px;min-width:8px}
+.cx-dot-link.done{border-top-color:var(--accent)}
+.cx-trail-note{color:var(--muted);font-size:12.5px;margin:13px 0 0}
+
+/* ---------- MEMÓRIA: cartas desenhadas ---------- */
+.cx-mem-board{gap:12px}
+.mem-card.cx-mem-card{aspect-ratio:3/4}
+.cx-mem-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:
+  radial-gradient(circle at 22% 18%,rgba(255,255,255,.55) 0 26%,transparent 27%),
+  repeating-linear-gradient(-45deg,var(--accent-soft) 0 11px,var(--paper) 11px 22px)!important}
+.cx-mem-back img{width:56%;aspect-ratio:1;object-fit:cover;border-radius:50%;
+  border:2px solid rgba(255,254,250,.9);pointer-events:none;
+  box-shadow:0 4px 8px rgba(41,51,46,.3)}
+.cx-mem-back small{font:800 10px Manrope,sans-serif;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent-dark)}
+.cx-mem-back-star{font-size:34px;color:var(--accent-dark)}
+.cx-mem-front{padding:8px 6px 9px;gap:3px;background:var(--paper)!important;grid-template-columns:minmax(0,1fr);justify-items:center}
+.cx-mem-pic{width:88%;aspect-ratio:1;border-radius:13px;overflow:hidden;
+  border:1.6px solid var(--ink);box-shadow:2px 2px 0 rgba(41,51,46,.22)}
+.cx-mem-mini{width:46%;aspect-ratio:1;border-radius:10px;overflow:hidden;opacity:.92;
+  border:1.4px solid var(--ink)}
+.cx-mem-front b.cx-mem-name{font:800 clamp(10.5px,2.9vw,18px) Manrope,Arial,sans-serif;letter-spacing:.04em;line-height:1.1;overflow-wrap:break-word;text-align:center}
+.cx-mem-name.cx-long,.cx-mem-word.cx-long{font-size:clamp(9.5px,2.7vw,15px);letter-spacing:.02em}
+.cx-mem-front b.cx-mem-word{font:800 clamp(11.5px,3.1vw,22px) Manrope,Arial,sans-serif;letter-spacing:.04em;
+  line-height:1.1;overflow-wrap:break-word;text-align:center}
+.cx-mem-pt{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.25}
+.cx-mem-front.cx-mem-kind-word{background:var(--accent-soft)!important}
+.mem-card.matched .cx-mem-front{border-color:var(--accent-dark);
+  box-shadow:0 0 0 3px var(--accent-soft),3px 3px 0 rgba(82,108,88,.4)}
+.mem-card.matched{animation:cx-mem-pop .45s cubic-bezier(.22,1.4,.36,1)}
+@keyframes cx-mem-pop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+.cx-mem-won .mem-card{animation:cx-mem-pop .6s cubic-bezier(.22,1.4,.36,1)}
+
+/* ---------- escuro ---------- */
+body.dark .cx-hero-scene{background:#16293a}
+body.dark .cx-card-continue{background:linear-gradient(120deg,var(--accent-soft),var(--paper) 78%)}
+body.dark .cx-mem-front{background:var(--paper)!important}
+body.dark .cx-mem-front.cx-mem-kind-word{background:var(--accent-soft)!important}
+body.dark .cx-dot.current{background:var(--paper2)}
+
+/* ---------- celular ---------- */
+@media(max-width:860px){
+  .cx-cards{grid-template-columns:1fr 1fr}
+  .cx-card-continue{grid-column:span 2}
+  .cx-card-word{grid-column:span 2}
+}
+@media(max-width:760px){
+  .cx-hero{grid-template-columns:1fr;min-height:0}
+  .cx-hero-scene{order:-1;min-height:218px}
+  .cx-hero-copy{padding:22px}
+  .cx-scene-arara{width:27%;bottom:6%}
+  .cx-chip-b{top:36%}
+  .cx-dot{width:26px;height:26px;font-size:11.5px;border-width:1.8px}
+  .cx-dot-link{min-width:3px;margin:0 1.5px}
+  .cx-trail{padding:16px}
+}
+@media(max-width:680px){
+  .cx-mem-board.cx-cols-6{grid-template-columns:repeat(6,1fr);gap:6px}
+  .cx-mem-board.cx-cols-6 .cx-mem-pt{display:none}
+  .cx-mem-board.cx-cols-6 .cx-mem-mini{display:none}
+  .cx-mem-board.cx-cols-6 .cx-mem-back small{display:none}
+  .cx-mem-board.cx-cols-6 .cx-mem-back img{width:72%}
+  .cx-mem-board.cx-cols-6 .cx-mem-front{padding:5px 3px 6px;gap:2px}
+  .cx-mem-board.cx-cols-6 .cx-mem-pic{width:66%}
+  .cx-mem-board.cx-cols-6 .cx-mem-front b.cx-mem-name,
+  .cx-mem-board.cx-cols-6 .cx-mem-front b.cx-mem-word{font-size:8.8px;letter-spacing:0;line-height:1.15}
+}
+@media(max-width:480px){
+  .cx-cards{gap:10px}
+  .cx-card{padding:13px;gap:10px;flex-wrap:wrap;align-content:flex-start}
+  .cx-card:not(.cx-card-continue):not(.cx-card-word) .btn{flex-basis:100%}
+  .cx-card-main b{font-size:14.5px}
+  .cx-card-ico{width:44px;height:44px}
+  .cx-word-draw{width:64px;height:64px}
+  .cx-mem-board{gap:8px}
+  .cx-mem-pt{font-size:10.5px}
+  .cx-hero-actions .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .mem-card.matched,.cx-mem-won .mem-card{animation:none}
+  .cx-card,.cx-bar i{transition:none}
+}
