@@ -151,34 +151,45 @@ window.CorrecoesV41={homeScene:homeScene,wordPhoto:wordPhoto,decorateMemory:deco
     if(ctx.state==='suspended')ctx.resume();
     return ctx;
   }
-  function bell(c,freq,at,vol,dur,type){
-    var o=c.createOscillator(),g=c.createGain(),o2=c.createOscillator(),g2=c.createGain();
-    o.type=type||'sine';o.frequency.value=freq;
-    o2.type='sine';o2.frequency.value=freq*2.76; /* harmônico de sino */
+  /* Marimba quente em registro médio: fundamental redonda + harmônicos
+     suaves (2x bem baixo, 4x quase nada, como barra de madeira), filtro
+     passa-baixa tirando qualquer brilho estridente, ataque macio e
+     decaimento curto. Nada de sino agudo: tem que aguentar repetição. */
+  function note(c,freq,at,vol,dur){
+    var g=c.createGain(),f=c.createBiquadFilter();
+    f.type='lowpass';f.frequency.value=1900;f.Q.value=0.4;
     g.gain.setValueAtTime(0.0001,at);
-    g.gain.exponentialRampToValueAtTime(vol,at+0.008);
+    g.gain.exponentialRampToValueAtTime(vol,at+0.012);
     g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
-    g2.gain.setValueAtTime(0.0001,at);
-    g2.gain.exponentialRampToValueAtTime(vol*0.25,at+0.005);
-    g2.gain.exponentialRampToValueAtTime(0.0001,at+dur*0.45);
-    o.connect(g);g.connect(c.destination);o2.connect(g2);g2.connect(c.destination);
-    o.start(at);o.stop(at+dur+0.05);o2.start(at);o2.stop(at+dur*0.5);
+    g.connect(f);f.connect(c.destination);
+    [[1,1],[2,0.16],[4,0.035]].forEach(function(h){
+      var o=c.createOscillator(),hg=c.createGain();
+      o.type='sine';o.frequency.value=freq*h[0];
+      hg.gain.value=h[1];
+      o.connect(hg);hg.connect(g);
+      o.start(at);o.stop(at+dur+0.05);
+    });
   }
   window.rewardSound=function(ok){
     if(!soundsOn()){if(!ok)combo=0;return}
     var c=ac();if(!c)return;
     var t=c.currentTime+0.001;
     if(ok){
-      combo=Math.min(combo+1,8);
-      var lift=Math.pow(2,Math.min(combo-1,6)/12); /* sobe semitom por sequência */
-      bell(c,1318.5*lift,t,0.16,0.55);
-      bell(c,1975.5*lift,t+0.09,0.14,0.65);
-      bell(c,2637*lift,t+0.18,0.07,0.5);
+      combo++;
+      /* Desenho aprovado por Ryu ouvindo as amostras (era o som de
+         erro): marimba quente Ré4→Si3→Mi4, desce e resolve pra cima,
+         satisfatório sem irritar repetindo. Sempre igual, sem subir
+         de tom na sequência. */
+      note(c,293.7,t,0.10,0.30);
+      note(c,246.9,t+0.11,0.095,0.30);
+      note(c,329.6,t+0.22,0.105,0.40);
     }else{
       combo=0;
-      bell(c,392,t,0.09,0.34,'triangle');
-      bell(c,329.6,t+0.14,0.08,0.34,'triangle');
-      bell(c,440,t+0.28,0.085,0.45,'triangle');
+      /* Mesmo timbre, mais grave e mais baixo que o acerto: duas notas
+         suaves descendo sem resolver, convidando a consertar — sem
+         buzzer, sem punição, sem agudo. */
+      note(c,261.6,t,0.065,0.32);
+      note(c,220,t+0.13,0.06,0.42);
     }
     lastAt=Date.now();
   };
