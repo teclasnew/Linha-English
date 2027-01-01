@@ -118,11 +118,20 @@ function bkStop(){
  if('speechSynthesis'in window)speechSynthesis.cancel();
  if(bk){clearTimeout(bk.hintTimer);clearTimeout(bk.phoneTimer)}
  const p=document.getElementById('bkPhone');if(p)p.remove();
- document.body.classList.remove('bk-locked');
+ document.body.classList.remove('bk-locked');document.documentElement.classList.remove('bk-locked');
 }
 function bkClose(){
  bkStop();bk=null;
- const el=document.getElementById('bkStage');if(el)el.innerHTML='';
+ const el=document.getElementById('bkStage');if(el)el.remove();
+}
+function bkStageEl(){
+ /* v35: palco SEMPRE direto no body. Dentro de #pageContent (animação
+    fade-in com transform) o position:fixed vira relativo à página
+    rolada e o simulador nasce fora da tela — bug do print do Ryu. */
+ let el=document.getElementById('bkStage');
+ if(!el){el=document.createElement('div');el.id='bkStage'}
+ if(el.parentElement!==document.body)document.body.appendChild(el);
+ return el;
 }
 function bkScore(skill,pts,entry){
  pts=Math.max(0,Math.min(1,Number(pts)||0));
@@ -518,9 +527,9 @@ function bkDoneHtml(){
   </section>`;
 }
 function bkRender(){
- const el=document.getElementById('bkStage');if(!el||!bk)return;
+ if(!bk)return;const el=bkStageEl();
  clearTimeout(bk.hintTimer);clearTimeout(bk.phoneTimer);
- document.body.classList.add('bk-locked');
+ document.body.classList.add('bk-locked');document.documentElement.classList.add('bk-locked');
  const step=bk.step;
  const modes=[['easy','Fácil'],['medium','Médio'],['hard','Difícil']];
  let body='';
@@ -733,7 +742,7 @@ function bakerySectionHtml(){
    <button class="btn" data-bk-launch="medium">Médio</button>
    <button class="btn btn-soft" data-bk-launch="hard">Difícil · voz</button>
   </div></div></section>
-  <div id="bkStage"></div>`;
+`;
 }
 const _jogos32=jogosPage;
 jogosPage=function(){_jogos32();bkStop();
