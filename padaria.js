@@ -1,7 +1,11 @@
 /* ===== v34 · Simulador de padaria reformado =====
    Tela única no celular (overlay sem rolagem), tolerância por camadas
    no escrever/falar, carteira desenhada, celular de dica no cantinho,
-   análise animada. Meta diária no fim do arquivo. */
+   análise animada. Meta diária no fim do arquivo.
+   v39: enquadramento aberto (cena com altura contida, sem zoom animado,
+   imagens 1200px em padaria-img1/2/3.js), dica acima do palco
+   (z-index) em todos os modos, painel de expressões úteis reutilizável,
+   cardápio tocável no escrever/falar, conversa natural sem pontuar. */
 const BK_ITEMS=[
  {id:'special',name:'special bread',label:'Special bread',price:4.50,img:'special',
   aliases:['special bread','special','house bread','artisan bread','sourdough','bread','loaf','loaves','some bread','a bread']},
@@ -21,6 +25,9 @@ let bk=null;
 function bkMoney(v){return '$'+v.toFixed(2)}
 function bkTotal(){return bk.cart.reduce((s,c)=>s+c.price*c.qty,0)}
 function bkQty(){return bk.cart.reduce((s,c)=>s+c.qty,0)}
+/* v39: imagens em 1200px divididas em padaria-img1/2/3.js.
+   Fallback pra 'shop' se algum arquivo ainda não tiver sido incluído. */
+function bkImgSrc(key){return (typeof BAKERY_IMG!=='undefined'&&(BAKERY_IMG[key]||BAKERY_IMG.shop))||''}
 
 /* ---------- voz dela ---------- */
 function bkPickVoice(){
@@ -36,15 +43,18 @@ function bkPickVoice(){
   return s};
  return vs.sort((a,b)=>score(b)-score(a))[0]||null;
 }
-function bkSay(text){
- if(!bk||!bk.voice||!('speechSynthesis'in window))return;
+function bkSay(text,opts){
+ /* opts: true = força mesmo com voz dela desligada (botão ouvir);
+    {force,rate} pra repetir devagar */
+ const o=opts===true?{force:true}:(opts||{});
+ if(!bk||(!bk.voice&&!o.force)||!('speechSynthesis'in window))return;
  speechSynthesis.cancel();
  const voice=bkPickVoice();
  const parts=String(text).match(/[^.!?]+[.!?]?/g)||[text];
  parts.forEach((p,i)=>{
   const u=new SpeechSynthesisUtterance(p.trim());
   u.lang='en-US';
-  u.rate=bk.formal?0.93:1.0;
+  u.rate=o.rate||(bk.formal?0.93:1.0);
   u.pitch=bk.formal?1.0:1.08;
   if(voice){u.voice=voice;u.lang=voice.lang}
   speechSynthesis.speak(u);
@@ -110,14 +120,15 @@ function bkSfx(kind){
 function bkStart(mode){
  bk={mode:mode||'easy',formal:false,voice:true,music:true,cart:[],step:'greet',
      points:0,maxPoints:0,right:0,wrong:0,skills:{},log:[],tray:[],change:0,changeItems:[],
-     hintTimer:null,phoneTimer:null,recording:false,busy:false,flash:null,_opts:[]};
+     hintTimer:null,phoneTimer:null,toastTimer:null,recording:false,busy:false,flash:null,_opts:[]};
  bkRender();bkAmbient(true);
 }
 function bkStop(){
  bkAmbient(false);
  if('speechSynthesis'in window)speechSynthesis.cancel();
- if(bk){clearTimeout(bk.hintTimer);clearTimeout(bk.phoneTimer)}
+ if(bk){clearTimeout(bk.hintTimer);clearTimeout(bk.phoneTimer);clearTimeout(bk.toastTimer)}
  const p=document.getElementById('bkPhone');if(p)p.remove();
+ const xp=document.getElementById('bkExpr');if(xp)xp.remove();
  document.body.classList.remove('bk-locked');document.documentElement.classList.remove('bk-locked');
 }
 function bkClose(){
@@ -295,6 +306,25 @@ function bkJudge(raw,voice){
    const hasValid=item||bkHas(t,'to go','for here','cash','that is it','sure','yes','no');
    if(!hasValid||/want buy|how many|nothing|money paper|give me/.test(k.re.source))return known(k.msg);
  }
+ /* v39 · conversa natural que não avança nem pontua (tier 'info'):
+    ela responde e a conversa continua no mesmo passo. */
+ const info=(note,say)=>({tier:'info',pts:0,note,say:say||note});
+ if(bkHas(t,'how are you',"how's your day",'how is your day',"how's it going",'how is it going','hows your day'))
+   return info("Pretty good, thanks for asking! What can I get for you?");
+ if(bkHas(t,'say that again','say again','repeat that','did not catch','didnt catch',"didn't catch",'one more time','come again'))
+   return info(bkPrompt(step),bkPrompt(step));
+ if(bkHas(t,'more slowly','speak slowly','slow down','slower please'))
+   return {...info(bkPrompt(step),bkPrompt(step)),slow:true};
+ if(bkHas(t,'is it fresh','fresh today','baked today','is the bread fresh'))
+   return info("Fresh out of the oven this morning!");
+ if(bkHas(t,'how much')&&step!=='more'){
+   if(item)return info('The '+item.name+' is '+bkMoney(item.price)+'.');
+   return info('Pergunta de um item: “How much is the cake?”');
+ }
+ if(bkHas(t,'thank you so much','thanks so much','thank you very much')&&!item&&!bkHas(t,'that is it','that is all'))
+   return info("You're welcome! Anything else?");
+ if(bkHas(t,'have a great day','have a nice day','have a good day'))
+   return info('You too! Come back soon!');
  switch(step){
   case 'greet':{
    if(bkHas(t,'recommend','suggest','recommendation','what is good','whats good','popular','best'))
@@ -415,18 +445,36 @@ function bkCartChipHtml(){
  return `<button class="bk2-cartchip" id="bkCartChip" aria-label="Ver pedido">
    <span class="bk2-ico">${BK_ICON.bag}</span><b>${bkQty()}</b><span>${bkMoney(bkTotal())}</span></button>
   <div class="bk2-cartpop" id="bkCartPop" hidden>
-   ${bk.cart.map(c=>`<div class="bk2-cartrow"><img src="${BAKERY_IMG[c.img]}" alt=""><span>${c.qty} × ${c.label}</span><b>${bkMoney(c.price*c.qty)}</b></div>`).join('')}
+   ${bk.cart.map(c=>`<div class="bk2-cartrow"><img src="${bkImgSrc(c.img)}" alt=""><span>${c.qty} × ${c.label}</span><b>${bkMoney(c.price*c.qty)}</b></div>`).join('')}
    <div class="bk2-cartrow total"><span>Total</span><b>${bkMoney(bkTotal())}</b></div>
   </div>`;
 }
 function bkSceneHtml(img,speech){
  return `<div class="bk2-scene">
-   <img class="bk2-img" id="bkImg" src="${BAKERY_IMG[img]}" alt="Atendente da padaria">
+   <img class="bk2-img" id="bkImg" src="${bkImgSrc(img)}" alt="Atendente da padaria">
    <div class="bk2-shade"></div>
    ${bkCartChipHtml()}
    <div class="bk2-speech" id="bkSpeech"><span class="bk2-speech-name">Bakery</span>${esc(speech)}</div>
    <div class="bk2-toast" id="bkToast" aria-live="polite"></div>
   </div>`;
+}
+/* cardápio tocável (escrever: insere o nome · falar: ouve o nome) */
+function bkMenuHtml(label){
+ return `<div class="bk2-menu"><span class="bk2-menu-label">${esc(label)}</span>
+  <div class="bk2-menu-chips">${BK_ITEMS.map(i=>
+   `<button type="button" class="bk2-menu-chip" data-bk-menu="${i.id}">${esc(i.name)} <b>${bkMoney(i.price)}</b></button>`).join('')}</div></div>`;
+}
+/* linha Dica + Expressões — presente em TODOS os passos e modos (v39) */
+function bkActionsHtml(cls){
+ return `<div class="bk2-actions ${cls||''}">
+   <button type="button" class="bk2-action" data-bk-hint><span class="bk2-ico sm">${BK_ICON.bulb}</span>Dica</button>
+   <button type="button" class="bk2-action expr" data-bk-expr><span class="bk2-ico sm">${BK_ICON.chat}</span>Expressões úteis</button>
+  </div>`;
+}
+function bkHintText(){
+ if(bk.step==='wallet')return 'Entrega notas e moedas até cobrir '+bkMoney(bkTotal())+'. Pode passar do valor — ela devolve o troco!';
+ if(bk.step==='done')return 'Compra feita! Toca em Expressões úteis pra revisar as frases da padaria.';
+ return (BK_STEPS[bk.step]&&BK_STEPS[bk.step].hint)||'Try: “Can I get a croissant, please?”';
 }
 function bkAnswerHtml(step){
  const s=BK_STEPS[step];
@@ -436,22 +484,20 @@ function bkAnswerHtml(step){
    `<button class="bk2-opt" data-bk-opt="${i}" style="animation-delay:${i*60}ms">${esc(o.t)}</button>`).join('')}</div>`;
  }
  if(bk.mode==='medium'){
-  return `<form id="bkWriteForm" class="bk2-write">
+  return bkMenuHtml('toca num item pra escrever o nome')+`<form id="bkWriteForm" class="bk2-write">
     <input id="bkWriteInput" autocomplete="off" autocapitalize="off" spellcheck="false"
       placeholder="Type in English... (só o item já vale!)">
-    <button class="bk2-send" aria-label="Enviar">${BK_ICON.check}</button></form>
-   <button class="bk2-hintlink" id="bkHintBtn"><span class="bk2-ico sm">${BK_ICON.bulb}</span>Preciso de uma dica</button>`;
+    <button class="bk2-send" aria-label="Enviar">${BK_ICON.check}</button></form>`;
  }
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR)return `<div class="bk2-voice"><p class="bk2-note">Este navegador não tem reconhecimento de voz — no Chrome do Android funciona. Treine escrevendo:</p>
    <form id="bkWriteForm" class="bk2-write"><input id="bkWriteInput" autocomplete="off" placeholder="Type in English...">
-   <button class="bk2-send" aria-label="Enviar">${BK_ICON.check}</button></form></div>`;
+   <button class="bk2-send" aria-label="Enviar">${BK_ICON.check}</button></form></div>`+bkMenuHtml('cardápio do dia');
  return `<div class="bk2-voice">
    <button id="bkRecBtn" class="bk2-rec"><span class="bk2-rec-light"></span>
      <span class="bk2-ico">${BK_ICON.mic}</span><span id="bkRecLabel">Tap and speak</span></button>
    <p class="bk2-heard" id="bkHeard">Fala do teu jeito — a palavra-chave já conta.</p>
-   <button class="bk2-hintlink" id="bkHintBtn"><span class="bk2-ico sm">${BK_ICON.bulb}</span>O que eu falo?</button>
-  </div>`;
+  </div>`+bkMenuHtml('toca num item pra ouvir o nome');
 }
 function bkWalletHtml(){
  const total=bkTotal();const traySum=bk.tray.reduce((a,b)=>a+b,0);
@@ -472,6 +518,7 @@ function bkWalletHtml(){
      <div class="bk2-coins">${coins.map(c=>
        `<button class="bk2-coinbtn" data-bk-money="${c}" aria-label="Moeda de ${Math.round(c*100)} centavos">${bkCoinSvg(c)}</button>`).join('')}</div>
    </div>
+   ${bkActionsHtml()}
    <div class="bk2-walletactions">
      <button class="bk2-ghost" id="bkClearTray" ${bk.tray.length?'':'disabled'}>Pegar de volta</button>
      <button class="bk2-paybtn" id="bkPayBtn" ${traySum?'':'disabled'}>
@@ -524,11 +571,14 @@ function bkDoneHtml(){
      <button class="bk2-paybtn" id="bkAgain"><span class="bk2-ico sm">${BK_ICON.repeat}</span>Comprar de novo</button>
      <button class="bk2-ghost dark" id="bkDoneClose">Fechar</button>
    </div>
+   ${bkActionsHtml('light')}
   </section>`;
 }
 function bkRender(){
  if(!bk)return;const el=bkStageEl();
- clearTimeout(bk.hintTimer);clearTimeout(bk.phoneTimer);
+ clearTimeout(bk.hintTimer);clearTimeout(bk.phoneTimer);clearTimeout(bk.toastTimer);
+ bkHidePhone(true); /* dica do passo anterior não fica pendurada */
+ const xp=document.getElementById('bkExpr');if(xp)xp.remove();
  document.body.classList.add('bk-locked');document.documentElement.classList.add('bk-locked');
  const step=bk.step;
  const modes=[['easy','Fácil'],['medium','Médio'],['hard','Difícil']];
@@ -537,7 +587,7 @@ function bkRender(){
  else if(step==='done')body=bkDoneHtml();
  else{
   const s=BK_STEPS[step];const img=bk.flash||s.img;bk.flash=null;
-  body=bkSceneHtml(img,bkPrompt(step))+`<div class="bk2-answer">${bkAnswerHtml(step)}</div>`;
+  body=bkSceneHtml(img,bkPrompt(step))+`<div class="bk2-answer">${bkAnswerHtml(step)}${bkActionsHtml()}</div>`;
  }
  el.innerHTML=`<div class="bk2-stage" role="dialog" aria-label="Simulador de padaria">
   <header class="bk2-head">
@@ -550,15 +600,15 @@ function bkRender(){
       <button class="bk2-tool" id="bkCloseBtn" title="Fechar" aria-label="Fechar">${BK_ICON.close}</button>
     </div>
   </header>
-  <div class="bk2-body bk2-step-${step}">${body}</div>
+  <div class="bk2-body bk2-step-${step} bk2-mode-${bk.mode}">${body}</div>
  </div>`;
  bkBind();
  if(step!=='wallet'&&step!=='done')bkSay(bkPrompt(step));
  if(step==='wallet')bkSay('Alright, that\'s '+bkMoney(bkTotal())+'. Whenever you\'re ready.');
  if(step==='done'){bkSay('Thanks for stopping by! Come back soon!');bkAnimateCounts()}
- if(bk.mode==='medium'&&BK_STEPS[step])bk.hintTimer=setTimeout(()=>bkShowPhone(BK_STEPS[step].hint),25000);
- const inp=document.getElementById('bkWriteInput');
- if(inp&&bk.mode==='medium')setTimeout(()=>inp.focus({preventScroll:true}),350);
+ if((bk.mode==='medium'||bk.mode==='hard')&&BK_STEPS[step])
+  bk.hintTimer=setTimeout(()=>bkShowPhone(bkHintText()),25000);
+ /* sem autofocus: o teclado não pode cobrir a dica nem a fala dela */
 }
 function bkAnimateCounts(){
  document.querySelectorAll('[data-count]').forEach(elm=>{
@@ -570,7 +620,12 @@ function bkAnimateCounts(){
   requestAnimationFrame(tick);
  });
 }
-/* ---------- celular da dica: cantinho, inclinado ---------- */
+/* ---------- celular da dica: cantinho, inclinado ----------
+   v39 · CAUSA do botão "quebrado": o celular tinha z-index 400 e o
+   palco .bk2-stage tem z-index 9999 — a dica nascia ATRÁS do overlay,
+   invisível, nos modos escrever e falar (e na dica automática).
+   Agora .bk2-phone fica acima do palco (styles.css) e bkRender
+   remove a dica velha a cada passo. */
 function bkShowPhone(text){
  let p=document.getElementById('bkPhone');
  if(p)p.remove();
@@ -597,20 +652,29 @@ function bkShowPhone(text){
  clearTimeout(bk&&bk.phoneTimer);
  if(bk)bk.phoneTimer=setTimeout(bkHidePhone,15000);
 }
-function bkHidePhone(){
+function bkHidePhone(now){
  const p=document.getElementById('bkPhone');if(!p)return;
+ if(now){p.remove();return}
  p.classList.remove('in');p.classList.add('out');
  setTimeout(()=>p.remove(),500);
 }
 /* ---------- feedback + respostas ---------- */
-function bkToast(kind,html){
+function bkToast(kind,html,hideMs){
  const t=document.getElementById('bkToast');if(!t)return;
+ clearTimeout(bk&&bk.toastTimer);
  t.className='bk2-toast show '+kind;t.innerHTML=html;
+ if(hideMs&&bk)bk.toastTimer=setTimeout(()=>{t.classList.remove('show')},hideMs);
 }
-function bkSetImg(key){const im=document.getElementById('bkImg');if(im&&BAKERY_IMG[key])im.src=BAKERY_IMG[key]}
+function bkSetImg(key){const im=document.getElementById('bkImg');if(im)im.src=bkImgSrc(key)}
 function bkAnswer(result,said,chosenBtn){
  if(bk.busy)return;bk.busy=true;
  const s=BK_STEPS[bk.step];
+ if(result.tier==='info'){ /* conversa natural: responde, não pontua, não avança */
+  bkToast('ok','<b>Bakery:</b> '+esc(result.note),5200);
+  bkSay(result.say||result.note,result.slow?{rate:0.7}:undefined);
+  setTimeout(()=>{bk.busy=false},700);
+  return;
+ }
  bkScore(s.skill,result.pts,{said:said||'',model:s.model,note:result.tier==='perfect'?'':result.note,pts:result.pts});
  if(result.tier==='perfect'||result.tier==='good'){
   bkSetImg('happy');bkSfx('pop');
@@ -628,7 +692,8 @@ function bkAnswer(result,said,chosenBtn){
   setTimeout(()=>{bk.busy=false;bkRender()},4200);
  }
 }
-function bkPay(){
+function bkPay(keepChange){
+ keepChange=keepChange===true; /* clique passa o evento — não é keepChange */
  const total=bkTotal();const given=bk.tray.reduce((a,b)=>a+b,0);
  if(given<total-0.001){
   bkScore('Pagar e entender o total',0,{said:bkMoney(given),model:bkMoney(total),
@@ -639,15 +704,18 @@ function bkPay(){
   return;
  }
  bkScore('Pagar e entender o total',1,{said:bkMoney(given),model:bkMoney(total),note:'',pts:1});
- bk.change=Math.round((given-total)*100)/100;
+ bk.change=keepChange?0:Math.round((given-total)*100)/100;
  bk.changeItems=[];
  let rest=bk.change;
  [20,10,5,1,0.25,0.10,0.05,0.01].forEach(v=>{while(rest>=v-0.001){bk.changeItems.push(v);rest=Math.round((rest-v)*100)/100}});
  bkSetImg('bag');bkSfx('register');
- bkToast('ok',bk.change>0.001
+ bkToast('ok',keepChange&&given>total+0.001
+   ?'<b>Oh, thank you!</b> That is so kind of you.'
+   :bk.change>0.001
    ?`<b>Perfect!</b> Here's your change: ${bkMoney(bk.change)}`
    :'<b>Exact change — love it!</b>');
- bkSay(bk.change>0.001?'Perfect! Here is your change. Enjoy!':'Exact change, love it! Enjoy!');
+ bkSay(keepChange&&given>total+0.001?'Oh, thank you! That is so kind of you. Enjoy!'
+   :bk.change>0.001?'Perfect! Here is your change. Enjoy!':'Exact change, love it! Enjoy!');
  const tray=document.getElementById('bkTrayItems');
  if(tray&&bk.changeItems.length){
   const lbl=document.querySelector('.bk2-tray-label');if(lbl)lbl.textContent='Troco';tray.innerHTML=bk.changeItems.map((v,i)=>
@@ -655,6 +723,126 @@ function bkPay(){
   const sum=document.getElementById('bkTraySum');if(sum)sum.textContent=bkMoney(bk.change);
  }
  setTimeout(()=>bkGoto('done'),bk.changeItems.length?3400:2400);
+}
+/* ---------- expressões úteis (v39) ----------
+   Estrutura reutilizável: um "set" por cenário (padaria hoje,
+   mercado depois é só adicionar outro set e chamar bkOpenExpr('mercado')).
+   item: {en, pt, use:[passos onde dá pra usar como resposta],
+          kind:'answer' (padrão, vai pro bkJudge) | 'info' (ela responde,
+          não avança) | 'repeat' | 'repeatSlow' | 'explain' | 'enough' |
+          'keepChange' | 'changeCheck', reply:texto ou função} */
+const BK_EXPR_SETS={
+ bakery:{title:'Expressões da padaria',sub:'Ouve, lê a tradução e usa na conversa quando o botão “Usar” aparecer.',
+  groups:[
+  {title:'Conversar e pedir',items:[
+   {en:"Hi! How's your day going?",pt:'Oi! Como tá seu dia?',use:['greet']},
+   {en:'What do you recommend?',pt:'O que você recomenda?',use:['greet','more']},
+   {en:'Can I get a croissant, please?',pt:'Me vê um croissant, por favor?',use:['greet','more']},
+   {en:"I'd like two cheese breads, please.",pt:'Queria dois pães de queijo, por favor.',use:['greet','more']},
+   {en:'Can I also get a cookie?',pt:'Posso pegar um biscoito também?',use:['more']},
+   {en:'Is the bread fresh today?',pt:'O pão tá fresquinho hoje?',use:['greet','more','recommend']},
+   {en:"That's it, thanks.",pt:'É só isso, obrigado.',use:['more','price']},
+   {en:'To go, please.',pt:'Pra viagem, por favor.',use:['togo']},
+   {en:'For here, please.',pt:'Pra comer aqui, por favor.',use:['togo']},
+   {en:'No, thank you.',pt:'Não, obrigado.',use:['recommend','price','more']}]},
+  {title:'Quando não entender',items:[
+   {en:'Sorry, could you say that again?',pt:'Desculpa, pode repetir?',use:['greet','recommend','more','price','togo','pay'],kind:'repeat'},
+   {en:'Could you speak more slowly, please?',pt:'Pode falar mais devagar, por favor?',use:['greet','recommend','more','price','togo','pay'],kind:'repeatSlow'},
+   {en:"Sorry, I didn't catch that.",pt:'Desculpa, não peguei o que você falou.',use:['greet','recommend','more','price','togo','pay'],kind:'repeat'},
+   {en:'What does that mean?',pt:'O que isso quer dizer?',use:['greet','recommend','more','price','togo','pay'],kind:'explain'}]},
+  {title:'Preço e pagamento',items:[
+   {en:'How much is the cake?',pt:'Quanto custa o bolo?',use:['greet','more','recommend']},
+   {en:'Cash, please.',pt:'Dinheiro vivo, por favor.',use:['pay']},
+   {en:'Do you take card?',pt:'Vocês aceitam cartão?',use:['pay','wallet'],
+    reply:'We take cash, card and phone pay. Today, let\'s practice with cash!'},
+   {en:'Can I pay with my phone?',pt:'Posso pagar com o celular?',use:['pay','wallet'],
+    reply:'You sure can! But today, let\'s practice with cash.'},
+   {en:'Sorry, I only have a big bill.',pt:'Desculpa, só tenho nota grande.',use:['wallet'],
+    reply:'No problem at all — I have plenty of change!'},
+   {en:'Can you break a twenty?',pt:'Você troca uma nota de vinte?',use:['wallet'],
+    reply:'Sure thing! Hand it over and I\'ll count it out.'},
+   {en:'Is this enough?',pt:'Isso é o bastante?',use:['wallet'],kind:'enough'},
+   {en:'Keep the change.',pt:'Fica com o troco.',use:['wallet'],kind:'keepChange'},
+   {en:'Sorry, is this the right change?',pt:'Desculpa, o troco tá certo?',use:['wallet','done'],kind:'changeCheck'},
+   {en:'Can I get a receipt, please?',pt:'Posso pegar a notinha, por favor?',use:['wallet','done'],
+    reply:'Of course! Here you go.'}]},
+  {title:'Gentilezas',items:[
+   {en:'Thank you so much!',pt:'Muito obrigado!',use:['more','togo','pay','wallet','done'],
+    reply:"You're so welcome!"},
+   {en:'Have a great day!',pt:'Tenha um ótimo dia!',use:['wallet','done'],reply:'You too! Come back soon!'},
+   {en:'See you next time!',pt:'Até a próxima!',use:['done'],reply:'See you soon!'}]}]}
+};
+function bkExprFlat(setKey){
+ const out=[];BK_EXPR_SETS[setKey].groups.forEach(g=>g.items.forEach(it=>out.push(it)));return out;
+}
+function bkExprItemHtml(it,idx,step){
+ const usable=it.use&&it.use.includes(step);
+ return `<div class="bk2-expr-item ${usable?'usable':''}">
+   <div class="bk2-expr-main"><b>${esc(it.en)}</b><small>${esc(it.pt)}</small></div>
+   <button type="button" class="bk2-expr-hear" data-bk-expr-hear="${idx}" aria-label="Ouvir: ${esc(it.en)}">${BK_ICON.sound}</button>
+   ${usable?`<button type="button" class="bk2-expr-use" data-bk-expr-use="${idx}">Usar</button>`:''}
+  </div>`;
+}
+function bkOpenExpr(setKey){
+ setKey=setKey||'bakery';
+ const set=BK_EXPR_SETS[setKey];if(!set||!bk)return;
+ bkCloseExpr();
+ const flat=bkExprFlat(setKey);const step=bk.step;
+ const now=flat.map((it,i)=>[it,i]).filter(([it])=>it.use&&it.use.includes(step));
+ const panel=document.createElement('div');
+ panel.id='bkExpr';panel.className='bk2-expr';
+ panel.innerHTML=`<div class="bk2-expr-backdrop" data-bk-expr-close></div>
+  <section class="bk2-expr-sheet" role="dialog" aria-label="${esc(set.title)}">
+   <div class="bk2-expr-grab"></div>
+   <header class="bk2-expr-head"><div><h3>${esc(set.title)}</h3><p>${esc(set.sub)}</p></div>
+    <button type="button" class="bk2-expr-x" data-bk-expr-close aria-label="Fechar expressões">${BK_ICON.close}</button></header>
+   <div class="bk2-expr-scroll">
+    ${now.length?`<h4 class="bk2-expr-h now">Pra usar agora</h4>
+      ${now.map(([it,i])=>bkExprItemHtml(it,i,step)).join('')}`:''}
+    ${set.groups.map(g=>`<h4 class="bk2-expr-h">${esc(g.title)}</h4>
+      ${g.items.map(it=>bkExprItemHtml(it,flat.indexOf(it),step)).join('')}`).join('')}
+   </div>
+  </section>`;
+ const stage=document.querySelector('.bk2-stage');
+ (stage||document.body).appendChild(panel);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.add('in')));
+ panel.querySelectorAll('[data-bk-expr-close]').forEach(b=>b.addEventListener('click',bkCloseExpr));
+ panel.querySelectorAll('[data-bk-expr-hear]').forEach(b=>b.addEventListener('click',()=>{
+   bkSay(flat[Number(b.dataset.bkExprHear)].en,true);}));
+ panel.querySelectorAll('[data-bk-expr-use]').forEach(b=>b.addEventListener('click',()=>{
+   bkUseExpr(flat[Number(b.dataset.bkExprUse)]);}));
+}
+function bkCloseExpr(){
+ const p=document.getElementById('bkExpr');if(!p)return;
+ p.classList.remove('in');
+ setTimeout(()=>p.remove(),280);
+}
+function bkUseExpr(it){
+ if(!bk||bk.busy)return;
+ bkCloseExpr();bkHidePhone(true);
+ const info=(note,say,slow)=>bkAnswer({tier:'info',pts:0,note,say:say||note,slow:!!slow},it.en);
+ switch(it.kind){
+  case 'repeat':return info(bkPrompt(bk.step));
+  case 'repeatSlow':return info(bkPrompt(bk.step),bkPrompt(bk.step),true);
+  case 'explain':return info(BK_STEPS[bk.step].explain,BK_STEPS[bk.step].model);
+  case 'enough':{
+   const given=bk.tray.reduce((a,b)=>a+b,0),total=bkTotal();
+   return info(given>=total-0.001
+     ?'Yes, that covers it — '+bkMoney(given)+' for a '+bkMoney(total)+' total.'
+     :'Almost! That\'s '+bkMoney(given)+' — you need '+bkMoney(total-given)+' more.');}
+  case 'keepChange':{
+   const given=bk.tray.reduce((a,b)=>a+b,0);
+   if(given>=bkTotal()-0.001){bkPay(true);return}
+   return info('That\'s sweet, but first let\'s cover the '+bkMoney(bkTotal())+' total!');}
+  case 'changeCheck':{
+   if(bk.step==='done')return info('Let\'s count together: total '+bkMoney(bkTotal())+
+     (bk.change>0.001?', and your change was '+bkMoney(bk.change)+'.':', exact change.'));
+   return info('Your total is '+bkMoney(bkTotal())+' — I\'ll count your change out loud with you.');}
+  default:
+   if(it.reply)return info(typeof it.reply==='function'?it.reply():it.reply);
+   if(BK_STEPS[bk.step])return bkAnswer(bkJudge(it.en,false),it.en);
+   return info('You\'re welcome!');
+ }
 }
 /* ---------- ligações ---------- */
 function bkFlyToTray(btn,value){
@@ -692,7 +880,17 @@ function bkBind(){
  if(form)form.addEventListener('submit',e=>{e.preventDefault();
    const v=document.getElementById('bkWriteInput').value.trim();if(!v)return;
    bkAnswer(bkJudge(v,false),v);});
- on('bkHintBtn',()=>bkShowPhone(BK_STEPS[bk.step].hint));
+ /* v39: dica + expressões em todos os modos/passos, sempre ao apertar */
+ $$('[data-bk-hint]').forEach(b=>b.addEventListener('click',()=>bkShowPhone(bkHintText())));
+ $$('[data-bk-expr]').forEach(b=>b.addEventListener('click',()=>bkOpenExpr('bakery')));
+ $$('[data-bk-menu]').forEach(b=>b.addEventListener('click',()=>{
+   const item=BK_ITEMS.find(i=>i.id===b.dataset.bkMenu);if(!item)return;
+   const inp=document.getElementById('bkWriteInput');
+   if(inp){const cur=inp.value.trim();
+     inp.value=cur?(cur+' '+item.name):('Can I get a '+item.name+', please?');
+     inp.focus({preventScroll:true});}
+   else bkSay(item.name,true);
+ }));
  const rec=document.getElementById('bkRecBtn');
  if(rec)rec.addEventListener('click',()=>{
    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
@@ -727,14 +925,14 @@ function bkBind(){
    setTimeout(()=>{if(bk&&bk.step==='wallet')bkRender()},580);
  }));
  on('bkClearTray',()=>{bk.tray=[];bkRender()});
- on('bkPayBtn',bkPay);
+ on('bkPayBtn',()=>bkPay());
  on('bkAgain',()=>{const keep={formal:bk.formal,voice:bk.voice,music:bk.music,mode:bk.mode};
    bkStart(keep.mode);Object.assign(bk,keep);bkRender()});
  on('bkDoneClose',bkClose);
 }
 function bakerySectionHtml(){
  return `<section class="panel bk-launch">
-  <img src="${BAKERY_IMG.shop}" alt="Padaria" class="bk-launch-img">
+  <img src="${bkImgSrc('shop')}" alt="Padaria" class="bk-launch-img">
   <div><h3>Na padaria — Bakery</h3>
   <p>Converse com a atendente em inglês de verdade: peça, adicione itens, pergunte preço, pague com notas e moedas. Três modos: balões, escrever e falar no microfone.</p>
   <div class="bk-launch-btns">
