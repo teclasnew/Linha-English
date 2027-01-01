@@ -649,7 +649,7 @@ function bkShowPhone(text){
  requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('in')));
  if(navigator.vibrate)navigator.vibrate(50);
  bkSfx('pop');
- p.addEventListener('click',()=>bkHidePhone());
+ p.innerHTML+='<button type="button" class="bk2-phone-close" aria-label="Fechar dica">×</button>';p.querySelector('.bk2-phone-close').addEventListener('click',e=>{e.stopPropagation();bkHidePhone()});
  clearTimeout(bk&&bk.phoneTimer);
  if(bk)bk.phoneTimer=setTimeout(bkHidePhone,15000);
 }

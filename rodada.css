@@ -1,0 +1,84 @@
+/* v43 · rodada Ryu: ícones 3D, cartas padronizadas, dica sem travar,
+   prova de nível, inglês B1+ com alavanca. Sem azul ao apertar (regra). */
+
+/* ---------- ícones 3D ---------- */
+.ico3d{object-fit:contain;display:block;pointer-events:none}
+.nav-item i .ico3d{width:26px;height:26px;margin:auto}
+.settings-link i .ico3d{width:24px;height:24px}
+.mini-goal-icon .ico3d{width:30px;height:30px}
+.cx-card-ico .ico3d{width:52px;height:52px}
+.cb-ach-ico .ico3d,.cb-entry-ico .ico3d{width:44px;height:44px;margin:auto}
+.pop-ico .ico3d{width:28px;height:28px}
+.ob-perks span{display:inline-flex;align-items:center;gap:8px}
+.ob-perks .ico3d{width:26px;height:26px}
+.ob-skip-name{margin:4px 0 10px}
+@media(max-width:760px){.nav-item i .ico3d{width:24px;height:24px}}
+
+/* ---------- memória: padrão único, nome fora da imagem ---------- */
+.cx-mem-front{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  padding:0!important;gap:0!important;overflow:hidden}
+.cx-mem-pic,.cx-mem-mini{width:100%!important;flex:0 0 62%;aspect-ratio:auto!important;
+  border-radius:0!important;overflow:hidden;background:#eef2e8;display:block}
+.cx-mem-pic img.mem-photo,.cx-mem-mini img.mem-photo{width:100%;height:100%;object-fit:cover;
+  object-position:center;display:block;border-radius:0}
+.cx-mem-pic svg,.cx-mem-mini svg{width:100%;height:100%;display:block}
+.cx-mem-front b.cx-mem-name,.cx-mem-front b.cx-mem-word{flex:0 0 auto;padding:7px 4px 0;
+  text-align:center;line-height:1.15;overflow-wrap:break-word}
+.cx-mem-front .cx-mem-pt{flex:0 0 auto;padding:1px 4px 7px;text-align:center}
+.cx-mem-board.cx-cols-6 .cx-mem-pic,.cx-mem-board.cx-cols-6 .cx-mem-mini{flex-basis:64%}
+.cx-mem-board.cx-cols-6 .cx-mem-front b{padding-top:4px}
+
+/* ---------- celular da dica: não trava toque nem rolagem ---------- */
+.bk2-phone{pointer-events:none!important;touch-action:pan-y}
+.bk2-phone-close{pointer-events:auto;position:absolute;top:34px;right:8px;z-index:3;
+  width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,16,12,.72);color:#fff;
+  font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.bk2-stage{touch-action:pan-y}
+.bk2-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* ---------- prova de nível ---------- */
+.exam-entry{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.exam-entry h3{margin:0 0 6px;font:800 19px Manrope,sans-serif}
+.exam-entry p{margin:0 0 12px;color:var(--muted)}
+.exam-levels{display:grid;gap:10px}
+.exam-level{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);
+  border-radius:16px;background:var(--paper2);text-align:left;width:100%;font:inherit;color:var(--ink)}
+.exam-level:disabled{opacity:.55;cursor:not-allowed}
+.exam-level .ico3d{width:44px;height:44px;flex:0 0 auto}
+.exam-level b{display:block}
+.exam-level small{color:var(--muted);display:block}
+.exam-level .exam-best{margin-left:auto;font-weight:800;color:var(--accent-dark);white-space:nowrap}
+.exam-q{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);margin:14px 0}
+.exam-q .exam-tag{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent-dark)}
+.exam-q h3{margin:8px 0 12px;font-size:18px;line-height:1.4}
+.exam-opt{display:block;width:100%;text-align:left;padding:13px 15px;margin:8px 0;border-radius:13px;
+  border:1.5px solid var(--line);background:var(--paper2);font:inherit;color:var(--ink);cursor:pointer;min-height:48px}
+.exam-opt.sel{border-color:var(--accent-dark);background:var(--accent-soft);font-weight:700}
+.exam-progress{height:10px;border-radius:99px;background:var(--paper2);overflow:hidden;margin:12px 0}
+.exam-progress i{display:block;height:100%;background:var(--accent-dark);transition:width .3s}
+.exam-result-score{font:800 52px Manrope,sans-serif;text-align:center;margin:10px 0}
+.exam-by-level{display:grid;gap:8px;margin:14px 0}
+.exam-by-level div{display:flex;justify-content:space-between;padding:11px 14px;border-radius:12px;background:var(--paper2)}
+.exam-wrong{padding:13px 15px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--paper)}
+.exam-wrong small{color:var(--muted);display:block;margin-top:4px}
+
+/* ---------- inglês B1+: alavanca e botão de idioma ---------- */
+.lang-toggle{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;min-height:40px}
+.lesson-lang-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;padding:13px 16px;
+  border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.lesson-lang-bar b{font-size:14px}
+.lesson-lang-bar small{color:var(--muted);flex:1;min-width:180px}
+.lever{position:relative;width:64px;height:34px;border-radius:999px;border:0;cursor:pointer;flex:0 0 auto;
+  background:#c9cec6;transition:background .2s;padding:0}
+.lever i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 7px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.22,1.2,.36,1);display:block}
+.lever.on{background:var(--accent-dark)}
+.lever.on i{transform:translateX(30px)}
+.lever:focus-visible{outline:3px solid rgba(82,108,88,.55);outline-offset:2px}
+.en-guide h4{margin:14px 0 6px}
+.en-guide .example small{display:none}
+body.ui-en .flip-btn{display:none}
+
+.cx-mem-front b.cx-mem-name,.cx-mem-front b.cx-mem-word{font-size:clamp(9px,2.6vw,15px)!important;letter-spacing:.01em;word-break:normal;overflow-wrap:normal;white-space:nowrap}
+.cx-mem-board.cx-cols-6 .cx-mem-front b{font-size:8.2px!important}

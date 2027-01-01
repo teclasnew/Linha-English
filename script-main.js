@@ -545,8 +545,8 @@ function enhanceLesson(){
  $$('.lesson-vocab-card').forEach(card=>{
    if(card.querySelector('.flip-btn'))return;
    const small=card.querySelector('small');if(!small)return;
-   card.classList.add('flip-card');
-   const b=document.createElement('button');b.type='button';b.className='flip-btn';b.textContent='Esconder tradução';
+   card.classList.add('flip-card');card.classList.add('translation-hidden');
+   const b=document.createElement('button');b.type='button';b.className='flip-btn';b.textContent='Mostrar tradução';
    b.addEventListener('click',e=>{e.stopPropagation();const hidden=card.classList.toggle('translation-hidden');
      b.textContent=hidden?'Mostrar tradução':'Esconder tradução'});
    card.appendChild(b);
