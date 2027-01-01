@@ -1,0 +1,90 @@
+/* Trilha ao Inglês · frente C v38 — PWA, lembrete da meta, estatísticas e acessibilidade.
+   Usa as variáveis do tema atual (--paper/--ink/--accent...), então acompanha
+   paleta e modo escuro sem regra própria. */
+
+/* ---------- Acessibilidade: foco visível de verdade ----------
+   O foco atual (#bfe0f7 clarinho) quase some no fundo claro. Troca por um
+   contorno na cor de destaque escura do tema (clara no modo escuro, via variável). */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--accent-dark);outline-offset:2px;border-radius:6px}
+
+/* Link "pular pro conteúdo": invisível até receber foco pelo teclado. */
+.cc-skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--paper);
+  padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .2s}
+.cc-skip:focus{top:12px}
+
+/* ---------- Painéis novos (configurações e perfil) ---------- */
+.cc-panel{margin-top:17px}
+.cc-panel h3{font:700 17px Manrope,sans-serif;margin:0 0 6px;color:var(--ink)}
+.cc-panel .cc-sub{font-size:13px;color:var(--muted);margin:0 0 16px;max-width:62ch}
+.cc-panel .cc-note{font-size:12.5px;color:var(--muted);margin:12px 0 0;max-width:62ch}
+.cc-panel .cc-note b{color:var(--ink)}
+.cc-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cc-panel .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.cc-status{font-size:13px;color:var(--ink);margin:12px 0 0}
+.cc-status:empty{display:none}
+
+/* Instruções de instalação por aparelho */
+.cc-steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.cc-steps li{background:var(--accent-soft);border-radius:14px;padding:13px 16px;font-size:13.5px;color:var(--ink)}
+.cc-steps li b{display:block;font-family:Manrope,sans-serif;margin-bottom:2px}
+.cc-steps li.cc-here{outline:2px solid var(--accent-dark);outline-offset:-2px}
+.cc-steps .cc-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent-dark);margin-bottom:4px}
+
+/* Lembrete da meta */
+.cc-fieldset{border:0;margin:18px 0 0;padding:0}
+.cc-fieldset legend{font:700 15px Manrope,sans-serif;color:var(--ink);padding:0;margin-bottom:4px}
+.cc-check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;
+  font-size:14px;color:var(--ink);padding:6px 0}
+.cc-check input[type="checkbox"]{width:24px;height:24px;flex-shrink:0;accent-color:var(--accent-dark);cursor:pointer}
+.cc-time{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.cc-time label{font-size:14px;color:var(--ink)}
+.cc-time input[type="time"]{min-height:44px;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);border-radius:11px;padding:10px 14px;font:inherit;font-size:15px}
+.cc-time input[type="time"]:disabled{opacity:.45}
+
+/* ---------- Estatísticas do perfil ---------- */
+.cc-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:4px 0 18px}
+.cc-stat{background:var(--accent-soft);border-radius:16px;padding:16px}
+.cc-stat b{display:block;font:800 24px/1.15 Manrope,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.cc-stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.cc-table-wrap{overflow-x:auto}
+.cc-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:430px}
+.cc-table caption{text-align:left;font:700 15px Manrope,sans-serif;color:var(--ink);padding:0 0 10px}
+.cc-table th,.cc-table td{padding:10px 8px;border-top:1px solid var(--line);text-align:left;color:var(--ink);vertical-align:middle}
+.cc-table thead th{border-top:0;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cc-table td.cc-num,.cc-table th.cc-num{text-align:right;font-variant-numeric:tabular-nums}
+.cc-bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:70px}
+.cc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-dark))}
+.cc-lvl{font:800 14px Manrope,sans-serif;white-space:nowrap}
+.cc-lvl small{display:block;font:600 11px 'DM Sans',sans-serif;color:var(--muted)}
+
+/* ---------- Onboarding: "como funciona" (visitante novo) ---------- */
+.cc-how{margin:18px 0 0;border-top:1px solid var(--line);padding-top:6px;text-align:left}
+.cc-how summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;font:700 14.5px Manrope,sans-serif;color:var(--accent-dark);list-style:none;padding:6px 2px}
+.cc-how summary::-webkit-details-marker{display:none}
+.cc-how summary::after{content:"▾";font-size:16px;transition:transform .25s}
+.cc-how[open] summary::after{transform:rotate(180deg)}
+.cc-how-body{padding:4px 2px 8px;font-size:13.5px;color:var(--muted)}
+.cc-how-body p{margin:0 0 12px}
+.cc-how-body b{color:var(--ink)}
+.cc-levels{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.cc-levels li{display:flex;gap:12px;align-items:baseline;background:var(--accent-soft);
+  border-radius:12px;padding:10px 14px;color:var(--ink)}
+.cc-levels .cc-lvl{min-width:34px}
+.cc-levels small{color:var(--muted);font-size:12.5px}
+.cc-how-body ul.cc-perks{margin:0;padding-left:20px;display:grid;gap:6px}
+.cc-how-body ul.cc-perks li::marker{color:var(--accent-dark)}
+
+@media (max-width:560px){
+  .cc-stats-grid{grid-template-columns:repeat(2,1fr)}
+  .cc-panel .btn{width:100%}
+  .cc-time .btn{width:auto;flex:1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cc-skip,.cc-how summary::after{transition:none}
+}
