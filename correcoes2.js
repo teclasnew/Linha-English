@@ -144,13 +144,42 @@ window.CorrecoesV41={homeScene:homeScene,wordPhoto:wordPhoto,decorateMemory:deco
 
 /* ---------- sons de recompensa (WebAudio sintetizado) ---------- */
 (function(){
-  var ctx=null,combo=0,lastAt=0;
+  var ctx=null,master=null,combo=0,lastAt=0;
   function soundsOn(){try{return typeof state==='undefined'||state.sounds!==false}catch(e){return true}}
   function ac(){
-    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}
-    if(ctx.state==='suspended')ctx.resume();
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+      ctx=new AC();
+      /* v46: volume audível de verdade no alto-falante do celular.
+         Master alto + compressor/limiter segurando o pico pra não
+         estourar nem distorcer quando as notas se somam. */
+      var comp=ctx.createDynamicsCompressor();
+      comp.threshold.value=-14;comp.knee.value=18;comp.ratio.value=12;
+      comp.attack.value=0.002;comp.release.value=0.18;
+      master=ctx.createGain();master.gain.value=1.0;
+      master.connect(comp);comp.connect(ctx.destination);
+    }
+    if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
     return ctx;
   }
+  /* Chrome/Android: áudio só destrava com gesto. No primeiro toque em
+     qualquer lugar, cria e retoma o contexto (com um buffer silencioso)
+     pra o primeiro acerto já sair audível, sem atraso. */
+  function unlock(){
+    var c=ac();if(!c)return;
+    try{
+      var b=c.createBuffer(1,1,c.sampleRate),s=c.createBufferSource();
+      s.buffer=b;s.connect(c.destination);s.start(0);
+    }catch(e){}
+    if(c.state==='running'){
+      document.removeEventListener('pointerdown',unlock,true);
+      document.removeEventListener('touchend',unlock,true);
+      document.removeEventListener('keydown',unlock,true);
+    }
+  }
+  document.addEventListener('pointerdown',unlock,true);
+  document.addEventListener('touchend',unlock,true);
+  document.addEventListener('keydown',unlock,true);
   /* Marimba quente em registro médio: fundamental redonda + harmônicos
      suaves (2x bem baixo, 4x quase nada, como barra de madeira), filtro
      passa-baixa tirando qualquer brilho estridente, ataque macio e
@@ -161,7 +190,7 @@ window.CorrecoesV41={homeScene:homeScene,wordPhoto:wordPhoto,decorateMemory:deco
     g.gain.setValueAtTime(0.0001,at);
     g.gain.exponentialRampToValueAtTime(vol,at+0.012);
     g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
-    g.connect(f);f.connect(c.destination);
+    g.connect(f);f.connect(master||c.destination);
     [[1,1],[2,0.16],[4,0.035]].forEach(function(h){
       var o=c.createOscillator(),hg=c.createGain();
       o.type='sine';o.frequency.value=freq*h[0];
@@ -170,28 +199,37 @@ window.CorrecoesV41={homeScene:homeScene,wordPhoto:wordPhoto,decorateMemory:deco
       o.start(at);o.stop(at+dur+0.05);
     });
   }
-  window.rewardSound=function(ok){
-    if(!soundsOn()){if(!ok)combo=0;return}
+  function play(ok){
     var c=ac();if(!c)return;
     var t=c.currentTime+0.001;
     if(ok){
-      combo++;
       /* Desenho aprovado por Ryu ouvindo as amostras (era o som de
          erro): marimba quente Ré4→Si3→Mi4, desce e resolve pra cima,
          satisfatório sem irritar repetindo. Sempre igual, sem subir
-         de tom na sequência. */
-      note(c,293.7,t,0.10,0.30);
-      note(c,246.9,t+0.11,0.095,0.30);
-      note(c,329.6,t+0.22,0.105,0.40);
+         de tom na sequência. v46: ~4x o volume anterior (0,10 era
+         inaudível no celular), limiter segura o pico. */
+      note(c,293.7,t,0.40,0.30);
+      note(c,246.9,t+0.11,0.38,0.30);
+      note(c,329.6,t+0.22,0.42,0.40);
     }else{
-      combo=0;
       /* Mesmo timbre, mais grave e mais baixo que o acerto: duas notas
          suaves descendo sem resolver, convidando a consertar — sem
-         buzzer, sem punição, sem agudo. */
-      note(c,261.6,t,0.065,0.32);
-      note(c,220,t+0.13,0.06,0.42);
+         buzzer, sem punição, sem agudo. Audível, sem punir. */
+      note(c,261.6,t,0.26,0.32);
+      note(c,220,t+0.13,0.24,0.42);
     }
     lastAt=Date.now();
+  }
+  window.rewardSound=function(ok){
+    if(!soundsOn()){if(!ok)combo=0;return}
+    if(ok)combo++;else combo=0;
+    var c=ac();if(!c)return;
+    /* Se o contexto ainda estiver suspenso (política do Chrome),
+       espera retomar antes de agendar — agendar suspenso pode
+       engolir/atrasar o som no aparelho. */
+    if(c.state==='suspended'&&c.resume){
+      c.resume().then(function(){play(ok)},function(){play(ok)});
+    }else play(ok);
   };
   /* fluxo central: aulas, revisão de erros, missões, nível */
   try{
