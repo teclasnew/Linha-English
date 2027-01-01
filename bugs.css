@@ -97,3 +97,13 @@ body:has(#ttsControl.show) .toast{
 #carneBackup{margin-top:0}
 .bugs-backup-host{display:none}
 .bugs-backup-host.show{display:block}
+
+/* ---------- v45) menu inferior sempre tocável ---------- */
+@media(max-width:760px){
+  .sidebar{z-index:10080!important;pointer-events:auto}
+  .main-nav,.nav-item{pointer-events:auto}
+  .nav-item{min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  /* camadas decorativas/flutuantes não roubam o toque do menu */
+  .toast,#ttsControl{pointer-events:none}
+  #ttsControl.show{pointer-events:auto}
+}

@@ -125,6 +125,67 @@
     window.__bugsShowBackup = showBackup;
   }
 
+  /* ================= v45) menu inferior sempre abre a página =================
+     No celular do Ryu, tocar em "Jogos" destacava o item mas a tela
+     continuava na anterior (print: home com Jogos aceso) — sinal de
+     render que tropeçou no meio ou clique perdido entre os vários
+     handlers/observadores. Agora o toque no menu é tratado aqui, em
+     captura, com conferência: se a página não trocar de verdade,
+     tenta de novo; se a página de jogos quebrar, mostra uma versão
+     simples e jogável em vez de deixar a tela anterior. */
+  function jogosFallback() {
+    var root = q('#pageContent');
+    if (!root) return;
+    root.innerHTML =
+      '<div class="page-heading"><div><span class="eyebrow">PRATICAR BRINCANDO E VIVENDO</span>' +
+      '<h1>Jogos e simulação</h1>' +
+      '<p>A sala de jogos tropeçou ao abrir neste aparelho. Toque abaixo pra tentar de novo.</p></div></div>' +
+      '<section class="panel"><h3>Jogo da memória e padaria</h3>' +
+      '<p class="panel-sub">Seu progresso está salvo. Recarregar costuma resolver.</p>' +
+      '<button type="button" class="btn btn-primary" id="jogosRetry">Abrir os jogos</button> ' +
+      '<button type="button" class="btn btn-soft" id="jogosReload">Recarregar a página</button></section>';
+    var retry = q('#jogosRetry');
+    if (retry) retry.addEventListener('click', function () { safeGo('jogos'); });
+    var reload = q('#jogosReload');
+    if (reload) reload.addEventListener('click', function () { location.reload(); });
+  }
+  function safeGo(target) {
+    if (target === 'vocabulario') { goVocab(); return; }
+    try {
+      go(target);
+    } catch (e) {
+      try { currentPage = target; render(); } catch (e2) {
+        if (target === 'jogos') jogosFallback();
+      }
+    }
+    /* confere se trocou de verdade; se o conteúdo ficou o da página
+       anterior, força a renderização uma vez */
+    setTimeout(function () {
+      try {
+        if (page() !== target) return;
+        var root = q('#pageContent');
+        var h1 = root && root.querySelector('h1');
+        var empty = !root || !root.children.length || !h1;
+        if (empty) {
+          try { render(); } catch (e) { if (target === 'jogos') jogosFallback(); }
+        }
+      } catch (e) {}
+      syncNav();
+    }, 350);
+    syncNav();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.nav-item[data-page]');
+    if (!b) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    /* fecha qualquer camada que possa estar por cima do conteúdo */
+    var pop = q('#profilePopover');
+    if (pop) pop.classList.remove('open');
+    safeGo(b.dataset.page);
+  }, true);
+
   /* ================= observador geral (throttled) ================= */
   var scheduled = false;
   function refresh() {

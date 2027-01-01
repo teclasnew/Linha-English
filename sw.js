@@ -1,9 +1,9 @@
-/* Trilha ao Inglês · service worker v44
+/* Trilha ao Inglês · service worker v45
    Atualização segura (correção da tela branca ao atualizar, 2027-01-01):
    - A versão nova só assume se o casco crítico (index + css/js da versão)
      baixar inteiro. Se falhar, a versão antiga continua servindo o site
      consistente — nunca mistura index novo com script velho.
-   - Assets: cache-first SÓ com a versão exata (?v=44). Cópia de outra
+   - Assets: cache-first SÓ com a versão exata (?v=45). Cópia de outra
      versão é último recurso offline, nunca a primeira escolha.
    - Navegação: network-first com prazo; resposta de erro (404/5xx durante
      publicação) NÃO é servida nem guardada — cai pra cópia boa do cache,
@@ -11,56 +11,56 @@
    - O cache da versão anterior é mantido por uma geração como reserva. */
 'use strict';
 
-var VERSION = 'v44';
+var VERSION = 'v45';
 var CACHE = 'trilha-' + VERSION;
 var RUNTIME = 'trilha-runtime-' + VERSION;
 
 /* Casco crítico: sem qualquer um destes a versão nova não assume. */
 var CRITICAL = [
   './index.html',
-  './styles.css?v=44',
-  './carne-a.css?v=44',
-  './carne-b.css?v=44',
-  './carne-c.css?v=44',
-  './correcoes.css?v=44',
-  './repos.css?v=44',
-  './correcoes2.css?v=44',
-  './rodada.css?v=44',
-  './bugs.css?v=44',
-  './script-main.js?v=44',
-  './correcoes.js?v=44',
-  './correcoes2.js?v=44',
-  './icones.js?v=44',
-  './rodada.js?v=44',
-  './bugs.js?v=44'
+  './styles.css?v=45',
+  './carne-a.css?v=45',
+  './carne-b.css?v=45',
+  './carne-c.css?v=45',
+  './correcoes.css?v=45',
+  './repos.css?v=45',
+  './correcoes2.css?v=45',
+  './rodada.css?v=45',
+  './bugs.css?v=45',
+  './script-main.js?v=45',
+  './correcoes.js?v=45',
+  './correcoes2.js?v=45',
+  './icones.js?v=45',
+  './rodada.js?v=45',
+  './bugs.js?v=45'
 ];
 
 /* Opcional: entra se der; se faltar, baixa no primeiro uso real. */
 var OPTIONAL = [
   './manifest.webmanifest',
-  './imagens1.js?v=44',
-  './imagens2.js?v=44',
-  './imagens3.js?v=44',
-  './imagens4.js?v=44',
-  './imagens5.js?v=44',
-  './fix-imgs.js?v=44',
-  './dados-b1.js?v=44',
-  './dados-b2.js?v=44',
-  './dados-c1.js?v=44',
-  './dados-c2.js?v=44',
-  './padaria-img1.js?v=44',
-  './padaria-img2.js?v=44',
-  './padaria-img3.js?v=44',
-  './padaria.js?v=44',
-  './carne-a.js?v=44',
-  './carne-b.js?v=44',
-  './carne-c.js?v=44',
-  './cefr-dados.js?v=44',
-  './repos.js?v=44',
-  './fotos1.js?v=44',
-  './fotos2.js?v=44',
-  './fotos3.js?v=44',
-  './fotos4.js?v=44',
+  './imagens1.js?v=45',
+  './imagens2.js?v=45',
+  './imagens3.js?v=45',
+  './imagens4.js?v=45',
+  './imagens5.js?v=45',
+  './fix-imgs.js?v=45',
+  './dados-b1.js?v=45',
+  './dados-b2.js?v=45',
+  './dados-c1.js?v=45',
+  './dados-c2.js?v=45',
+  './padaria-img1.js?v=45',
+  './padaria-img2.js?v=45',
+  './padaria-img3.js?v=45',
+  './padaria.js?v=45',
+  './carne-a.js?v=45',
+  './carne-b.js?v=45',
+  './carne-c.js?v=45',
+  './cefr-dados.js?v=45',
+  './repos.js?v=45',
+  './fotos1.js?v=45',
+  './fotos2.js?v=45',
+  './fotos3.js?v=45',
+  './fotos4.js?v=45',
   './arara.png',
   './icon.svg'
 ];
