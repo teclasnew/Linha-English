@@ -34,7 +34,7 @@
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (!/^https?:$/.test(location.protocol)) return; /* file:// não registra */
-    navigator.serviceWorker.register('sw.js').then(function (reg) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
       swRegistration = reg;
       reg.addEventListener('updatefound', function () {
         var worker = reg.installing;

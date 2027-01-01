@@ -231,8 +231,9 @@
     if (!page || page.querySelector('[data-exam-entry]')) return;
     var heading = page.querySelector('.page-heading h1');
     var title = heading ? heading.textContent.trim() : '';
-    if (title !== 'Aprender' && title !== 'Meu perfil' && !/perfil/i.test(title)) return;
-    var host = page.querySelector('.learning-intro') || page.querySelector('.page-heading');
+    /* v44: prova mora na Revisão (Ryu: na área Aprender tomava espaço) */
+    if (!/^(Revisões|Revisar|Reviews|Review)$/.test(title)) return;
+    var host = page.querySelector('.page-heading');
     if (!host) return;
     host.insertAdjacentHTML('afterend', examEntryHtml());
     qq('[data-exam-level]', page).forEach(function (b) {
@@ -321,7 +322,7 @@
     q('[data-exam-again]', page).addEventListener('click', function () { startExam(e.level); });
     q('[data-exam-exit]', page).addEventListener('click', function () {
       examState = null;
-      try { go('aprender'); } catch (err) {}
+      try { go('revisoes'); } catch (err) {}
     });
     window.scrollTo({ top: 0 });
   }

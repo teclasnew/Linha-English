@@ -851,9 +851,9 @@
     var page = currentPageName();
     var host = $('#pageContent');
     if (!host || $('#carneBackup')) return;
+    /* v44: backup só nas configurações, em área própria (pedido do Ryu) */
     var inSettings = page === 'configuracoes' || !!$('.settings-layout', host);
-    var inProfile = page === 'perfil' || !!$('.profile-card', host);
-    if (!inSettings && !inProfile) return;
+    if (!inSettings) return;
     host.insertAdjacentHTML('beforeend', backupHtml());
   }
   function refreshBackupSection() {
@@ -959,7 +959,7 @@
       paintReviewCount();
       var page = currentPageName();
       if (page === 'inicio' || $('.goal-card')) injectGoalSrs();
-      if (page === 'configuracoes' || page === 'perfil') injectBackupIfNeeded();
+      if (page === 'configuracoes') injectBackupIfNeeded();
     } catch (e) {}
   }
   function wrap(name, after) {
@@ -991,19 +991,7 @@
     wrap('render', afterRender);
     wrap('home', function () { injectGoalSrs(); });
     wrap('settings', function () { injectBackupIfNeeded(); });
-    wrap('perfilPage', function () { injectBackupIfNeeded(); });
     wrap('updateShell', function () { if (!syncing) { syncSrs(); } paintReviewCount(); });
-  }
-  function injectPopoverShortcut() {
-    var pop = $('#profilePopover');
-    if (!pop || pop.querySelector('[data-carne-popover]')) return;
-    var btn = document.createElement('button');
-    btn.className = 'pop-item';
-    btn.setAttribute('data-page', 'configuracoes');
-    btn.setAttribute('data-carne-popover', '1');
-    btn.innerHTML = '<span class="pop-ico" aria-hidden="true">⤓</span><span class="pop-txt">Backup do progresso' +
-      '<small>Baixar arquivo ou código de recuperação</small></span>';
-    pop.appendChild(btn);
   }
 
   /* ----- API pública ----- */
@@ -1038,6 +1026,6 @@
   /* ----- início ----- */
   ensureCss();
   installHooks();
-  injectPopoverShortcut();
+  /* v44: sem atalho de backup no menu do perfil — backup mora nas configurações */
   afterRender(); // a home já pode ter sido desenhada antes deste script entrar
 })();

@@ -1,67 +1,82 @@
-/* Trilha ao Inglês · service worker v39
-   - Cache versionado: ao subir de versão, troque VERSION (e o ?v= dos assets no index).
-   - index/navegação: network-first (cai pro cache sem internet).
-   - Assets do próprio site (css/js/imagens): cache-first; o que for baixado uma vez
-     (aulas, fotos, frames) fica guardado e abre offline.
-   - Outros domínios (fontes, foto da home): network-first com fallback pro cache.
-   O pré-cache é tolerante: se um arquivo opcional faltar (ex.: carne-a/b de outra
-   frente ainda não integrada), a instalação NÃO quebra — ele entra no cache no
-   primeiro uso real. */
+/* Trilha ao Inglês · service worker v44
+   Atualização segura (correção da tela branca ao atualizar, 2027-01-01):
+   - A versão nova só assume se o casco crítico (index + css/js da versão)
+     baixar inteiro. Se falhar, a versão antiga continua servindo o site
+     consistente — nunca mistura index novo com script velho.
+   - Assets: cache-first SÓ com a versão exata (?v=44). Cópia de outra
+     versão é último recurso offline, nunca a primeira escolha.
+   - Navegação: network-first com prazo; resposta de erro (404/5xx durante
+     publicação) NÃO é servida nem guardada — cai pra cópia boa do cache,
+     e no pior caso mostra uma página de recuperação, nunca tela branca.
+   - O cache da versão anterior é mantido por uma geração como reserva. */
 'use strict';
 
-var VERSION = 'v43';
+var VERSION = 'v44';
 var CACHE = 'trilha-' + VERSION;
 var RUNTIME = 'trilha-runtime-' + VERSION;
 
-var PRECACHE = [
-  './',
+/* Casco crítico: sem qualquer um destes a versão nova não assume. */
+var CRITICAL = [
   './index.html',
+  './styles.css?v=44',
+  './carne-a.css?v=44',
+  './carne-b.css?v=44',
+  './carne-c.css?v=44',
+  './correcoes.css?v=44',
+  './repos.css?v=44',
+  './correcoes2.css?v=44',
+  './rodada.css?v=44',
+  './bugs.css?v=44',
+  './script-main.js?v=44',
+  './correcoes.js?v=44',
+  './correcoes2.js?v=44',
+  './icones.js?v=44',
+  './rodada.js?v=44',
+  './bugs.js?v=44'
+];
+
+/* Opcional: entra se der; se faltar, baixa no primeiro uso real. */
+var OPTIONAL = [
   './manifest.webmanifest',
-  './styles.css?v=43',
-  './carne-c.css?v=43',
-  './script-main.js?v=43',
-  './imagens1.js?v=43',
-  './imagens2.js?v=43',
-  './imagens3.js?v=43',
-  './imagens4.js?v=43',
-  './imagens5.js?v=43',
-  './fix-imgs.js?v=43',
-  './dados-b1.js?v=43',
-  './dados-b2.js?v=43',
-  './dados-c1.js?v=43',
-  './dados-c2.js?v=43',
-  './padaria-img1.js?v=43',
-  './padaria-img2.js?v=43',
-  './padaria-img3.js?v=43',
-  './padaria.js?v=43',
-  './carne-a.js?v=43',
-  './correcoes.js?v=43',
-  './cefr-dados.js?v=43',
-  './repos.js?v=43',
-  './repos.css?v=43',
-  './correcoes.css?v=43',
-  './correcoes2.js?v=43',
-  './correcoes2.css?v=43',
-  './rodada.css?v=43',
-  './icones.js?v=43',
-  './rodada.js?v=43',
-  './carne-a.css?v=43',
-  './carne-b.js?v=43',
-  './carne-b.css?v=43',
-  './carne-c.js?v=43',
+  './imagens1.js?v=44',
+  './imagens2.js?v=44',
+  './imagens3.js?v=44',
+  './imagens4.js?v=44',
+  './imagens5.js?v=44',
+  './fix-imgs.js?v=44',
+  './dados-b1.js?v=44',
+  './dados-b2.js?v=44',
+  './dados-c1.js?v=44',
+  './dados-c2.js?v=44',
+  './padaria-img1.js?v=44',
+  './padaria-img2.js?v=44',
+  './padaria-img3.js?v=44',
+  './padaria.js?v=44',
+  './carne-a.js?v=44',
+  './carne-b.js?v=44',
+  './carne-c.js?v=44',
+  './cefr-dados.js?v=44',
+  './repos.js?v=44',
+  './fotos1.js?v=44',
+  './fotos2.js?v=44',
+  './fotos3.js?v=44',
+  './fotos4.js?v=44',
   './arara.png',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './icon.svg'
 ];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return Promise.allSettled(PRECACHE.map(function (url) {
+      /* Crítico: tudo ou nada. Se um arquivo falhar, a instalação falha
+         e a versão antiga segue no comando (site consistente). */
+      return Promise.all(CRITICAL.map(function (url) {
         return cache.add(new Request(url, { cache: 'reload' }));
-      }));
+      })).then(function () {
+        return Promise.allSettled(OPTIONAL.map(function (url) {
+          return cache.add(new Request(url, { cache: 'reload' }));
+        }));
+      });
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -69,11 +84,15 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (key) {
-        if (key.indexOf('trilha-') === 0 && key !== CACHE && key !== RUNTIME) {
-          return caches.delete(key);
-        }
-        return null;
+      var mine = keys.filter(function (k) { return k.indexOf('trilha-') === 0; });
+      /* Mantém a geração anterior como reserva; apaga só as mais velhas. */
+      var previous = mine.filter(function (k) {
+        return k !== CACHE && k !== RUNTIME && k.indexOf('trilha-runtime-') !== 0;
+      }).sort();
+      var keepPrev = previous.length ? previous[previous.length - 1] : null;
+      return Promise.all(mine.map(function (key) {
+        if (key === CACHE || key === RUNTIME || key === keepPrev) return null;
+        return caches.delete(key);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -90,11 +109,39 @@ function isIndexRequest(request, url) {
 }
 
 function putInCache(cacheName, request, response) {
-  if (!response || (response.status !== 200 && response.type !== 'opaque')) return;
+  if (!response || response.status !== 200) return;
   var copy = response.clone();
   caches.open(cacheName).then(function (cache) {
-    cache.put(request, copy).catch(function () { /* cota cheia: segue sem guardar */ });
+    cache.put(request, copy).catch(function () { /* cota cheia: segue */ });
   }).catch(function () {});
+}
+
+function recoveryPage() {
+  var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Trilha ao Inglês</title></head>' +
+    '<body style="font-family:system-ui,sans-serif;background:#f4f3ed;color:#29332e;' +
+    'display:grid;place-items:center;min-height:100dvh;margin:0;padding:24px;text-align:center">' +
+    '<div><h1 style="font-size:22px">A Trilha tropeçou ao carregar</h1>' +
+    '<p>Seu progresso está salvo neste aparelho. Toque pra recarregar.</p>' +
+    '<button onclick="location.reload()" style="font:inherit;font-weight:800;' +
+    'padding:14px 26px;border:0;border-radius:999px;background:#526c58;color:#fff;' +
+    'cursor:pointer">Recarregar a Trilha</button></div></body></html>';
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+function fetchWithTimeout(request, ms) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = setTimeout(function () {
+      if (!done) { done = true; reject(new Error('timeout')); }
+    }, ms);
+    fetch(request).then(function (r) {
+      if (!done) { done = true; clearTimeout(timer); resolve(r); }
+    }, function (e) {
+      if (!done) { done = true; clearTimeout(timer); reject(e); }
+    });
+  });
 }
 
 self.addEventListener('fetch', function (event) {
@@ -107,39 +154,45 @@ self.addEventListener('fetch', function (event) {
 
   var sameOrigin = url.origin === self.location.origin;
 
-  /* Navegação / index: network-first, offline cai na cópia guardada. */
+  /* Navegação / index: rede primeiro (com prazo), só aceita resposta boa.
+     Erro de publicação ou rede lenta cai pra cópia guardada; sem cópia,
+     página de recuperação — nunca 404/tela branca. */
   if (sameOrigin && isIndexRequest(request, url)) {
     event.respondWith(
-      fetch(request).then(function (response) {
-        putInCache(CACHE, './index.html', response);
-        return response;
+      fetchWithTimeout(request, 6000).then(function (response) {
+        if (response && response.ok) {
+          putInCache(CACHE, './index.html', response);
+          return response;
+        }
+        throw new Error('resposta ruim: ' + (response && response.status));
       }).catch(function () {
         return caches.match('./index.html', { ignoreSearch: true })
           .then(function (cached) {
             return cached || caches.match('./', { ignoreSearch: true });
-          });
+          })
+          .then(function (cached) { return cached || recoveryPage(); });
       })
     );
     return;
   }
 
-  /* Assets do site: cache-first (aulas já carregadas abrem offline).
-     ignoreSearch como reserva: se o ?v= mudar e a rede cair, serve a cópia guardada. */
+  /* Assets do site: versão exata do cache primeiro (conjunto consistente).
+     Sem cópia exata, busca na rede e guarda; só offline é que serve
+     cópia de outra versão, como último recurso. */
   if (sameOrigin) {
     event.respondWith(
       caches.match(request).then(function (cached) {
         if (cached) return cached;
-        return caches.match(request, { ignoreSearch: true }).then(function (loose) {
-          if (loose && url.search) {
-            /* Tem cópia de outra versão: tenta atualizar em segundo plano. */
-            fetch(request).then(function (response) {
-              putInCache(RUNTIME, request, response);
-            }).catch(function () {});
-            return loose;
-          }
-          return fetch(request).then(function (response) {
+        return fetch(request).then(function (response) {
+          if (response && response.ok) {
             putInCache(RUNTIME, request, response);
             return response;
+          }
+          throw new Error('resposta ruim: ' + (response && response.status));
+        }).catch(function (err) {
+          return caches.match(request, { ignoreSearch: true }).then(function (loose) {
+            if (loose) return loose;
+            throw err;
           });
         });
       })
@@ -150,7 +203,9 @@ self.addEventListener('fetch', function (event) {
   /* Outros domínios (fontes do Google, foto da home): network-first. */
   event.respondWith(
     fetch(request).then(function (response) {
-      putInCache(RUNTIME, request, response);
+      if (response && (response.ok || response.type === 'opaque')) {
+        putInCache(RUNTIME, request, response);
+      }
       return response;
     }).catch(function () {
       return caches.match(request, { ignoreSearch: true }).then(function (cached) {

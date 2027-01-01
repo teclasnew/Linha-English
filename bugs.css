@@ -1,0 +1,99 @@
+/* v44 · correções dos bugs que Ryu viu no celular (2027-01-01):
+   caixinhas cortadas, ícones fora de enquadramento, menu ativo,
+   perfil/palavras, backup só nas configurações. Sem azul ao apertar. */
+
+:root{--bottom-nav-h:0px}
+
+/* ---------- 1) caixinhas sempre dentro da tela ---------- */
+/* toast e controle de áudio nasciam com bottom:22-24px, atrás do menu
+   inferior do celular (70px) — só metade aparecia. Agora ficam acima
+   do menu + safe-area, com largura contida e z-index alto. */
+.toast{
+  bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px)!important;
+  z-index:10090!important;
+  max-width:min(92vw,480px);
+  text-align:center;
+  line-height:1.35;
+}
+#ttsControl{
+  bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px)!important;
+  z-index:10090!important;
+  width:max-content;
+  max-width:calc(100vw - 24px);
+  flex-wrap:nowrap;
+  justify-content:center;
+}
+/* toast e controle de áudio juntos: toast sobe, nenhum tampa o outro */
+body:has(#ttsControl.show) .toast{
+  bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 84px)!important;
+}
+#ttsControl button{min-height:44px;padding:9px 16px}
+/* escondido de verdade: com o bottom novo, o translate antigo vazava */
+#ttsControl:not(.show){visibility:hidden;pointer-events:none;
+  transform:translate(-50%,calc(100% + 120px))!important}
+.tts-label{white-space:nowrap}
+
+/* pílula de progresso da aula (sticky) também ficava sob o menu */
+.lesson-progress-pill{
+  bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 10px)!important;
+  z-index:60!important;
+  max-width:calc(100vw - 24px);
+  text-align:center;
+}
+/* chips das etapas da aula: grudam no topo de verdade, sem buraco */
+.lesson-steps{top:calc(env(safe-area-inset-top) + 8px)!important;z-index:55!important}
+
+/* popups do cabeçalho: nunca passar da tela, rolam por dentro */
+#profilePopover,.profile-popover,#thermoPop,.thermo-pop{
+  max-height:calc(100dvh - 84px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+/* folha da palavra e overlay de conquistas/pronúncia: respiro embaixo */
+.word-card{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.cb-overlay{padding-bottom:calc(40px + var(--bottom-nav-h) + env(safe-area-inset-bottom))}
+/* celular da dica da padaria: acima do menu inferior também */
+.bk2-phone{bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px)!important}
+
+@media(max-width:760px){
+  :root{--bottom-nav-h:70px}
+  /* conteúdo nunca termina escondido atrás do menu */
+  .page-content{padding-bottom:calc(56px + env(safe-area-inset-bottom))!important}
+}
+
+/* ---------- 3) ícones 3D enquadrados (inteiros, com respiro) ---------- */
+/* home: moldura tem 52px (44px no celular) e a imagem tinha 52px fixos —
+   no celular cortava. Agora a imagem é % da moldura, sempre inteira. */
+.cx-card-ico{display:grid;place-items:center;background:var(--accent-soft)}
+.cx-card-ico .ico3d{width:82%!important;height:82%!important;object-fit:contain;margin:auto}
+.cb-ach-ico .ico3d,.cb-entry-ico .ico3d{width:78%!important;height:78%!important;object-fit:contain;margin:auto}
+.exam-level .ico3d{width:40px;height:40px;object-fit:contain}
+.mini-goal-icon .ico3d{width:24px;height:24px;object-fit:contain}
+.nav-item i .ico3d{width:100%!important;height:100%!important;object-fit:contain;margin:auto}
+.settings-link i .ico3d{width:22px;height:22px}
+/* menu do perfil: ícone visível de cara (antes só no hover, que no
+   celular não existe) e enquadrado na caixinha de 34px */
+.pop-ico{transform:none!important;opacity:1!important;overflow:hidden}
+.pop-ico .ico3d{width:26px;height:26px;object-fit:contain;margin:auto}
+
+/* ---------- 6) perfil com entrada própria e clara ---------- */
+.avatar{display:inline-flex;align-items:center;gap:7px;width:auto!important;
+  min-height:44px;padding:5px 13px 5px 6px;border-radius:999px}
+.avatar .avatar-initials{display:grid;place-items:center;width:32px;height:32px;
+  border-radius:50%;background:var(--accent-dark);color:#fff;font-weight:800;font-size:13px;flex:none}
+.avatar .avatar-label{font-weight:800;font-size:13px;color:var(--ink)}
+.avatar{background:var(--paper)!important;border:1.5px solid var(--line)!important;color:var(--ink)!important;overflow:visible!important}
+.avatar img{width:32px!important;height:32px!important;border-radius:50%;object-fit:cover;flex:none}
+.avatar.nav-active{outline:2.5px solid var(--accent-dark);outline-offset:2px}
+@media(max-width:430px){
+  /* cabeçalho estreito: sai o breadcrumb, fica o "Perfil" visível */
+  .breadcrumb{display:none}
+  .topbar{justify-content:flex-end!important;gap:8px}
+}
+
+/* ---------- 7) backup: área própria nas configurações ---------- */
+.settings-menu button[data-bugs-tab="backup"].active{background:var(--accent-soft);color:var(--accent-dark)}
+@media(max-width:760px){.settings-menu{flex-wrap:wrap!important;overflow:visible!important}}
+#carneBackup{margin-top:0}
+.bugs-backup-host{display:none}
+.bugs-backup-host.show{display:block}
